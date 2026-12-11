@@ -1,0 +1,17 @@
+{
+  "name": "Terroir — Planifikuesi i Vakteve & Pazareve",
+  "short_name": "Terroir",
+  "description": "Planifiko vaktet dhe pazaret deri në 31 ditë sipas buxhetit, çmimeve lokale të 2026-ës, traditës dhe alergjive.",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#FAF6F0",
+  "theme_color": "#C44D27",
+  "lang": "sq",
+  "icons": [
+    {
+      "src": "data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect width='192' height='192' rx='42' fill='%23C44D27'/%3E%3Ctext x='96' y='132' text-anchor='middle' font-family='Georgia,serif' font-size='112' font-weight='700' fill='%23FAF6F0'%3ET%3C/text%3E%3C/svg%3E",
+      "sizes": "192x192",
+      "type": "image/svg+xml"
+    }
+  ]
+}

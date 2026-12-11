@@ -1,0 +1,1881 @@
+<!DOCTYPE html>
+<html lang="sq">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>Terroir — Planifikuesi i Vakteve &amp; Pazareve (Shqip)</title>
+  <meta name="description" content="Planifiko vaktet dhe listën e pazareve deri në 31 ditë sipas buxhetit tënd, çmimeve lokale të 2026-ës, traditës kulinare dhe alergjive." />
+  <meta name="theme-color" content="#C44D27" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Terroir" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Terroir — Planifikuesi i Vakteve & Pazareve" />
+  <meta property="og:description" content="Fut buxhetin, qytetin, ditët (deri 1 muaj) dhe alergjitë — merr orarin tradicional të vakteve dhe listën e pazareve me çmimet lokale të 2026-ës." />
+  <meta property="og:image" content="og-cover.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <link rel="manifest" href="manifest.webmanifest" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23C44D27'/%3E%3Ctext x='32' y='44' text-anchor='middle' font-family='Georgia,serif' font-size='36' font-weight='700' fill='%23FAF6F0'%3ET%3C/text%3E%3C/svg%3E" />
+  <style>
+    :root {
+      --bg: #FAF6F0;
+      --surface: #FFFDF9;
+      --subtle: #F2EBE0;
+      --border: #E5DBCC;
+      --border-strong: #CFC1AE;
+      --ink: #1F1915;
+      --ink-2: #5D5148;
+      --muted: #7C6E63;
+      --primary: #C44D27;
+      --primary-hover: #A93F1E;
+      --primary-soft: #FAE8E1;
+      --primary-ink: #9A3412;
+      --sage: #366447;
+      --sage-soft: #E5F1E9;
+      --sage-ink: #244932;
+      --danger: #C53030;
+      --danger-soft: #FDE8E8;
+      --wa: #1E8E4A;
+      --shadow-sm: 0 2px 10px rgba(31, 25, 21, 0.06);
+      --shadow-lg: 0 20px 50px rgba(24, 16, 10, 0.24);
+      --font-serif: Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    [data-theme="dark"] {
+      --bg: #171412;
+      --surface: #211D1A;
+      --subtle: #2B2521;
+      --border: #38302B;
+      --border-strong: #4F443D;
+      --ink: #F4EDE4;
+      --ink-2: #C2B6AA;
+      --muted: #988A7E;
+      --primary: #DF663D;
+      --primary-hover: #EC7952;
+      --primary-soft: rgba(223, 102, 61, 0.18);
+      --primary-ink: #F5A082;
+      --sage: #589A70;
+      --sage-soft: rgba(88, 154, 112, 0.18);
+      --sage-ink: #91CFA7;
+      --danger: #EB5E5E;
+      --danger-soft: rgba(235, 94, 94, 0.18);
+      --wa: #25A85A;
+      --shadow-sm: 0 4px 14px rgba(0, 0, 0, 0.32);
+      --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.56);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html { font-size: 16px; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.5;
+      min-height: 100dvh;
+      -webkit-font-smoothing: antialiased;
+    }
+    button, input, select { font-family: inherit; color: inherit; }
+    button { cursor: pointer; border: none; background: none; }
+    .serif { font-family: var(--font-serif); }
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .app-wrap { min-height: 100dvh; display: flex; flex-direction: column; }
+
+    /* Top Header */
+    .top-bar {
+      position: sticky; top: 0; z-index: 30;
+      background: color-mix(in srgb, var(--bg) 92%, transparent);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 10px 14px;
+    }
+    .top-bar-inner { max-width: 1040px; margin: 0 auto; display: flex; flex-direction: column; gap: 10px; }
+    .top-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .brand-icon {
+      width: 34px; height: 34px; border-radius: 10px; flex-shrink: 0;
+      background: var(--primary); color: #FAF6F0;
+      display: grid; place-items: center; font-family: var(--font-serif); font-weight: 700; font-size: 1.1rem;
+    }
+    .brand-title { font-family: var(--font-serif); font-weight: 700; font-size: 1.05rem; line-height: 1.1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-sub { font-size: 0.72rem; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .top-actions { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
+
+    /* Progress bar for steps 1-4 */
+    .step-progress { display: grid; grid-template-columns: repeat(4, 1fr); gap: 6px; }
+    .step-seg { text-align: left; padding: 0; }
+    .step-bar { height: 5px; border-radius: 99px; background: var(--border); transition: background 200ms; }
+    .step-bar.active { background: var(--primary); }
+    .step-bar.done { background: var(--sage); }
+    .step-lbl { font-size: 0.69rem; font-weight: 600; color: var(--muted); margin-top: 4px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .step-lbl.active { color: var(--ink); }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      font-weight: 700; border-radius: 12px; transition: transform 120ms, opacity 150ms, background 150ms;
+      white-space: nowrap;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #FFFDF9; height: 46px; padding: 0 20px; font-size: 0.92rem; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-sec { background: var(--surface); color: var(--ink); border: 1px solid var(--border); height: 42px; padding: 0 14px; font-size: 0.84rem; }
+    .btn-wa { background: var(--wa); color: #fff; height: 44px; padding: 0 16px; font-size: 0.86rem; }
+    .btn-sm { height: 34px; padding: 0 11px; font-size: 0.78rem; border-radius: 9px; }
+    .btn-icon { width: 36px; height: 36px; padding: 0; border-radius: 10px; background: var(--surface); border: 1px solid var(--border); font-size: 0.95rem; }
+
+    /* Wizard container */
+    .wizard-main {
+      flex: 1; display: flex; flex-direction: column; justify-content: center;
+      width: 100%; max-width: 560px; margin: 0 auto;
+      padding: 18px 14px calc(92px + var(--safe-bottom));
+      animation: fadeStep 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    @keyframes fadeStep { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: translateY(0); } }
+
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 22px; padding: 20px 18px; box-shadow: var(--shadow-sm);
+    }
+    @media (min-width: 640px) { .card { padding: 26px 24px; } }
+    .eyebrow { font-size: 0.72rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; color: var(--primary); }
+    .step-h1 { font-family: var(--font-serif); font-size: clamp(1.45rem, 5vw, 1.95rem); font-weight: 700; line-height: 1.15; margin: 6px 0 8px; }
+    .step-desc { font-size: 0.88rem; color: var(--ink-2); margin: 0 0 18px; }
+
+    .field-lbl { display: block; font-size: 0.74rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin-bottom: 8px; }
+    .input-row { display: flex; gap: 8px; }
+    .input-box {
+      width: 100%; height: 50px; padding: 0 14px;
+      border-radius: 14px; border: 1px solid var(--border); background: var(--bg);
+      font-size: 1rem; color: var(--ink);
+    }
+    .input-box:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px var(--primary-soft); }
+    .budget-big-wrap { position: relative; flex: 1; min-width: 0; }
+    .budget-sym { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); font-family: var(--font-mono); font-weight: 700; color: var(--muted); font-size: 1.05rem; pointer-events: none; }
+    .budget-big { height: 56px; padding-left: 48px; font-family: var(--font-mono); font-size: 1.5rem; font-weight: 700; }
+    .cur-select { height: 56px; padding: 0 12px; border-radius: 14px; border: 1px solid var(--border); background: var(--bg); font-family: var(--font-mono); font-weight: 700; font-size: 0.88rem; flex-shrink: 0; }
+
+    /* Grids & Chips */
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    @media (min-width: 520px) { .grid-4 { grid-template-columns: repeat(4, 1fr); } }
+
+    .preset-card {
+      padding: 12px 10px; border-radius: 14px; border: 1px solid var(--border);
+      background: var(--bg); text-align: left; transition: all 140ms;
+    }
+    .preset-card.active { background: var(--primary); border-color: var(--primary); color: #FFFDF9; }
+    .preset-card .sub { font-size: 0.7rem; opacity: 0.8; }
+    .preset-card .val { font-family: var(--font-mono); font-weight: 700; font-size: 0.92rem; margin-top: 2px; }
+
+    .chips { display: flex; flex-wrap: wrap; gap: 7px; }
+    .chip {
+      padding: 8px 13px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+      border: 1px solid var(--border); background: var(--bg); color: var(--ink-2);
+    }
+    .chip.active { background: var(--primary); border-color: var(--primary); color: #FFFDF9; }
+    .chip.sage { background: var(--sage); border-color: var(--sage); color: #FFFDF9; }
+    .chip.danger { background: var(--danger); border-color: var(--danger); color: #FFFDF9; }
+
+    .city-list { margin-top: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--bg); max-height: 185px; overflow-y: auto; }
+    .city-row {
+      width: 100%; display: flex; align-items: center; justify-content: space-between;
+      padding: 11px 13px; border-bottom: 1px solid var(--border); font-size: 0.85rem; text-align: left;
+    }
+    .city-row:last-child { border-bottom: none; }
+    .info-box { margin-top: 14px; padding: 12px 14px; border-radius: 14px; background: var(--subtle); font-size: 0.8rem; color: var(--ink-2); }
+
+    .stepper-card {
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 13px 14px; border-radius: 14px; background: var(--bg); border: 1px solid var(--border);
+    }
+    .step-btn-sq {
+      width: 38px; height: 38px; border-radius: 10px; background: var(--surface);
+      border: 1px solid var(--border); font-size: 1.2rem; font-weight: 700;
+    }
+
+    /* Fixed Bottom Bar (Wizard & Mobile Nav) */
+    .bottom-bar {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: color-mix(in srgb, var(--surface) 95%, transparent);
+      backdrop-filter: blur(12px); -webkit-backdrop-filter: blur(12px);
+      border-top: 1px solid var(--border);
+      padding: 10px 14px calc(10px + var(--safe-bottom));
+    }
+    .bottom-bar-inner { max-width: 560px; margin: 0 auto; display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+
+    /* Step 5 Plan View */
+    .plan-main {
+      flex: 1; width: 100%; max-width: 1040px; margin: 0 auto;
+      padding: 14px 14px calc(86px + var(--safe-bottom));
+      display: flex; flex-direction: column; gap: 14px;
+      animation: fadeStep 220ms ease-out;
+    }
+    @media (min-width: 640px) { .plan-main { padding-bottom: 36px; } }
+
+    .step-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .pill-mini {
+      padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
+      background: var(--surface); border: 1px solid var(--border); white-space: nowrap; color: var(--ink-2);
+    }
+
+    .summary-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 768px) { .summary-grid { grid-template-columns: 5fr 7fr; } }
+
+    .progress-track { height: 9px; border-radius: 99px; background: var(--subtle); overflow: hidden; margin: 10px 0; }
+    .progress-fill { height: 100%; border-radius: 99px; transition: width 300ms; }
+    .status-badge { font-size: 0.72rem; font-weight: 700; padding: 4px 10px; border-radius: 99px; color: #fff; }
+    .metrics-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; padding-top: 10px; border-top: 1px solid var(--border); font-size: 0.76rem; }
+
+    /* Desktop Tabs */
+    .desktop-tabs { display: none; gap: 6px; background: var(--subtle); padding: 4px; border-radius: 13px; }
+    @media (min-width: 640px) { .desktop-tabs { display: inline-flex; } }
+    .d-tab { padding: 8px 15px; border-radius: 10px; font-size: 0.85rem; font-weight: 700; color: var(--ink-2); }
+    .d-tab.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    /* Mobile Bottom Tab Bar */
+    .mobile-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 35;
+      background: color-mix(in srgb, var(--surface) 96%, transparent);
+      backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+      border-top: 1px solid var(--border);
+      display: grid; grid-template-columns: repeat(4, 1fr);
+      padding: 6px 6px calc(6px + var(--safe-bottom));
+    }
+    @media (min-width: 640px) { .mobile-nav { display: none; } }
+    .m-nav-btn {
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 4px; border-radius: 12px; font-size: 0.68rem; font-weight: 700; color: var(--muted);
+    }
+    .m-nav-btn.active { color: var(--primary); background: var(--primary-soft); }
+    .m-nav-ico { font-size: 1.15rem; line-height: 1; }
+
+    /* Days Grid */
+    .days-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 700px) { .days-grid { grid-template-columns: repeat(2, 1fr); } }
+    @media (min-width: 1000px) { .days-grid { grid-template-columns: repeat(3, 1fr); } }
+
+    .day-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; box-shadow: var(--shadow-sm); }
+    .day-head { padding: 11px 15px; background: var(--subtle); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .day-head.sun { background: var(--primary-soft); }
+    .meal-item { padding: 13px 15px; border-bottom: 1px solid var(--border); display: flex; flex-direction: column; gap: 5px; }
+    .meal-item:last-child { border-bottom: none; }
+    .meal-top { display: flex; justify-content: space-between; align-items: center; gap: 6px; }
+    .meal-tag { font-size: 0.68rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.07em; color: var(--muted); }
+    .meal-name { font-family: var(--font-serif); font-size: 0.98rem; font-weight: 700; text-align: left; color: var(--ink); padding: 0; line-height: 1.28; }
+    .meal-foot { display: flex; justify-content: space-between; align-items: center; font-size: 0.76rem; color: var(--muted); }
+
+    /* Groceries */
+    .groc-layout { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 860px) { .groc-layout { grid-template-columns: 1fr 310px; align-items: start; } }
+    .aisle-card { background: var(--surface); border: 1px solid var(--border); border-radius: 18px; overflow: hidden; margin-bottom: 12px; }
+    .aisle-head { padding: 11px 15px; background: var(--subtle); border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: center; }
+    .groc-row { padding: 11px 14px; border-bottom: 1px solid var(--border); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; }
+    .groc-row:last-child { border-bottom: none; }
+    .groc-row.done { opacity: 0.5; }
+    .groc-row.done .groc-title { text-decoration: line-through; }
+
+    /* Insights */
+    .ins-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
+    @media (min-width: 768px) { .ins-grid { grid-template-columns: repeat(2, 1fr); } }
+    .daily-chart { display: flex; align-items: flex-end; gap: 6px; height: 155px; padding-top: 18px; overflow-x: auto; }
+    .bar-col { flex: 1; min-width: 32px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
+    .bar-stick { width: 100%; max-width: 30px; border-radius: 6px 6px 2px 2px; min-height: 8px; }
+
+    /* Bottom Sheet / Modal */
+    .modal-bg {
+      position: fixed; inset: 0; z-index: 80;
+      background: rgba(16, 12, 9, 0.62); backdrop-filter: blur(4px);
+      display: flex; align-items: flex-end; justify-content: center;
+    }
+    @media (min-width: 640px) { .modal-bg { align-items: center; padding: 18px; } }
+    .modal-box {
+      width: 100%; max-width: 580px; max-height: 88dvh;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 24px 24px 0 0; box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; overflow: hidden;
+    }
+    @media (min-width: 640px) { .modal-box { border-radius: 20px; } }
+    .modal-head { padding: 16px 18px; border-bottom: 1px solid var(--border); display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+    .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
+    .modal-foot { padding: 12px 18px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--border); background: var(--subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
+
+    .toast {
+      position: fixed; bottom: calc(78px + var(--safe-bottom)); left: 50%; transform: translateX(-50%);
+      z-index: 90; background: var(--ink); color: var(--bg);
+      padding: 10px 18px; border-radius: 99px; font-size: 0.8rem; font-weight: 700;
+      box-shadow: var(--shadow-lg); white-space: nowrap;
+    }
+    @media (min-width: 640px) { .toast { bottom: 24px; } }
+    @media print { .no-print { display: none !important; } }
+  </style>
+</head>
+<body>
+  <div id="app" class="app-wrap"></div>
+
+  <script>
+  (function () {
+    'use strict';
+
+    const STORAGE_KEY = 'terroir_shqip_mobile_v1';
+
+    // ==================== 1. KURSET E KËMBIMIT (DHJETOR 2026) ====================
+    const CURRENCIES = {
+      ALL: { code: 'ALL', symbol: 'L', rate: 81.46, dec: 0 },
+      EUR: { code: 'EUR', symbol: '€', rate: 0.912, dec: 2 },
+      USD: { code: 'USD', symbol: '$', rate: 1, dec: 2 },
+      GBP: { code: 'GBP', symbol: '£', rate: 0.768, dec: 2 },
+      CHF: { code: 'CHF', symbol: 'CHF ', rate: 0.835, dec: 2 },
+      TRY: { code: 'TRY', symbol: '₺', rate: 50.6, dec: 0 },
+      MKD: { code: 'MKD', symbol: 'MKD ', rate: 56.1, dec: 0 },
+      RSD: { code: 'RSD', symbol: 'RSD ', rate: 106.8, dec: 0 },
+      BAM: { code: 'BAM', symbol: 'KM ', rate: 1.784, dec: 2 },
+      RON: { code: 'RON', symbol: 'lei ', rate: 4.54, dec: 2 },
+      PLN: { code: 'PLN', symbol: 'zł ', rate: 3.92, dec: 2 },
+      CZK: { code: 'CZK', symbol: 'Kč ', rate: 22.29, dec: 0 },
+      HUF: { code: 'HUF', symbol: 'Ft ', rate: 337.4, dec: 0 },
+      SEK: { code: 'SEK', symbol: 'kr ', rate: 10.35, dec: 0 },
+      NOK: { code: 'NOK', symbol: 'kr ', rate: 9.95, dec: 0 },
+      CAD: { code: 'CAD', symbol: 'C$', rate: 1.424, dec: 2 },
+      AUD: { code: 'AUD', symbol: 'A$', rate: 1.499, dec: 2 },
+      JPY: { code: 'JPY', symbol: '¥', rate: 159.5, dec: 0 },
+      KRW: { code: 'KRW', symbol: '₩', rate: 1335, dec: 0 },
+      INR: { code: 'INR', symbol: '₹', rate: 92.98, dec: 0 },
+      THB: { code: 'THB', symbol: '฿', rate: 33.9, dec: 0 },
+      AED: { code: 'AED', symbol: 'AED ', rate: 3.673, dec: 2 },
+      MXN: { code: 'MXN', symbol: 'MX$', rate: 19.51, dec: 0 },
+      BRL: { code: 'BRL', symbol: 'R$', rate: 5.50, dec: 2 },
+      EGP: { code: 'EGP', symbol: 'E£', rate: 54.77, dec: 0 },
+      MAD: { code: 'MAD', symbol: 'MAD ', rate: 9.75, dec: 2 },
+    };
+
+    // ==================== 2. TRADITAT KULINARE ====================
+    const TRADITIONS = {
+      balkan: { id: 'balkan', name: 'Kuzhina Shqiptare & Ballkanike', short: 'Shqiptare & Ballkan', neighbors: ['greek', 'turkish', 'italian'], rhythm: 'Dreka është vakti kryesor — gjellë me fasule, tavë në furrë dhe sallatë fshati — e rrethuar nga byreku ose vezët në mëngjes dhe darka me kos e djathë.', tip: 'Blini perimet e stinës, vezët e fshatit, gjizën dhe djathin e bardhë në pazarin e lagjes — kurseni 25–40%.', mult: { produce: 0.78, poultry: 0.88, red_meat: 0.92, seafood: 1.05, plant_protein: 0.76, dairy_eggs: 0.95, grains: 0.72, pantry: 0.88 } },
+      italian: { id: 'italian', name: 'Kuzhina Tradicionale Italiane', short: 'Italiane', neighbors: ['greek', 'iberian', 'french', 'balkan'], rhythm: 'Mëngjese të shpejta, dreka me makarona, fasule ose rizoto dhe darka të lehta me supë perimesh ose fritatë.', tip: 'Pazaret lokale rione ofrojnë zarzavate të freskëta me çmim shumë më të ulët se supermarketet.', mult: { produce: 0.86, poultry: 0.94, red_meat: 1.05, seafood: 1.02, plant_protein: 0.82, dairy_eggs: 0.96, grains: 0.78, pantry: 0.86 } },
+      greek: { id: 'greek', name: 'Kuzhina Greke & Mesdhetare', short: 'Greke & Egje', neighbors: ['balkan', 'turkish', 'italian', 'middle_eastern'], rhythm: 'Perime me vaj ulliri, gjellë me thjerrëza e qiqra gjatë javës, mish pule në fundjavë dhe kos me mjaltë.', tip: 'Tregu javor i rrugës (laiki agora) ka çmimet më të mira për domate, limona dhe barëra të freskëta.', mult: { produce: 0.76, poultry: 0.90, red_meat: 1.02, seafood: 0.98, plant_protein: 0.78, dairy_eggs: 0.94, grains: 0.78, pantry: 0.82 } },
+      turkish: { id: 'turkish', name: 'Kuzhina Turke & Anadollake', short: 'Turke', neighbors: ['balkan', 'greek', 'middle_eastern'], rhythm: 'Mëngjese të bollshme me vezë, domate e bukë të ngrohtë, të shoqëruara nga supa me thjerrëza, pilaf dhe fasule.', tip: 'Pazari javor (semt pazarı) ofron barëra, speca dhe bishtajore me çmime shumë ekonomike.', mult: { produce: 0.70, poultry: 0.82, red_meat: 1.18, seafood: 0.98, plant_protein: 0.68, dairy_eggs: 0.90, grains: 0.65, pantry: 0.82 } },
+      iberian: { id: 'iberian', name: 'Kuzhina Spanjolle & Portugeze', short: 'Iberike', neighbors: ['italian', 'french', 'north_african', 'latin_american'], rhythm: 'Drekë e ngrohtë me thjerrëza ose oriz me pulë, ndërsa darkat mbeten të lehta me tortilla patatesh.', tip: 'Tregjet bashkiake (mercados) janë më ekonomike për bishtajore, perime dhe peshk të freskët.', mult: { produce: 0.80, poultry: 0.86, red_meat: 0.95, seafood: 0.90, plant_protein: 0.78, dairy_eggs: 0.92, grains: 0.78, pantry: 0.84 } },
+      french: { id: 'french', name: 'Kuzhina Franceze & Alpine', short: 'Franceze & Alpine', neighbors: ['italian', 'iberian', 'central_east_europe', 'nordic_british'], rhythm: 'Omëletë me erëza ose bukë e thekur në mëngjes dhe darka bistroje me thjerrëza jeshile, presh e mustardë.', tip: 'Blini perimet rrënjore, preshin dhe mollët në tregjet e hapura; thjerrëzat dhe tërshëra ulin kostot.', mult: { produce: 0.95, poultry: 1.02, red_meat: 1.08, seafood: 1.05, plant_protein: 0.88, dairy_eggs: 0.92, grains: 0.86, pantry: 0.95 } },
+      central_east_europe: { id: 'central_east_europe', name: 'Evropa Qendrore & Lindore', short: 'Evropa Qendrore', neighbors: ['balkan', 'nordic_british', 'french'], rhythm: 'Supa të ngrohta në drekë (patate, borsht), pulë me spec të kuq dhe bukë integrale me gjizë në mëngjes.', tip: 'Supermarketet discount dhe tregjet lokale ofrojnë vlerë të shkëlqyer për patate, lakër dhe bulmet.', mult: { produce: 0.82, poultry: 0.84, red_meat: 0.92, seafood: 1.08, plant_protein: 0.80, dairy_eggs: 0.82, grains: 0.76, pantry: 0.88 } },
+      nordic_british: { id: 'nordic_british', name: 'Kuzhina Britanike & Nordike', short: 'Britanike & Nordike', neighbors: ['central_east_europe', 'french', 'north_american'], rhythm: 'Tërshërë e ngrohtë në mëngjes, dreka praktike dhe darka me salmon me kopër ose tavë thjerrëzash.', tip: 'Tërshëra, bishtajoret dhe perimet rrënjore ulin faturën javore ndjeshëm.', mult: { produce: 0.98, poultry: 0.92, red_meat: 1.04, seafood: 0.94, plant_protein: 0.86, dairy_eggs: 0.88, grains: 0.82, pantry: 0.94 } },
+      north_american: { id: 'north_american', name: 'Kuzhina e Amerikës së Veriut', short: 'Amerikane', neighbors: ['latin_american', 'nordic_british', 'italian'], rhythm: 'Mëngjese të shpejta me proteina, tasa me drithëra në drekë dhe tava furre ose chili në darkë.', tip: 'Kofshët e pulës, fasulet e thata dhe tërshëra kursejnë 25–35% në supermarket.', mult: { produce: 1.0, poultry: 0.96, red_meat: 1.02, seafood: 1.06, plant_protein: 0.88, dairy_eggs: 0.94, grains: 0.90, pantry: 0.94 } },
+      latin_american: { id: 'latin_american', name: 'Kuzhina Latine & Meksikane', short: 'Latine', neighbors: ['iberian', 'north_american'], rhythm: 'Vezë me tortilla misri në mëngjes, drekë me fasule të zeza e oriz dhe darka me tako.', tip: 'Tregjet lokale ofrojnë tortilla të freskëta dhe fasule me çmim minimal.', mult: { produce: 0.72, poultry: 0.78, red_meat: 0.92, seafood: 0.98, plant_protein: 0.65, dairy_eggs: 0.90, grains: 0.68, pantry: 0.82 } },
+      middle_eastern: { id: 'middle_eastern', name: 'Kuzhina e Lindjes së Mesme', short: 'Lindja e Mesme', neighbors: ['turkish', 'north_african', 'greek', 'south_asian'], rhythm: 'Mëngjese me shakshuka dhe dreka me mujadara (thjerrëza e oriz) dhe qiqra.', tip: 'Buka pite e freskët dhe bishtajoret e hapura janë baza më ekonomike.', mult: { produce: 0.76, poultry: 0.80, red_meat: 1.02, seafood: 1.05, plant_protein: 0.68, dairy_eggs: 0.92, grains: 0.70, pantry: 0.84 } },
+      north_african: { id: 'north_african', name: 'Kuzhina e Afrikës së Veriut', short: 'Afrikë e Veriut', neighbors: ['middle_eastern', 'iberian'], rhythm: 'Kuskus tradicional me perime e qiqra dhe supa aromatike me erëza të ngrohta.', tip: 'Pazaret lokale ofrojnë karrota, kungulleshka dhe kuskus me çmime tejet të ulëta.', mult: { produce: 0.68, poultry: 0.78, red_meat: 1.04, seafood: 0.92, plant_protein: 0.66, dairy_eggs: 0.94, grains: 0.64, pantry: 0.80 } },
+      south_asian: { id: 'south_asian', name: 'Kuzhina e Azisë Jugore', short: 'Indiane', neighbors: ['southeast_asian', 'middle_eastern', 'east_asian'], rhythm: 'Dal me thjerrëza, qiqra me erëza dhe oriz basmati — proteina bimore të plota me kosto minimale.', tip: 'Tregjet lokale të perimeve dhe drithërave kanë çmime fantastike për dal, oriz dhe erëza.', mult: { produce: 0.62, poultry: 0.72, red_meat: 0.98, seafood: 0.94, plant_protein: 0.58, dairy_eggs: 0.82, grains: 0.56, pantry: 0.72 } },
+      east_asian: { id: 'east_asian', name: 'Kuzhina e Azisë Lindore', short: 'Japoni / Kore', neighbors: ['southeast_asian', 'south_asian'], rhythm: 'Oriz në avull, supë e ngrohtë miso ose kimchi, tofu, vezë dhe perime në tigan.', tip: 'Tofu, lakra, vezët dhe orizi janë baza më ekonomike në çdo qytet aziatik.', mult: { produce: 0.92, poultry: 0.78, red_meat: 1.16, seafood: 0.88, plant_protein: 0.62, dairy_eggs: 1.18, grains: 0.72, pantry: 0.78 } },
+      southeast_asian: { id: 'southeast_asian', name: 'Kuzhina e Azisë Juglindore', short: 'Azi Juglindore', neighbors: ['east_asian', 'south_asian'], rhythm: 'Kerri aromatik me kokos, supa me makarona orizi dhe fërgesa të shpejta me erëza të freskëta.', tip: 'Tregjet e mëngjesit ofrojnë oriz, tofu dhe pulë me gjysmën e çmimit të supermarketeve.', mult: { produce: 0.66, poultry: 0.68, red_meat: 1.08, seafood: 0.82, plant_protein: 0.56, dairy_eggs: 1.24, grains: 0.58, pantry: 0.72 } }
+    };
+
+    // ==================== 3. SHTETET & QYTETET (NUMBEO 2026) ====================
+    const COUNTRIES = [
+      { code: 'AL', name: 'Shqipëri', alt: 'albania shqiperia', flag: '🇦🇱', idx: 46.6, cur: 'ALL', tr: 'balkan' },
+      { code: 'XK', name: 'Kosovë', alt: 'kosovo kosova', flag: '🇽🇰', idx: 35.1, cur: 'EUR', tr: 'balkan' },
+      { code: 'MK', name: 'Maqedoni e Veriut', alt: 'north macedonia maqedonia', flag: '🇲🇰', idx: 34.6, cur: 'MKD', tr: 'balkan' },
+      { code: 'ME', name: 'Mali i Zi', alt: 'montenegro', flag: '🇲🇪', idx: 40.7, cur: 'EUR', tr: 'balkan' },
+      { code: 'IT', name: 'Itali', alt: 'italy italia', flag: '🇮🇹', idx: 63.8, cur: 'EUR', tr: 'italian' },
+      { code: 'GR', name: 'Greqi', alt: 'greece greqia', flag: '🇬🇷', idx: 51.7, cur: 'EUR', tr: 'greek' },
+      { code: 'DE', name: 'Gjermani', alt: 'germany deutschland', flag: '🇩🇪', idx: 64.6, cur: 'EUR', tr: 'central_east_europe' },
+      { code: 'CH', name: 'Zvicër', alt: 'switzerland zvicra', flag: '🇨🇭', idx: 109.5, cur: 'CHF', tr: 'french' },
+      { code: 'GB', name: 'Mbretëria e Bashkuar', alt: 'uk united kingdom anglia england', flag: '🇬🇧', idx: 64.8, cur: 'GBP', tr: 'nordic_british' },
+      { code: 'FR', name: 'Francë', alt: 'france franca', flag: '🇫🇷', idx: 73.8, cur: 'EUR', tr: 'french' },
+      { code: 'ES', name: 'Spanjë', alt: 'spain spanja', flag: '🇪🇸', idx: 51.9, cur: 'EUR', tr: 'iberian' },
+      { code: 'PT', name: 'Portugali', alt: 'portugal', flag: '🇵🇹', idx: 47.5, cur: 'EUR', tr: 'iberian' },
+      { code: 'TR', name: 'Turqi', alt: 'turkey turqia', flag: '🇹🇷', idx: 40.0, cur: 'TRY', tr: 'turkish' },
+      { code: 'AT', name: 'Austri', alt: 'austria', flag: '🇦🇹', idx: 72.1, cur: 'EUR', tr: 'central_east_europe' },
+      { code: 'NL', name: 'Holandë', alt: 'netherlands holland', flag: '🇳🇱', idx: 67.4, cur: 'EUR', tr: 'nordic_british' },
+      { code: 'BE', name: 'Belgjikë', alt: 'belgium', flag: '🇧🇪', idx: 68.1, cur: 'EUR', tr: 'french' },
+      { code: 'HR', name: 'Kroaci', alt: 'croatia', flag: '🇭🇷', idx: 49.7, cur: 'EUR', tr: 'balkan' },
+      { code: 'RS', name: 'Serbi', alt: 'serbia', flag: '🇷🇸', idx: 39.8, cur: 'RSD', tr: 'balkan' },
+      { code: 'BA', name: 'Bosnjë', alt: 'bosnia', flag: '🇧🇦', idx: 39.3, cur: 'BAM', tr: 'balkan' },
+      { code: 'RO', name: 'Rumani', alt: 'romania', flag: '🇷🇴', idx: 38.6, cur: 'RON', tr: 'central_east_europe' },
+      { code: 'PL', name: 'Poloni', alt: 'poland', flag: '🇵🇱', idx: 41.0, cur: 'PLN', tr: 'central_east_europe' },
+      { code: 'CZ', name: 'Çeki', alt: 'czech republic czechia', flag: '🇨🇿', idx: 50.7, cur: 'CZK', tr: 'central_east_europe' },
+      { code: 'HU', name: 'Hungari', alt: 'hungary', flag: '🇭🇺', idx: 49.7, cur: 'HUF', tr: 'central_east_europe' },
+      { code: 'SE', name: 'Suedi', alt: 'sweden', flag: '🇸🇪', idx: 67.5, cur: 'SEK', tr: 'nordic_british' },
+      { code: 'NO', name: 'Norvegji', alt: 'norway', flag: '🇳🇴', idx: 89.4, cur: 'NOK', tr: 'nordic_british' },
+      { code: 'US', name: 'SHBA', alt: 'usa united states america amerike', flag: '🇺🇸', idx: 76.4, cur: 'USD', tr: 'north_american' },
+      { code: 'CA', name: 'Kanada', alt: 'canada', flag: '🇨🇦', idx: 69.2, cur: 'CAD', tr: 'north_american' },
+      { code: 'AU', name: 'Australi', alt: 'australia', flag: '🇦🇺', idx: 82.2, cur: 'AUD', tr: 'north_american' },
+      { code: 'MX', name: 'Meksikë', alt: 'mexico', flag: '🇲🇽', idx: 49.6, cur: 'MXN', tr: 'latin_american' },
+      { code: 'BR', name: 'Brazil', alt: 'brazil', flag: '🇧🇷', idx: 33.0, cur: 'BRL', tr: 'latin_american' },
+      { code: 'AE', name: 'Emiratet', alt: 'uae dubai', flag: '🇦🇪', idx: 45.4, cur: 'AED', tr: 'middle_eastern' },
+      { code: 'EG', name: 'Egjipt', alt: 'egypt', flag: '🇪🇬', idx: 22.5, cur: 'EGP', tr: 'middle_eastern' },
+      { code: 'MA', name: 'Marok', alt: 'morocco', flag: '🇲🇦', idx: 33.6, cur: 'MAD', tr: 'north_african' },
+      { code: 'IN', name: 'Indi', alt: 'india', flag: '🇮🇳', idx: 21.4, cur: 'INR', tr: 'south_asian' },
+      { code: 'JP', name: 'Japoni', alt: 'japan', flag: '🇯🇵', idx: 58.2, cur: 'JPY', tr: 'east_asian' },
+      { code: 'KR', name: 'Kore e Jugut', alt: 'south korea', flag: '🇰🇷', idx: 72.2, cur: 'KRW', tr: 'east_asian' },
+      { code: 'TH', name: 'Tajlandë', alt: 'thailand', flag: '🇹🇭', idx: 43.5, cur: 'THB', tr: 'southeast_asian' },
+    ];
+    const COUNTRY_MAP = Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
+
+    const CITIES = [
+      { id: 'tirana-al', name: 'Tiranë', alt: 'tirana', cc: 'AL', idx: 52.1 },
+      { id: 'durres-al', name: 'Durrës', alt: 'durres', cc: 'AL', idx: 44.8 },
+      { id: 'vlore-al', name: 'Vlorë', alt: 'vlora vlore', cc: 'AL', idx: 46.2 },
+      { id: 'shkoder-al', name: 'Shkodër', alt: 'shkodra shkoder', cc: 'AL', idx: 43.5 },
+      { id: 'elbasan-al', name: 'Elbasan', alt: 'elbasan', cc: 'AL', idx: 42.0 },
+      { id: 'korce-al', name: 'Korçë', alt: 'korca korce', cc: 'AL', idx: 42.8 },
+      { id: 'fier-al', name: 'Fier', alt: 'fier', cc: 'AL', idx: 41.5 },
+      { id: 'sarande-al', name: 'Sarandë', alt: 'saranda sarande', cc: 'AL', idx: 48.0 },
+      { id: 'prishtine-xk', name: 'Prishtinë', alt: 'pristina prishtina', cc: 'XK', idx: 36.6 },
+      { id: 'prizren-xk', name: 'Prizren', alt: 'prizren', cc: 'XK', idx: 34.0 },
+      { id: 'shkup-mk', name: 'Shkup', alt: 'skopje', cc: 'MK', idx: 39.0 },
+      { id: 'podgorice-me', name: 'Podgoricë', alt: 'podgorica', cc: 'ME', idx: 43.4 },
+      { id: 'rome-it', name: 'Romë', alt: 'rome roma', cc: 'IT', idx: 66.3 },
+      { id: 'milano-it', name: 'Milano', alt: 'milan', cc: 'IT', idx: 73.6 },
+      { id: 'athine-gr', name: 'Athinë', alt: 'athens', cc: 'GR', idx: 56.0 },
+      { id: 'selanik-gr', name: 'Selanik', alt: 'thessaloniki', cc: 'GR', idx: 59.7 },
+      { id: 'stamboll-tr', name: 'Stamboll', alt: 'istanbul', cc: 'TR', idx: 45.1 },
+      { id: 'berlin-de', name: 'Berlin', alt: 'berlin', cc: 'DE', idx: 67.2 },
+      { id: 'mynih-de', name: 'Mynih', alt: 'munich munchen', cc: 'DE', idx: 68.7 },
+      { id: 'zyrih-ch', name: 'Zyrih', alt: 'zurich', cc: 'CH', idx: 120.8 },
+      { id: 'londer-gb', name: 'Londër', alt: 'london', cc: 'GB', idx: 72.3 },
+      { id: 'paris-fr', name: 'Paris', alt: 'paris', cc: 'FR', idx: 76.3 },
+      { id: 'madrid-es', name: 'Madrid', alt: 'madrid', cc: 'ES', idx: 56.7 },
+      { id: 'barcelone-es', name: 'Barcelonë', alt: 'barcelona', cc: 'ES', idx: 60.9 },
+      { id: 'lisbone-pt', name: 'Lisbonë', alt: 'lisbon', cc: 'PT', idx: 52.0 },
+      { id: 'vjene-at', name: 'Vjenë', alt: 'vienna wien', cc: 'AT', idx: 68.0 },
+      { id: 'amsterdam-nl', name: 'Amsterdam', alt: 'amsterdam', cc: 'NL', idx: 73.4 },
+      { id: 'bruksel-be', name: 'Bruksel', alt: 'brussels', cc: 'BE', idx: 75.6 },
+      { id: 'zagreb-hr', name: 'Zagreb', alt: 'zagreb', cc: 'HR', idx: 51.6 },
+      { id: 'beograd-rs', name: 'Beograd', alt: 'belgrade', cc: 'RS', idx: 44.2 },
+      { id: 'sarajeve-ba', name: 'Sarajevë', alt: 'sarajevo', cc: 'BA', idx: 42.5 },
+      { id: 'bukuresht-ro', name: 'Bukuresht', alt: 'bucharest', cc: 'RO', idx: 42.3 },
+      { id: 'varshave-pl', name: 'Varshavë', alt: 'warsaw', cc: 'PL', idx: 45.0 },
+      { id: 'prage-cz', name: 'Pragë', alt: 'prague', cc: 'CZ', idx: 50.9 },
+      { id: 'budapest-hu', name: 'Budapest', alt: 'budapest', cc: 'HU', idx: 49.0 },
+      { id: 'stokholm-se', name: 'Stokholm', alt: 'stockholm', cc: 'SE', idx: 72.8 },
+      { id: 'oslo-no', name: 'Oslo', alt: 'oslo', cc: 'NO', idx: 102.8 },
+      { id: 'nyc-us', name: 'Nju Jork', alt: 'new york nyc', cc: 'US', idx: 100.0 },
+      { id: 'chicago-us', name: 'Çikago', alt: 'chicago', cc: 'US', idx: 82.2 },
+      { id: 'toronto-ca', name: 'Toronto', alt: 'toronto', cc: 'CA', idx: 69.6 },
+      { id: 'sydney-au', name: 'Sidnej', alt: 'sydney', cc: 'AU', idx: 90.7 },
+      { id: 'dubai-ae', name: 'Dubai', alt: 'dubai', cc: 'AE', idx: 54.6 },
+      { id: 'kajro-eg', name: 'Kajro', alt: 'cairo', cc: 'EG', idx: 23.8 },
+      { id: 'casablanca-ma', name: 'Kazablankë', alt: 'casablanca', cc: 'MA', idx: 37.5 },
+      { id: 'mumbai-in', name: 'Mumbai', alt: 'mumbai', cc: 'IN', idx: 27.2 },
+      { id: 'tokio-jp', name: 'Tokio', alt: 'tokyo', cc: 'JP', idx: 68.1 },
+      { id: 'seul-kr', name: 'Seul', alt: 'seoul', cc: 'KR', idx: 96.8 },
+      { id: 'bangkok-th', name: 'Bangkok', alt: 'bangkok', cc: 'TH', idx: 51.6 },
+      { id: 'mexico-mx', name: 'Meksiko Siti', alt: 'mexico city', cc: 'MX', idx: 53.4 },
+      { id: 'saopaulo-br', name: 'Sao Paulo', alt: 'sao paulo', cc: 'BR', idx: 38.1 },
+    ];
+    const QUICK_CITIES = ['tirana-al', 'durres-al', 'vlore-al', 'shkoder-al', 'prishtine-xk', 'rome-it', 'londer-gb', 'berlin-de', 'zyrih-ch', 'nyc-us'];
+
+    // ==================== 4. PËRBËRËSIT ====================
+    const AISLES = {
+      produce: { label: 'Perime & Fruta të Freskëta', order: 1, color: '#366447' },
+      protein: { label: 'Mish, Pulë, Peshk & Tofu', order: 2, color: '#C44D27' },
+      dairy_eggs: { label: 'Bulmet & Vezë', order: 3, color: '#C98A1C' },
+      grains_legumes: { label: 'Drithëra, Bukë & Bishtajore', order: 4, color: '#7D5A38' },
+      pantry: { label: 'Qilar, Vajra & Erëza', order: 5, color: '#4A6E82' },
+    };
+
+    const INGREDIENTS = {
+      tomato: { name: 'Domate të freskëta', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 5.4, alg: [], perish: true, syn: ['domate', 'tomato', 'tomatoes'] },
+      onion: { name: 'Qepë e thatë', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 2.8, alg: ['allium'], perish: false, syn: ['qepe', 'qepë', 'onion', 'onions'] },
+      scallion: { name: 'Qepë të njoma', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 6.5, alg: ['allium'], perish: true, syn: ['qepe', 'qepë të njoma', 'scallion'] },
+      garlic: { name: 'Hudhër', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 8.5, alg: ['allium'], perish: false, syn: ['hudher', 'hudhër', 'hudhra', 'garlic'] },
+      potato: { name: 'Patate', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 2.9, alg: [], perish: false, syn: ['patate', 'potato', 'potatoes'] },
+      sweet_potato: { name: 'Patate e ëmbël', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 3.8, alg: [], perish: false, syn: ['patate e embel', 'sweet potato'] },
+      carrot: { name: 'Karrota', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 2.9, alg: [], perish: false, syn: ['karrote', 'karrota', 'carrot'] },
+      bell_pepper: { name: 'Speca të freskët', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 6.2, alg: [], perish: true, syn: ['spec', 'speca', 'pepper', 'peppers'] },
+      chili: { name: 'Spec djegës', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 8.0, alg: [], perish: true, syn: ['djeges', 'chili', 'spicy'] },
+      spinach: { name: 'Spinaq i freskët', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 8.2, alg: [], perish: true, syn: ['spinaq', 'spinach'] },
+      kale: { name: 'Lakër jeshile / Pazie', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 6.8, alg: [], perish: true, syn: ['pazie', 'laker', 'kale'] },
+      cabbage: { name: 'Lakër e bardhë', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 2.6, alg: [], perish: false, syn: ['laker', 'lakër', 'cabbage'] },
+      bok_choy: { name: 'Lakër aziatike (Bok Choy)', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 5.5, alg: [], perish: true, syn: ['laker', 'bok choy'] },
+      broccoli: { name: 'Brokoli', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 5.2, alg: [], perish: true, syn: ['brokoli', 'broccoli'] },
+      zucchini: { name: 'Kungulleshka', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 4.6, alg: [], perish: true, syn: ['kungulleshka', 'kungull', 'zucchini'] },
+      eggplant: { name: 'Patëllxhanë', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 5.0, alg: [], perish: true, syn: ['patellxhan', 'patëllxhan', 'eggplant'] },
+      cucumber: { name: 'Kastravec', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 3.8, alg: [], perish: true, syn: ['kastravec', 'cucumber'] },
+      lettuce: { name: 'Sallatë jeshile', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 6.2, alg: [], perish: true, syn: ['sallate', 'lettuce'] },
+      leek: { name: 'Presh', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 5.8, alg: ['allium'], perish: true, syn: ['presh', 'leek', 'qepe'] },
+      celery: { name: 'Selino', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 4.2, alg: [], perish: true, syn: ['selino', 'celery'] },
+      mushroom: { name: 'Kërpudha', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 8.8, alg: [], perish: true, syn: ['kerpudha', 'kërpudha', 'mushroom', 'mushrooms'] },
+      peas: { name: 'Bizele', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 4.5, alg: [], perish: false, syn: ['bizele', 'peas'] },
+      green_beans: { name: 'Mashurka', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 5.4, alg: [], perish: true, syn: ['mashurka', 'green beans'] },
+      corn: { name: 'Misër i ëmbël', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 4.4, alg: [], perish: false, syn: ['miser', 'corn'] },
+      beetroot: { name: 'Panxhar i kuq', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 4.0, alg: [], perish: false, syn: ['panxhar', 'beet'] },
+      ginger: { name: 'Xhenxhefil i freskët', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 9.0, alg: [], perish: false, syn: ['xhenxhefil', 'ginger'] },
+      lemon: { name: 'Limon', aisle: 'produce', bucket: 'produce', unit: 'pcs', usd: 0.72, alg: [], perish: false, syn: ['limon', 'lemon'] },
+      lime: { name: 'Lime', aisle: 'produce', bucket: 'produce', unit: 'pcs', usd: 0.58, alg: [], perish: false, syn: ['lime', 'limon'] },
+      apple: { name: 'Mollë', aisle: 'produce', bucket: 'produce', unit: 'pcs', usd: 0.92, alg: [], perish: false, syn: ['molle', 'mollë', 'apple'] },
+      banana: { name: 'Banane', aisle: 'produce', bucket: 'produce', unit: 'pcs', usd: 0.34, alg: [], perish: true, syn: ['banane', 'banana'] },
+      orange: { name: 'Portokalle', aisle: 'produce', bucket: 'produce', unit: 'pcs', usd: 0.85, alg: [], perish: false, syn: ['portokall', 'orange'] },
+      berries: { name: 'Fruta pylli', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 11.5, alg: [], perish: true, syn: ['fruta pylli', 'berries'] },
+      parsley: { name: 'Majdanoz i freskët', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 12.0, alg: [], perish: true, syn: ['majdanoz', 'parsley'] },
+      cilantro: { name: 'Koriandër e freskët', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 12.0, alg: [], perish: true, syn: ['koriander', 'koriandër', 'cilantro', 'coriander'] },
+      herbs: { name: 'Kopër / Nenexhik / Borzilok', aisle: 'produce', bucket: 'produce', unit: 'g', usd: 14.0, alg: [], perish: true, syn: ['koper', 'nenexhik', 'borzilok', 'basil', 'dill', 'mint'] },
+
+      chicken_breast: { name: 'Fileto Pule', aisle: 'protein', bucket: 'poultry', unit: 'g', usd: 13.5, alg: [], animal: true, meat: true, perish: true, syn: ['pule', 'pulë', 'chicken', 'mish'] },
+      chicken_thigh: { name: 'Kofshë Pule', aisle: 'protein', bucket: 'poultry', unit: 'g', usd: 9.8, alg: [], animal: true, meat: true, perish: true, syn: ['pule', 'pulë', 'chicken', 'mish'] },
+      ground_beef: { name: 'Mish Viçi i grirë', aisle: 'protein', bucket: 'red_meat', unit: 'g', usd: 18.5, alg: ['red_meat'], animal: true, meat: true, perish: true, syn: ['vic', 'viç', 'mish i kuq', 'beef', 'mish'] },
+      lamb: { name: 'Mish Qingji', aisle: 'protein', bucket: 'red_meat', unit: 'g', usd: 24.5, alg: ['red_meat'], animal: true, meat: true, perish: true, syn: ['qingj', 'mish i kuq', 'lamb', 'mish'] },
+      white_fish: { name: 'Fileto Peshku i bardhë', aisle: 'protein', bucket: 'seafood', unit: 'g', usd: 19.0, alg: ['fish'], animal: true, seafood: true, perish: true, syn: ['peshk', 'fish'] },
+      salmon: { name: 'Fileto Salmoni', aisle: 'protein', bucket: 'seafood', unit: 'g', usd: 24.0, alg: ['fish'], animal: true, seafood: true, perish: true, syn: ['salmon', 'peshk', 'fish'] },
+      tuna: { name: 'Ton / Sardele konservë', aisle: 'protein', bucket: 'seafood', unit: 'g', usd: 12.5, alg: ['fish'], animal: true, seafood: true, perish: false, syn: ['ton', 'peshk', 'tuna', 'fish'] },
+      tofu: { name: 'Tofu', aisle: 'protein', bucket: 'plant_protein', unit: 'g', usd: 6.4, alg: ['soy'], perish: true, syn: ['tofu', 'soje', 'soy'] },
+
+      white_beans: { name: 'Fasule të bardha', aisle: 'grains_legumes', bucket: 'plant_protein', unit: 'g', usd: 4.0, alg: [], perish: false, syn: ['fasule', 'grosh', 'beans'] },
+      black_beans: { name: 'Fasule të zeza', aisle: 'grains_legumes', bucket: 'plant_protein', unit: 'g', usd: 3.9, alg: [], perish: false, syn: ['fasule', 'beans'] },
+      chickpeas: { name: 'Qiqra', aisle: 'grains_legumes', bucket: 'plant_protein', unit: 'g', usd: 4.2, alg: [], perish: false, syn: ['qiqra', 'humus', 'chickpeas'] },
+      red_lentils: { name: 'Thjerrëza të kuqe', aisle: 'grains_legumes', bucket: 'plant_protein', unit: 'g', usd: 4.5, alg: [], perish: false, syn: ['thjerreza', 'thjerrëza', 'lentils'] },
+      brown_lentils: { name: 'Thjerrëza jeshile / kafe', aisle: 'grains_legumes', bucket: 'plant_protein', unit: 'g', usd: 4.4, alg: [], perish: false, syn: ['thjerreza', 'thjerrëza', 'lentils'] },
+
+      eggs: { name: 'Vezë fshati', aisle: 'dairy_eggs', bucket: 'dairy_eggs', unit: 'pcs', usd: 0.44, alg: ['eggs'], animal: true, perish: true, syn: ['veze', 'vezë', 'egg', 'eggs'] },
+      yogurt: { name: 'Kos natyral', aisle: 'dairy_eggs', bucket: 'dairy_eggs', unit: 'g', usd: 6.2, alg: ['dairy'], animal: true, perish: true, syn: ['kos', 'bulmet', 'yogurt'] },
+      feta: { name: 'Djathë i bardhë', aisle: 'dairy_eggs', bucket: 'dairy_eggs', unit: 'g', usd: 18.0, alg: ['dairy'], animal: true, perish: true, syn: ['djathe', 'djathë', 'bulmet', 'cheese', 'feta'] },
+      curd_cheese: { name: 'Gjizë e freskët / Ricotta', aisle: 'dairy_eggs', bucket: 'dairy_eggs', unit: 'g', usd: 9.8, alg: ['dairy'], animal: true, perish: true, syn: ['gjize', 'gjizë', 'djathe', 'bulmet'] },
+      hard_cheese: { name: 'Djathë kaçkavall / Parmigiano', aisle: 'dairy_eggs', bucket: 'dairy_eggs', unit: 'g', usd: 21.0, alg: ['dairy'], animal: true, perish: true, syn: ['kackavall', 'djathe', 'bulmet', 'cheese'] },
+      butter: { name: 'Gjalpë', aisle: 'dairy_eggs', bucket: 'dairy_eggs', unit: 'g', usd: 13.5, alg: ['dairy'], animal: true, perish: true, syn: ['gjalpe', 'gjalpë', 'bulmet', 'butter'] },
+
+      rice: { name: 'Oriz kokërrgjatë', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 4.2, alg: [], perish: false, syn: ['oriz', 'rice'] },
+      short_rice: { name: 'Oriz për tavë / rizoto', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 5.2, alg: [], perish: false, syn: ['oriz', 'rice'] },
+      oats: { name: 'Tërshërë', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 4.0, alg: [], perish: false, syn: ['tershere', 'tërshërë', 'oats'] },
+      bread: { name: 'Bukë furre / integrale', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 6.4, alg: ['gluten'], perish: true, syn: ['buke', 'bukë', 'gluten', 'bread'] },
+      flatbread: { name: 'Bukë pite / Roti', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 6.0, alg: ['gluten'], perish: true, syn: ['buke', 'pite', 'gluten'] },
+      tortilla: { name: 'Tortilla misri', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 5.2, alg: [], perish: true, syn: ['tortilla', 'miser'] },
+      pasta: { name: 'Makarona', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 4.0, alg: ['gluten'], perish: false, syn: ['makarona', 'pasta', 'gluten'] },
+      rice_noodles: { name: 'Makarona orizi', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 6.5, alg: [], perish: false, syn: ['makarona orizi', 'noodles'] },
+      phyllo: { name: 'Petë byreku', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 8.5, alg: ['gluten'], perish: true, syn: ['pete', 'byrek', 'gluten'] },
+      bulgur: { name: 'Bullgur / Kuskus', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 5.0, alg: ['gluten'], perish: false, syn: ['bullgur', 'kuskus', 'gluten'] },
+      cornmeal: { name: 'Miell misri (Kaçamak)', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 3.6, alg: [], perish: false, syn: ['miell misri', 'kacamak'] },
+      quinoa: { name: 'Kuinoa', aisle: 'grains_legumes', bucket: 'grains', unit: 'g', usd: 8.5, alg: [], perish: false, syn: ['kuinoa', 'quinoa'] },
+
+      olive_oil: { name: 'Vaj ulliri ekstra i virgjër', aisle: 'pantry', bucket: 'pantry', unit: 'ml', usd: 15.5, alg: [], perish: false, syn: ['vaj ulliri', 'vaj'] },
+      oil: { name: 'Vaj gatimi', aisle: 'pantry', bucket: 'pantry', unit: 'ml', usd: 5.8, alg: [], perish: false, syn: ['vaj'] },
+      canned_tomato: { name: 'Salcë domatesh e grirë', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 4.2, alg: [], perish: false, syn: ['domate', 'salce'] },
+      tomato_paste: { name: 'Salcë e koncentruar domateje', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 8.0, alg: [], perish: false, syn: ['domate', 'salce'] },
+      coconut_milk: { name: 'Qumësht kokosi', aisle: 'pantry', bucket: 'pantry', unit: 'ml', usd: 6.8, alg: [], perish: false, syn: ['kokos', 'coconut'] },
+      soy_sauce: { name: 'Salcë soje', aisle: 'pantry', bucket: 'pantry', unit: 'ml', usd: 9.5, alg: ['soy', 'gluten'], perish: false, syn: ['soje', 'soy'] },
+      miso: { name: 'Pastë miso', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 16.0, alg: ['soy'], perish: false, syn: ['miso', 'soje'] },
+      sesame_oil: { name: 'Vaj / Fara susami', aisle: 'pantry', bucket: 'pantry', unit: 'ml', usd: 22.0, alg: ['sesame'], perish: false, syn: ['susam', 'sesame'] },
+      peanut_butter: { name: 'Gjalpë kikiriku', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 9.5, alg: ['peanuts'], perish: false, syn: ['kikirike', 'kikirikë', 'peanut'] },
+      nuts: { name: 'Arra / Bajame', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 19.5, alg: ['tree_nuts'], perish: false, syn: ['arra', 'bajame', 'nuts'] },
+      olives: { name: 'Ullinj tryeze', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 12.5, alg: [], perish: false, syn: ['ullinj', 'ulli', 'olives'] },
+      honey: { name: 'Mjaltë natyral', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 14.0, alg: [], perish: false, syn: ['mjalte', 'mjaltë', 'honey'] },
+      vinegar: { name: 'Uthull rrushi / molle', aisle: 'pantry', bucket: 'pantry', unit: 'ml', usd: 6.0, alg: [], perish: false, syn: ['uthull', 'vinegar'] },
+      mustard: { name: 'Mustardë', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 11.0, alg: [], perish: false, syn: ['mustarde', 'mustard'] },
+      kimchi: { name: 'Kimchi', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 12.5, alg: ['allium'], perish: true, syn: ['kimchi', 'laker', 'djeges'] },
+      curry_paste: { name: 'Pastë kerri', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 18.0, alg: [], perish: false, syn: ['kerri', 'curry', 'djeges'] },
+      spices_med: { name: 'Rigon, Spec i kuq & Dafinë', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 26.0, alg: [], perish: false, syn: ['rigon', 'ereza'] },
+      spices_warm: { name: 'Qimnon, Shafran Indie & Kanellë', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 28.0, alg: [], perish: false, syn: ['qimnon', 'kanelle', 'ereza'] },
+      broth: { name: 'Lëng perimesh / pule', aisle: 'pantry', bucket: 'pantry', unit: 'ml', usd: 2.2, alg: [], perish: false, syn: ['leng'] },
+      seeds: { name: 'Fara luledielli / kungulli', aisle: 'pantry', bucket: 'pantry', unit: 'g', usd: 12.0, alg: [], perish: false, syn: ['fara', 'seeds'] },
+    };
+
+    // ==================== 5. RECETAT TRADICIONALE (SHQIP) ====================
+    const RECIPES = [
+      { id: 'bk_byrek', name: 'Byrek me Spinaq dhe Gjizë', reg: 'balkan', types: ['breakfast', 'lunch'], min: 40, kcal: 470, p: 18, c: 50, f: 21, val: true, note: 'Mëngjesi më i dashur shqiptar nga Tirana në Prishtinë — ideal me kos ose dhallë.', ing: [['phyllo', 85], ['spinach', 110], ['curd_cheese', 75], ['eggs', 1], ['olive_oil', 15], ['onion', 30]], steps: ['Kaurdisni qepën dhe spinaqin e grirë me vaj ulliri për 4 minuta.', 'Përzieni spinaqin me gjizën, vezën dhe pak kripë.', 'Shtroni petët me vaj ulliri në tepsi, vendosni mbushjen dhe piqeni në 190°C për 28–30 minuta.'] },
+      { id: 'bk_eggs', name: 'Vezë në Tigan me Speca, Domate & Djathë', reg: 'balkan', types: ['breakfast'], min: 16, kcal: 410, p: 21, c: 28, f: 23, val: true, note: 'Mëngjes tradicional shtëpie që përgatitet për 15 minuta me perime pazari.', ing: [['eggs', 2], ['bell_pepper', 100], ['tomato', 90], ['feta', 40], ['bread', 55], ['olive_oil', 12]], steps: ['Skuqni specat e prerë në vaj ulliri për 5 minuta derisa të zbuten.', 'Shtoni domatet e grira dhe ziejini 3 minuta.', 'Thyeni vezët sipër, thërrmoni djathin e bardhë, mbulojeni 4 minuta dhe shërbejeni me bukë të ngrohtë.'] },
+      { id: 'bk_kacamak', name: 'Kaçamak (Përshesh) me Djathë të Bardhë & Gjalpë', reg: 'balkan', types: ['breakfast', 'dinner'], min: 18, kcal: 505, p: 21, c: 54, f: 22, val: true, note: 'Ushqim klasik tradicional pa gluten, tepër ekonomik dhe ngopës.', ing: [['cornmeal', 75], ['eggs', 2], ['feta', 45], ['yogurt', 55], ['butter', 10]], steps: ['Hidhni miellin e misrit ngadalë në ujë të vluar me kripë dhe përziejeni 12 minuta derisa të trashet.', 'Skuqni vezët me pak gjalpë dhe shërbejeni kaçamakun me djathë të thërrmuar e kos.'] },
+      { id: 'bk_tave_kosi', name: 'Tavë Kosi me Mish Qingji dhe Oriz', reg: 'balkan', types: ['lunch', 'dinner'], min: 55, kcal: 620, p: 36, c: 36, f: 35, sun: true, note: 'Pjata kombëtare e Elbasanit — traditë e pazëvendësueshme për drekën e së dielës.', ing: [['lamb', 140], ['yogurt', 160], ['eggs', 1], ['short_rice', 35], ['butter', 15], ['garlic', 8], ['spices_med', 3]], steps: ['Skuqni mishin e qingjit me gjalpë, hudhër e rigon; ziejini pak me orizin derisa të zbuten.', 'Rrihni kosin me vezën dhe pak gjalpë të shkrirë e hidheni mbi mishin në tavë dheu.', 'Piqeni në 190°C për 30–35 minuta derisa të marrë kore të artë.'] },
+      { id: 'bk_fasule', name: 'Jahni me Fasule të Bardha & Bukë Furre', reg: 'balkan', types: ['lunch', 'dinner'], min: 45, kcal: 510, p: 22, c: 76, f: 12, val: true, note: 'Shtylla ekonomike e çdo shtëpie shqiptare — plot proteina bimore dhe shije tradicionale.', ing: [['white_beans', 110], ['onion', 70], ['carrot', 65], ['tomato_paste', 18], ['olive_oil', 15], ['spices_med', 4], ['bread', 65]], steps: ['Kaurdisni qepën dhe karrotën në vaj ulliri, shtoni salcën e domates dhe specin e kuq.', 'Shtoni fasulet e ziera dhe lëngun; ziejini ngadalë 20 minuta derisa lëngu të lidhet bukur.', 'Shërbejeni të ngrohtë me bukë furre.'] },
+      { id: 'bk_fergese', name: 'Fërgesë e Tiranës me Speca, Domate & Gjizë', reg: 'balkan', types: ['lunch', 'dinner'], min: 35, kcal: 470, p: 20, c: 44, f: 24, val: true, note: 'Specialiteti legjendar i Tiranës — gatuhet në tavë dheu dhe shijohet me bukë të ngrohtë.', ing: [['bell_pepper', 150], ['tomato', 140], ['curd_cheese', 100], ['feta', 35], ['olive_oil', 18], ['garlic', 8], ['bread', 75]], steps: ['Kaurdisni specat dhe hudhrën në vaj ulliri për 8 minuta, pastaj shtoni domatet e qëruara.', 'Përzieni gjizën dhe djathin e bardhë, kalojeni në tavë dhe piqeni 12 minuta në 200°C.'] },
+      { id: 'bk_speca', name: 'Speca të Mbushura me Oriz & Mish Viçi', reg: 'balkan', types: ['lunch', 'dinner'], min: 45, kcal: 560, p: 28, c: 54, f: 24, note: 'Klasike e ngrohtë e drekës familjare, e shoqëruar me një lugë kos të ftohtë.', ing: [['bell_pepper', 170], ['ground_beef', 100], ['rice', 55], ['onion', 50], ['canned_tomato', 100], ['yogurt', 60], ['parsley', 10], ['olive_oil', 12]], steps: ['Kaurdisni qepën me mishin e grirë, orizin dhe majdanozin.', 'Mbushni specat, vendosini në tenxhere me salcë domateje dhe ujë e ziejini 35 minuta me kapak.', 'Shërbejini me kos natyral.'] },
+      { id: 'bk_pilaf', name: 'Pulë me Pilaf në Furrë & Sallatë Fshati', reg: 'balkan', types: ['lunch', 'dinner'], min: 45, kcal: 590, p: 34, c: 62, f: 21, val: true, note: 'Vakt i dashur familjar, pa gluten dhe shumë ekonomik me kofshë pule.', ing: [['chicken_thigh', 160], ['rice', 75], ['broth', 220], ['butter', 10], ['cucumber', 80], ['tomato', 80], ['olive_oil', 10]], steps: ['Skuqni kofshët e pulës pak në gjalpë, pastaj vendosini mbi orizin me lëng të ngrohtë në tepsi.', 'Piqini 32 minuta në 190°C; shoqërojini me sallatë domate-kastravec me vaj ulliri.'] },
+      { id: 'bk_qofte', name: 'Qofte Shtëpie me Nenexhik & Patate Furre', reg: 'balkan', types: ['dinner'], min: 32, kcal: 575, p: 31, c: 48, f: 28, note: 'Qofte të lëngshme tradicionale me aromë nenexhiku dhe patate krokante.', ing: [['ground_beef', 130], ['potato', 180], ['tomato', 90], ['cucumber', 75], ['onion', 30], ['herbs', 8], ['olive_oil', 15]], steps: ['Piqni patatet e prera me vaj ulliri e rigon 25 minuta në 210°C.', 'Punoni mishin e grirë me qepë, nenexhik, kripë e piper; skuqini qoftet 4 min nga secila anë.'] },
+      { id: 'bk_peshk', name: 'Peshk në Furrë me Limon, Patate & Spinaq', reg: 'balkan', types: ['dinner'], min: 35, kcal: 470, p: 34, c: 42, f: 18, fri: true, note: 'Frymëzuar nga bregdeti i Durrësit e Vlorës — darkë ideale për të premten.', ing: [['white_fish', 160], ['potato', 180], ['spinach', 85], ['lemon', 0.5], ['garlic', 6], ['olive_oil', 16], ['spices_med', 2]], steps: ['Piqni fillimisht patatet e prera hollë 12 minuta me vaj ulliri e rigon.', 'Vendosni peshkun sipër me hudhër e limon për 12 minuta të tjera; hidhni spinaqin në fund.'] },
+      { id: 'bk_tarator', name: 'Tarator i Ftohtë me Kastravec, Kos & Arra', reg: 'balkan', types: ['snack'], min: 5, kcal: 215, p: 9, c: 12, f: 15, val: true, note: 'Meze freskuese tradicionale me kopër, vaj ulliri dhe arra të grira.', ing: [['yogurt', 150], ['cucumber', 90], ['nuts', 15], ['herbs', 5], ['olive_oil', 5]], steps: ['Rrihni kosin me pak ujë të ftohtë e kripë; shtoni kastravecin e grirë, koprën, vajin e ullirit dhe arrat.'] },
+
+      { id: 'it_frittata', name: 'Fritatë Italiane me Kungulleshka & Djathë', reg: 'italian', types: ['breakfast', 'dinner'], min: 20, kcal: 420, p: 25, c: 24, f: 25, val: true, note: 'Omëletë e trashë në tigan, po aq e shijshme e ngrohtë sa edhe e ftohtë.', ing: [['eggs', 3], ['zucchini', 140], ['hard_cheese', 25], ['olive_oil', 12], ['herbs', 6], ['bread', 45]], steps: ['Kaurdisni kungulleshkat e prera hollë për 6 minuta në vaj ulliri.', 'Hidhni vezët e rrahura me djathë e borzilok; gatuajeni ngadalë me kapak 6 minuta.'] },
+      { id: 'it_fagioli', name: 'Pasta e Fagioli (Makarona me Fasule)', reg: 'italian', types: ['lunch', 'dinner'], min: 35, kcal: 530, p: 21, c: 82, f: 12, val: true, note: 'Klasikja ekonomike italiane — plot fibra dhe 100% bimore.', ing: [['white_beans', 90], ['pasta', 75], ['carrot', 55], ['celery', 45], ['onion', 50], ['canned_tomato', 100], ['olive_oil', 12], ['garlic', 6]], steps: ['Kaurdisni qepën, karrotën, selinon dhe hudhrën në vaj ulliri.', 'Shtoni domatet, fasulet dhe ujë; zieni makaronat brenda 10 minuta.'] },
+      { id: 'it_pomodoro', name: 'Spageti me Salcë Domatesh & Thjerrëza', reg: 'italian', types: ['lunch', 'dinner'], min: 25, kcal: 545, p: 22, c: 88, f: 11, val: true, note: 'Makarona klasike të pasuruara me thjerrëza për më shumë proteina.', ing: [['pasta', 95], ['canned_tomato', 160], ['brown_lentils', 55], ['garlic', 8], ['olive_oil', 12], ['herbs', 6]], steps: ['Zieni makaronat al dente; kaurdisni hudhrën me domate e thjerrëza për 10 minuta dhe përzijini bashkë.'] },
+      { id: 'it_risotto', name: 'Rizoto Kremoze me Kërpudha & Parmigiano', reg: 'italian', types: ['lunch', 'dinner'], min: 35, kcal: 540, p: 17, c: 76, f: 18, note: 'Rizoto e ngrohtë italiane me kërpudha të skuqura.', ing: [['short_rice', 85], ['mushroom', 115], ['broth', 300], ['onion', 45], ['butter', 12], ['hard_cheese', 25], ['olive_oil', 8]], steps: ['Skuqni kërpudhat; kaurdisni qepën e orizin dhe shtoni lëngun pak nga pak 18 min, në fund djathin.'] },
+      { id: 'it_cacciatora', name: 'Pulë alla Cacciatora me Ullinj & Kaçamak', reg: 'italian', types: ['dinner'], min: 45, kcal: 615, p: 36, c: 50, f: 29, sun: true, note: 'Gjellë e dielësh me pulë, speca, ullinj e salcë domateje mbi polenta.', ing: [['chicken_thigh', 165], ['canned_tomato', 140], ['bell_pepper', 85], ['olives', 25], ['cornmeal', 65], ['garlic', 8], ['olive_oil', 14], ['spices_med', 3]], steps: ['Skuqni kofshët e pulës; ziejini me speca, ullinj, hudhër e domate 30 min mbi kaçamak të butë.'] },
+
+      { id: 'gr_yogurt', name: 'Kos i Kulluar me Mjaltë, Arra & Portokall', reg: 'greek', types: ['breakfast', 'snack'], min: 4, kcal: 380, p: 18, c: 40, f: 17, val: true, note: 'Mëngjes mesdhetar pa gatim, plot proteina.', ing: [['yogurt', 220], ['nuts', 25], ['honey', 20], ['orange', 1]], steps: ['Vendosni kosin në tas, shtoni feta portokalli, arra dhe mjaltë.'] },
+      { id: 'gr_fakes', name: 'Supë Mesdhetare me Thjerrëza, Uthull & Ullinj', reg: 'greek', types: ['lunch', 'dinner'], min: 35, kcal: 500, p: 23, c: 72, f: 13, val: true, fri: true, note: 'Pjata javore mesdhetare — vegane dhe shumë ekonomike.', ing: [['brown_lentils', 100], ['carrot', 65], ['onion', 55], ['garlic', 8], ['tomato_paste', 15], ['olive_oil', 14], ['vinegar', 10], ['olives', 20], ['bread', 55]], steps: ['Kaurdisni qepën, karrotën, hudhrën dhe salcën; zieni thjerrëzat 28 min dhe shtoni uthull.'] },
+      { id: 'gr_chicken', name: 'Pulë me Patate, Limon & Rigon në Furrë', reg: 'greek', types: ['lunch', 'dinner'], min: 50, kcal: 615, p: 35, c: 48, f: 31, sun: true, note: 'Tava klasike e së dielës — krokante dhe aromatike.', ing: [['chicken_thigh', 170], ['potato', 220], ['lemon', 0.75], ['garlic', 8], ['olive_oil', 18], ['spices_med', 4], ['cucumber', 75]], steps: ['Lyeni pulën dhe patatet me vaj ulliri, limon, hudhër e rigon dhe piqini 45 min në 200°C.'] },
+      { id: 'gr_briam', name: 'Turlì (Briam) me Perime Furre & Djathë të Bardhë', reg: 'greek', types: ['lunch', 'dinner'], min: 48, kcal: 495, p: 15, c: 54, f: 25, note: 'Tavë perimesh me vaj ulliri, patëllxhanë, kungulleshka dhe djathë.', ing: [['potato', 140], ['zucchini', 110], ['eggplant', 100], ['tomato', 120], ['onion', 50], ['feta', 45], ['olive_oil', 18], ['parsley', 8]], steps: ['Pritini perimet në feta, përzijini me vaj ulliri e rigon dhe piqini 40 min; thërrmoni djathin sipër.'] },
+      { id: 'tr_menemen', name: 'Menemen (Vezë me Domate & Speca)', reg: 'turkish', types: ['breakfast', 'lunch'], min: 15, kcal: 415, p: 18, c: 38, f: 20, val: true, note: 'Mëngjes i shpejtë anadollak në një tigan.', ing: [['eggs', 2], ['tomato', 130], ['bell_pepper', 90], ['olive_oil', 12], ['spices_med', 3], ['flatbread', 65]], steps: ['Kaurdisni specat dhe domatet; hidhni vezët e rrahura lehtë dhe përziejini butë.'] },
+      { id: 'tr_mercimek', name: 'Supë Kremoze me Thjerrëza të Kuqe & Limon', reg: 'turkish', types: ['lunch', 'dinner'], min: 28, kcal: 470, p: 21, c: 70, f: 11, val: true, note: 'Supa më e njohur anadollake — vegane dhe super ekonomike.', ing: [['red_lentils', 95], ['potato', 75], ['carrot', 55], ['onion', 55], ['olive_oil', 12], ['lemon', 0.5], ['spices_warm', 3], ['flatbread', 55]], steps: ['Zieni qepën, karrotën, pataten dhe thjerrëzat 18 min; kalojeni në mikser dhe shtoni limon.'] },
+      { id: 'tr_tavuk', name: 'Tavuk Sote (Pulë me Speca) & Bullgur', reg: 'turkish', types: ['dinner'], min: 28, kcal: 560, p: 37, c: 56, f: 19, note: 'Darkë e shpejtë me shumë proteina mbi pilaf bullguri.', ing: [['chicken_breast', 145], ['bulgur', 70], ['bell_pepper', 90], ['tomato', 100], ['onion', 45], ['olive_oil', 14], ['spices_med', 3]], steps: ['Zieni bullgurin 14 min; kaurdisni kubat e pulës me speca, qepë e domate.'] },
+
+      { id: 'ib_tortilla', name: 'Tortilla Spanjolle me Patate & Sallatë', reg: 'iberian', types: ['lunch', 'dinner'], min: 30, kcal: 490, p: 20, c: 46, f: 24, val: true, note: 'Darkë klasike pa gluten dhe pa bulmet.', ing: [['potato', 210], ['eggs', 3], ['onion', 65], ['olive_oil', 18], ['lettuce', 70], ['tomato', 75]], steps: ['Zbutni patatet e prera hollë me qepë në vaj ulliri; përziejini me vezë dhe piqeni 4 min nga çdo anë.'] },
+      { id: 'ib_lentejas', name: 'Gjellë Spanjolle me Thjerrëza & Spec të Tymosur', reg: 'iberian', types: ['lunch', 'dinner'], min: 38, kcal: 505, p: 23, c: 78, f: 10, val: true, note: 'Vakt vegan dhe pa gluten.', ing: [['brown_lentils', 100], ['potato', 120], ['carrot', 65], ['bell_pepper', 60], ['onion', 50], ['garlic', 6], ['olive_oil', 12], ['spices_med', 4]], steps: ['Kaurdisni perimet me spec të kuq; shtoni thjerrëzat dhe patatet e ziejini 28 minuta.'] },
+      { id: 'fr_omelette', name: 'Omëletë Franceze me Erëza & Bukë e Thekur', reg: 'french', types: ['breakfast', 'lunch'], min: 11, kcal: 410, p: 21, c: 34, f: 21, val: true, note: 'E shpejtë dhe plot proteina.', ing: [['eggs', 3], ['butter', 10], ['herbs', 8], ['bread', 60], ['lettuce', 55], ['olive_oil', 5]], steps: ['Rrihni vezët me erëza të freskëta; gatuajini butë në gjalpë me bukë e sallatë.'] },
+      { id: 'fr_lentilles', name: 'Thjerrëza Jeshile me Presh & Mustardë', reg: 'french', types: ['lunch', 'dinner'], min: 35, kcal: 495, p: 24, c: 68, f: 14, val: true, note: 'Klasike bistroje me çmim të ulët.', ing: [['brown_lentils', 100], ['leek', 95], ['carrot', 75], ['mustard', 15], ['vinegar', 10], ['olive_oil', 14], ['bread', 50]], steps: ['Zieni thjerrëzat me karrota 25 min; shtoni preshin e kaurdisur dhe salcën me mustardë.'] },
+      { id: 'fr_nicoise', name: 'Sallatë Nisë me Ton, Patate, Vezë & Mashurka', reg: 'french', types: ['lunch'], min: 24, kcal: 495, p: 34, c: 42, f: 20, fri: true, note: 'Pa gluten dhe e pasur me proteina.', ing: [['tuna', 95], ['potato', 150], ['green_beans', 85], ['eggs', 1], ['tomato', 80], ['olives', 20], ['olive_oil', 12], ['mustard', 8]], steps: ['Zieni patatet, mashurkat dhe vezën; shërbejini me ton, domate, ullinj dhe salcë mustarde.'] },
+      { id: 'cee_kartoffel', name: 'Supë Gjermane me Patate, Presh & Thjerrëza', reg: 'central_east_europe', types: ['lunch', 'dinner'], min: 32, kcal: 480, p: 17, c: 80, f: 9, val: true, note: 'E ngrohtë, kremoze dhe tepër ekonomike.', ing: [['potato', 240], ['leek', 85], ['carrot', 75], ['red_lentils', 45], ['broth', 400], ['oil', 8], ['bread', 65], ['parsley', 6]], steps: ['Kaurdisni preshin e karrotën; zieni patatet e thjerrëzat 20 min dhe shtypini lehtë.'] },
+      { id: 'cee_paprikash', name: 'Pulë Hungareze me Spec të Kuq & Makarona', reg: 'central_east_europe', types: ['lunch', 'dinner'], min: 38, kcal: 610, p: 37, c: 58, f: 24, sun: true, note: 'Drekë klasike e së dielës.', ing: [['chicken_thigh', 165], ['pasta', 75], ['onion', 70], ['bell_pepper', 60], ['yogurt', 55], ['spices_med', 6], ['oil', 12]], steps: ['Kaurdisni qepën, specin dhe specin e kuq pluhur; zieni pulën 25 min, shtoni kosin mbi makarona.'] },
+      { id: 'cee_borscht', name: 'Borsht me Panxhar, Lakër & Fasule të Bardha', reg: 'central_east_europe', types: ['lunch', 'dinner'], min: 40, kcal: 455, p: 18, c: 76, f: 9, val: true, note: 'Supë plot vitamina dhe 100% bimore.', ing: [['beetroot', 130], ['cabbage', 100], ['potato', 130], ['white_beans', 75], ['carrot', 55], ['onion', 45], ['tomato_paste', 15], ['vinegar', 10], ['oil', 8], ['herbs', 6]], steps: ['Kaurdisni panxharin e grirë me karrotë e qepë; ziejini me lakër, patate dhe fasule 25 min.'] },
+      { id: 'nb_porridge', name: 'Tërshërë e Ngrohtë me Mollë, Kanellë & Fara', reg: 'nordic_british', types: ['breakfast'], min: 10, kcal: 395, p: 13, c: 62, f: 11, val: true, note: 'Mëngjes i ngrohtë, vegan dhe pa gluten.', ing: [['oats', 70], ['apple', 1], ['seeds', 20], ['honey', 12], ['spices_warm', 2]], steps: ['Zieni tërshërën me mollë dhe kanellë 7 min; shtoni farat dhe mjaltin.'] },
+      { id: 'nb_salmon', name: 'Salmon në Furrë me Patate, Kopër & Bizele', reg: 'nordic_british', types: ['dinner'], min: 28, kcal: 565, p: 35, c: 46, f: 26, fri: true, note: 'Darkë e pasur me omega-3 për të premten.', ing: [['salmon', 145], ['potato', 190], ['peas', 85], ['lemon', 0.5], ['mustard', 10], ['herbs', 6], ['olive_oil', 10]], steps: ['Zieni patatet dhe bizelet; piqni salmonin me mustardë e limon 13 min në 200°C.'] },
+      { id: 'na_pb_oats', name: 'Tërshërë me Gjalpë Kikiriku & Banane', reg: 'north_american', types: ['breakfast'], min: 9, kcal: 455, p: 15, c: 64, f: 16, val: true, note: 'Energji e qëndrueshme për paradite.', ing: [['oats', 70], ['banana', 1], ['peanut_butter', 24], ['spices_warm', 2]], steps: ['Zieni tërshërën 6 min; përzieni gjalpin e kikirikut, bananen dhe kanellën.'] },
+      { id: 'na_chili', name: 'Chili me Fasule të Zeza & Patate të Ëmbël', reg: 'north_american', types: ['lunch', 'dinner'], min: 35, kcal: 520, p: 21, c: 88, f: 9, val: true, note: 'Gjellë vegane dhe pa gluten.', ing: [['black_beans', 110], ['sweet_potato', 140], ['canned_tomato', 140], ['corn', 50], ['onion', 50], ['spices_warm', 4], ['oil', 8]], steps: ['Kaurdisni qepën me erëza; zieni fasulet, pataten e ëmbël, misrin dhe domatet 24 min.'] },
+      { id: 'na_sheetpan', name: 'Tavë e Shpejtë me Pulë, Patate të Ëmbël & Brokoli', reg: 'north_american', types: ['dinner'], min: 36, kcal: 575, p: 36, c: 44, f: 28, sun: true, note: 'Një tepsi, pak enë dhe shumë proteina.', ing: [['chicken_thigh', 165], ['sweet_potato', 170], ['broccoli', 130], ['olive_oil', 14], ['lemon', 0.5], ['garlic', 6], ['spices_med', 3]], steps: ['Piqni pulën dhe pataten e ëmbël 18 min në 210°C; shtoni brokolin për 12 min të tjera.'] },
+      { id: 'la_huevos', name: 'Huevos Rancheros me Fasule të Zeza & Tortilla', reg: 'latin_american', types: ['breakfast', 'lunch'], min: 18, kcal: 475, p: 22, c: 56, f: 17, val: true, note: 'Mëngjes meksikan pa gluten dhe pa bulmet.', ing: [['eggs', 2], ['tortilla', 75], ['black_beans', 70], ['tomato', 100], ['chili', 8], ['lime', 0.5], ['cilantro', 8], ['oil', 10]], steps: ['Shtroni tortillat me fasule, vezë sy, salcë domatesh e lime.'] },
+      { id: 'la_tinga', name: 'Tako me Pulë në Salcë Domatesh & Lakër', reg: 'latin_american', types: ['lunch', 'dinner'], min: 28, kcal: 520, p: 34, c: 54, f: 18, note: 'Tako misri me pulë dhe lakër krokante.', ing: [['chicken_breast', 135], ['tortilla', 85], ['canned_tomato', 110], ['onion', 60], ['cabbage', 75], ['lime', 0.5], ['spices_med', 3], ['oil', 10]], steps: ['Zieni pulën në salcë domate-qepë; shërbejeni në tortilla me lakër e lime.'] },
+      { id: 'me_shakshuka', name: 'Shakshuka me Vezë, Domate, Speca & Pite', reg: 'middle_eastern', types: ['breakfast', 'dinner'], min: 22, kcal: 440, p: 20, c: 44, f: 20, val: true, note: 'Tigan aromatik me qimnon dhe domate.', ing: [['eggs', 2], ['canned_tomato', 150], ['bell_pepper', 80], ['onion', 50], ['garlic', 6], ['olive_oil', 12], ['spices_warm', 3], ['flatbread', 65], ['parsley', 6]], steps: ['Zieni salcën me qepë, speca e domate; thyeni vezët brenda dhe mbulojeni 4 min.'] },
+      { id: 'me_mujadara', name: 'Mujadara (Thjerrëza, Oriz & Qepë Krokante)', reg: 'middle_eastern', types: ['lunch', 'dinner'], min: 35, kcal: 560, p: 20, c: 90, f: 13, val: true, note: 'Vegane, pa gluten dhe super ekonomike.', ing: [['brown_lentils', 85], ['rice', 75], ['onion', 110], ['olive_oil', 14], ['spices_warm', 4], ['cucumber', 75], ['tomato', 75]], steps: ['Skuqni qepët krokante; zieni thjerrëzat dhe orizin me qimnon e kanellë.'] },
+      { id: 'nafr_couscous', name: 'Kuskus Maroken me Perime & Qiqra', reg: 'north_african', types: ['lunch', 'dinner'], min: 35, kcal: 545, p: 18, c: 90, f: 12, fri: true, val: true, note: 'Traditë plot ngjyra dhe erëza.', ing: [['bulgur', 80], ['chickpeas', 80], ['carrot', 80], ['zucchini', 90], ['cabbage', 75], ['onion', 50], ['spices_warm', 4], ['olive_oil', 12], ['cilantro', 8]], steps: ['Zieni perimet dhe qiqrat në lëng me erëza; hidhini mbi kuskus.'] },
+      { id: 'sa_dal', name: 'Dal Tadka (Thjerrëza të Kuqe) & Oriz', reg: 'south_asian', types: ['lunch', 'dinner'], min: 28, kcal: 535, p: 22, c: 90, f: 9, val: true, note: 'Proteina bimore të plota me kosto minimale.', ing: [['red_lentils', 95], ['rice', 75], ['tomato', 85], ['onion', 45], ['garlic', 8], ['ginger', 8], ['spices_warm', 4], ['oil', 9], ['cilantro', 8]], steps: ['Zieni thjerrëzat me shafran Indie 16 min; hidhni sipër qepë-hudhër-domate të kaurdisura me qimnon.'] },
+      { id: 'sa_chana', name: 'Qiqra me Erëza (Chana Masala) & Pite', reg: 'south_asian', types: ['lunch', 'dinner'], min: 30, kcal: 540, p: 20, c: 86, f: 13, val: true, note: 'Plot shije me pak shpenzim.', ing: [['chickpeas', 110], ['flatbread', 80], ['canned_tomato', 120], ['onion', 55], ['ginger', 8], ['garlic', 6], ['spices_warm', 5], ['oil', 10], ['lemon', 0.25], ['cilantro', 8]], steps: ['Kaurdisni qepën, xhenxhefilin, hudhrën e domatet; zieni qiqrat 12 min dhe shtoni limon.'] },
+      { id: 'ea_miso', name: 'Supë Japoneze Miso me Tofu, Spinaq, Vezë & Oriz', reg: 'east_asian', types: ['breakfast', 'lunch'], min: 18, kcal: 420, p: 19, c: 62, f: 10, val: true, note: 'I lehtë, pa bulmet dhe pa gluten.', ing: [['short_rice', 75], ['tofu', 85], ['miso', 18], ['spinach', 65], ['eggs', 1], ['scallion', 15]], steps: ['Zieni orizin dhe vezën; zieni tofun me spinaq dhe tresni mison pasi të fikni zjarrin.'] },
+      { id: 'ea_tomato_egg', name: 'Vezë me Domate në Tigan mbi Oriz', reg: 'east_asian', types: ['breakfast', 'lunch', 'dinner'], min: 13, kcal: 475, p: 18, c: 66, f: 15, val: true, note: 'Gati në 10 minuta.', ing: [['eggs', 2], ['tomato', 165], ['rice', 75], ['scallion', 20], ['oil', 10], ['sesame_oil', 3]], steps: ['Skuqni lehtë vezët; kaurdisni domatet dhe bashkojini me vezët mbi oriz.'] },
+      { id: 'ea_oyakodon', name: 'Tas Japonez me Pulë, Vezë & Oriz (Oyakodon)', reg: 'east_asian', types: ['lunch', 'dinner'], min: 20, kcal: 570, p: 36, c: 68, f: 16, note: 'E ngrohtë dhe me shumë proteina.', ing: [['chicken_thigh', 120], ['eggs', 2], ['short_rice', 80], ['onion', 65], ['soy_sauce', 18], ['scallion', 15], ['broth', 100]], steps: ['Zieni qepën dhe pulën në lëng me salcë soje 8 min; hidhni vezët sipër, mbulojeni 90 sekonda.'] },
+      { id: 'ea_kimchi', name: 'Supë Koreane Kimchi me Tofu & Oriz', reg: 'east_asian', types: ['lunch', 'dinner'], min: 24, kcal: 480, p: 20, c: 70, f: 12, val: true, note: 'Vegane dhe pa gluten.', ing: [['kimchi', 120], ['tofu', 130], ['short_rice', 75], ['mushroom', 65], ['scallion', 20], ['sesame_oil', 6], ['broth', 260]], steps: ['Kaurdisni kimchin në vaj susami; zieni me lëng, tofu e kërpudha 15 min.'] },
+      { id: 'sea_curry', name: 'Kerri Tajlandez me Kokos, Tofu & Kungulleshka', reg: 'southeast_asian', types: ['lunch', 'dinner'], min: 24, kcal: 585, p: 20, c: 72, f: 25, note: 'Vegan dhe pa gluten.', ing: [['tofu', 120], ['coconut_milk', 130], ['curry_paste', 18], ['rice', 75], ['zucchini', 90], ['bell_pepper', 70], ['lime', 0.5], ['herbs', 6]], steps: ['Zieni pastën kerri me qumësht kokosi, tofu, kungulleshka dhe speca 12 min mbi oriz.'] },
+      { id: 'sea_pho', name: 'Supë Vietnameze Phở Gà me Pulë & Makarona Orizi', reg: 'southeast_asian', types: ['lunch', 'dinner'], min: 28, kcal: 495, p: 34, c: 66, f: 10, note: 'Pa gluten dhe pa bulmet.', ing: [['rice_noodles', 80], ['chicken_breast', 130], ['bok_choy', 90], ['ginger', 10], ['onion', 45], ['cilantro', 10], ['lime', 0.5], ['broth', 450], ['spices_warm', 3]], steps: ['Zieni lëngun me xhenxhefil, qepë e pulë 14 min; hidheni mbi makaronat e orizit me lime.'] },
+
+      // UNIVERSALE PA ALERGJENË & MEZE
+      { id: 'u_oats', name: 'Tërshërë me Fruta Pylli, Portokall & Fara', reg: 'nordic_british', types: ['breakfast'], min: 10, kcal: 375, p: 12, c: 58, f: 11, val: true, note: 'Pa gluten, pa bulmet, pa vezë, pa arra, pa sojë.', ing: [['oats', 65], ['berries', 75], ['seeds', 20], ['orange', 0.5]], steps: ['Zieni tërshërën në ujë 6 min; shtoni fruta pylli, fara dhe portokall.'] },
+      { id: 'u_rice_bf', name: 'Qull Orizi me Kokos, Banane & Kanellë', reg: 'southeast_asian', types: ['breakfast'], min: 18, kcal: 430, p: 10, c: 68, f: 14, val: true, note: 'Mëngjes i ngrohtë pa alergjenë kryesorë.', ing: [['rice', 65], ['coconut_milk', 70], ['banana', 1], ['seeds', 18], ['spices_warm', 2]], steps: ['Zieni orizin me qumësht kokosi e ujë 15 min; shtoni banane, kanellë dhe fara.'] },
+      { id: 'u_quinoa', name: 'Tas Mesdhetar me Kuinoa, Qiqra & Perime Furre', reg: 'greek', types: ['lunch', 'dinner'], min: 25, kcal: 505, p: 18, c: 72, f: 16, val: true, note: 'Plot proteina bimore dhe pa alergjenë kryesorë.', ing: [['quinoa', 65], ['chickpeas', 95], ['zucchini', 95], ['carrot', 75], ['cucumber', 65], ['lemon', 0.5], ['olive_oil', 14], ['parsley', 8]], steps: ['Zieni kuinoan dhe piqni kungulleshkat me karrota; përzijini me qiqra, kastravec, limon e vaj ulliri.'] },
+      { id: 'u_lentil', name: 'Gjellë me Thjerrëza të Kuqe, Xhenxhefil & Spinaq', reg: 'south_asian', types: ['lunch', 'dinner'], min: 26, kcal: 525, p: 20, c: 90, f: 9, val: true, note: 'Pa qepë e hudhër, pa gluten, 100% vegane.', ing: [['red_lentils', 85], ['sweet_potato', 130], ['rice', 60], ['spinach', 75], ['ginger', 10], ['spices_warm', 4], ['olive_oil', 10], ['lemon', 0.25]], steps: ['Zieni xhenxhefilin, shafranin, pataten e ëmbël dhe thjerrëzat 18 min; shtoni spinaqin në fund me oriz.'] },
+      { id: 'u_chicken', name: 'Pulë me Karrota, Kungulleshka & Oriz me Limon', reg: 'balkan', types: ['lunch', 'dinner'], min: 32, kcal: 575, p: 35, c: 58, f: 22, note: 'Vakt familjar pa gluten, pa bulmet, pa arra dhe pa hudhër/qepë.', ing: [['chicken_thigh', 160], ['rice', 70], ['carrot', 85], ['zucchini', 85], ['lemon', 0.5], ['olive_oil', 12], ['spices_med', 3]], steps: ['Skuqni pulën në vaj ulliri me rigon; zieni me karrota dhe oriz 22 min, shtoni kungulleshkat e limonin.'] },
+      { id: 'sn_fruit', name: 'Mollë, Banane & Fara të Pjekura', reg: 'italian', types: ['snack'], min: 2, kcal: 245, p: 7, c: 34, f: 10, val: true, note: 'Meze e menjëhershme pa alergjenë.', ing: [['apple', 0.75], ['banana', 0.75], ['seeds', 20]], steps: ['Lani e prisni frutat dhe shijojini me fara.'] },
+      { id: 'sn_hummus', name: 'Karrota, Kastravec & Pure Qiqrash me Limon', reg: 'middle_eastern', types: ['snack'], min: 5, kcal: 210, p: 8, c: 26, f: 8, val: true, note: 'Meze krokante me fibra.', ing: [['chickpeas', 65], ['carrot', 90], ['cucumber', 80], ['olive_oil', 6], ['lemon', 0.25]], steps: ['Shtypni qiqrat me vaj ulliri, limon e kripë; shoqërojini me karrota e kastravec.'] },
+      { id: 'sn_eggs', name: 'Vezë të Ziera me Kastravec, Domate & Rigon', reg: 'balkan', types: ['snack'], min: 8, kcal: 195, p: 14, c: 7, f: 12, val: true, note: 'Meze e kripur me proteina.', ing: [['eggs', 2], ['cucumber', 90], ['tomato', 65], ['spices_med', 1]], steps: ['Zieni vezët 7 min, pritini me kastravec e domate dhe spërkatini me rigon.'] },
+    ];
+    const RECIPE_MAP = Object.fromEntries(RECIPES.map(r => [r.id, r]));
+
+    const ALLERGENS = [
+      ['gluten', 'Gluten / Grurë'], ['dairy', 'Bulmet / Laktozë'], ['eggs', 'Vezë'],
+      ['tree_nuts', 'Arra / Bajame'], ['peanuts', 'Kikirikë'], ['fish', 'Peshk'],
+      ['soy', 'Sojë'], ['sesame', 'Susam'], ['red_meat', 'Mish i kuq'], ['allium', 'Hudhër & Qepë']
+    ];
+    const DIETS = [
+      ['omnivore', 'Tradicionale'], ['halal', 'Hallall'],
+      ['pescatarian', 'Peshk & Perime'], ['vegetarian', 'Vegjetariane'], ['vegan', 'Vegane']
+    ];
+    const DISLIKE_SUGG = ['Kërpudha', 'Ullinj', 'Patëllxhanë', 'Spinaq', 'Speca', 'Domate', 'Koriandër', 'Lakër', 'Fasule'];
+    const DAY_NAMES = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
+    const MEAL_NAMES = { breakfast: 'Mëngjesi', lunch: 'Dreka', dinner: 'Darka', snack: 'Meze' };
+
+    // ==================== 6. MOTORI ====================
+    const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+    const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+
+    function resolveLocation(query, cityId) {
+      let city = cityId ? CITIES.find(c => c.id === cityId) : null;
+      const q = norm(query);
+      if (!city && q) {
+        const parts = q.split(',').map(p => p.trim()).filter(Boolean);
+        const p0 = parts[0] || '';
+        city = CITIES.find(c => norm(c.name) === p0 || norm(c.alt).split(' ').includes(p0)) ||
+               CITIES.find(c => p0.length >= 3 && (norm(c.name).startsWith(p0) || norm(c.alt).includes(p0)));
+        if (!city) {
+          const target = parts[1] || p0;
+          const country = COUNTRIES.find(c => norm(c.name) === target || norm(c.alt).split(' ').includes(target) || (target.length >= 4 && (norm(c.name).includes(target) || norm(c.alt).includes(target))));
+          if (country) {
+            return { city: parts[1] ? query.split(',')[0].trim() : country.name, country: country.name, flag: country.flag, idx: country.idx, cur: CURRENCIES[country.cur] || CURRENCIES.EUR, tradition: TRADITIONS[country.tr] };
+          }
+          return { city: query.split(',')[0].trim() || 'Qyteti juaj', country: (query.split(',')[1] || 'Mesatare Botërore').trim(), flag: '🌍', idx: 52.0, cur: CURRENCIES.EUR, tradition: TRADITIONS.balkan };
+        }
+      }
+      if (!city) city = CITIES[0];
+      const country = COUNTRY_MAP[city.cc];
+      return { city: city.name, country: country.name, flag: country.flag, idx: city.idx, cur: CURRENCIES[country.cur] || CURRENCIES.EUR, tradition: TRADITIONS[country.tr] };
+    }
+
+    const getDisplayCurrency = (loc, code) => (!code || code === 'LOCAL') ? loc.cur : (CURRENCIES[code] || loc.cur);
+
+    function fmtMoney(val, cur, compact) {
+      const safe = Number.isFinite(val) ? val : 0;
+      const abs = Math.abs(safe);
+      const sign = safe < 0 ? '-' : '';
+      if (compact && abs >= 10000) {
+        const k = (abs / 1000).toFixed(abs >= 100000 ? 0 : 1);
+        return cur.code === 'ALL' ? `${sign}${k}k L` : `${sign}${cur.symbol}${k}k`;
+      }
+      const num = abs.toLocaleString('en-US', { minimumFractionDigits: cur.dec, maximumFractionDigits: cur.dec });
+      return cur.code === 'ALL' ? `${sign}${num} L` : `${sign}${cur.symbol}${num}`;
+    }
+
+    function roundCur(val, cur) { const f = Math.pow(10, cur.dec); return Math.round(val * f) / f; }
+    function roundFriendly(val, cur) {
+      if (cur.dec === 0) {
+        if (val >= 50000) return Math.round(val / 1000) * 1000;
+        if (val >= 5000) return Math.round(val / 500) * 500;
+        if (val >= 500) return Math.round(val / 50) * 50;
+        return Math.max(50, Math.round(val / 10) * 10);
+      }
+      if (val >= 200) return Math.round(val / 10) * 10;
+      if (val >= 50) return Math.round(val / 5) * 5;
+      return Math.max(5, Math.round(val));
+    }
+
+    function ingCostUsd(ingId, amt, loc) {
+      const ing = INGREDIENTS[ingId];
+      if (!ing) return 0;
+      const u = ing.usd * (loc.idx / 100) * (loc.tradition.mult[ing.bucket] || 1);
+      return ing.unit === 'pcs' ? u * amt : u * (amt / 1000);
+    }
+
+    function recipeCost(recipe, loc, cur, servings) {
+      let usd = 0;
+      for (const [id, amt] of recipe.ing) usd += ingCostUsd(id, amt * servings, loc);
+      return roundCur(usd * cur.rate, cur);
+    }
+
+    function recDailyBudgets(loc, cur, snacks) {
+      const m = loc.tradition.mult;
+      const avgB = (m.produce + m.grains + m.plant_protein + m.poultry + m.dairy_eggs) / 5;
+      const sc = (loc.idx / 100) * avgB * (snacks ? 1.12 : 1.0);
+      return { frugal: 7.0 * sc * cur.rate, balanced: 11.0 * sc * cur.rate, generous: 16.2 * sc * cur.rate };
+    }
+
+    function recipeEligible(r, cfg) {
+      for (const [id] of r.ing) {
+        const ing = INGREDIENTS[id];
+        if (!ing) continue;
+        if (cfg.diet === 'vegan' && ing.animal) return false;
+        if (cfg.diet === 'vegetarian' && (ing.meat || ing.seafood)) return false;
+        if (cfg.diet === 'pescatarian' && ing.meat) return false;
+        if (cfg.allergies.some(a => ing.alg.includes(a))) return false;
+      }
+      if (cfg.dislikes.length) {
+        const rName = norm(r.name);
+        for (const raw of cfg.dislikes) {
+          const d = norm(raw);
+          if (!d) continue;
+          const sing = d.length > 4 && (d.endsWith('s') || d.endsWith('t') || d.endsWith('e')) ? d.slice(0, -1) : d;
+          if (rName.includes(d) || (sing.length >= 3 && rName.includes(sing))) return false;
+          for (const [id] of r.ing) {
+            const ing = INGREDIENTS[id];
+            if (!ing) continue;
+            const toks = [norm(id.replace(/_/g, ' ')), norm(ing.name), ...ing.syn.map(norm)];
+            if (toks.some(t => t === d || t === sing || t.includes(d) || (sing.length >= 3 && t.includes(sing)))) return false;
+          }
+        }
+      }
+      return true;
+    }
+
+    function fmtQty(amt, unit) {
+      if (unit === 'pcs') { const r = Math.ceil(amt * 2) / 2; return r === 1 ? '1 copë' : `${Number.isInteger(r) ? r : r.toFixed(1)} copë`; }
+      if (unit === 'g') return amt >= 1000 ? `${(amt / 1000).toFixed(2).replace(/\.?0+$/, '')} kg` : `${Math.round(amt / 5) * 5 || Math.ceil(amt)} g`;
+      return amt >= 1000 ? `${(amt / 1000).toFixed(2).replace(/\.?0+$/, '')} L` : `${Math.round(amt / 5) * 5 || Math.ceil(amt)} ml`;
+    }
+
+    function makeRng(seed) { let s = (seed % 2147483647) || 12345; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
+
+    function buildGroceries(days, loc, cur, servings, weekIdx, pantrySet, overrides) {
+      const targetDays = weekIdx === null ? days : days.filter(d => d.weekIndex === weekIdx);
+      const map = new Map();
+      for (const d of targetDays) {
+        for (const slot of Object.values(d.meals)) {
+          if (!slot) continue;
+          const r = RECIPE_MAP[slot.recipeId];
+          if (!r) continue;
+          for (const [id, amt] of r.ing) {
+            const e = map.get(id) || { amt: 0, recipes: new Set() };
+            e.amt += amt * servings;
+            e.recipes.add(r.name);
+            map.set(id, e);
+          }
+        }
+      }
+      const list = [];
+      for (const [id, e] of map.entries()) {
+        const ing = INGREDIENTS[id];
+        if (!ing) continue;
+        const est = roundCur(ingCostUsd(id, e.amt, loc) * cur.rate, cur);
+        const inPantry = pantrySet.has(id);
+        const custom = overrides[id];
+        const eff = inPantry ? 0 : (custom !== undefined ? custom : est);
+        list.push({ id, name: ing.name, aisle: ing.aisle, qty: fmtQty(e.amt, ing.unit), est, eff, inPantry, custom, recipes: Array.from(e.recipes) });
+      }
+      return list.sort((a, b) => (AISLES[a.aisle].order - AISLES[b.aisle].order) || (b.eff - a.eff));
+    }
+
+    function makeDay(dIdx, meals, cur) {
+      let cost = 0, kcal = 0, p = 0, c = 0, f = 0;
+      for (const m of Object.values(meals)) {
+        if (!m) continue;
+        cost += m.cost;
+        const r = RECIPE_MAP[m.recipeId];
+        if (r) { kcal += r.kcal; p += r.p; c += r.c; f += r.f; }
+      }
+      return { dayIndex: dIdx, weekIndex: Math.floor(dIdx / 7), dayNum: dIdx + 1, label: DAY_NAMES[dIdx % 7], isSun: dIdx % 7 === 6, isFri: dIdx % 7 === 4, meals, cost: roundCur(cost, cur), kcal, p, c, f };
+    }
+
+    function finalizeMetrics(cfg, loc, cur, days, eligibleCount, pantrySet, overrides) {
+      const fullGroceries = buildGroceries(days, loc, cur, cfg.household, null, pantrySet, overrides);
+      const plannedTotal = roundCur(days.reduce((s, d) => s + d.cost, 0), cur);
+      const shopTotal = roundCur(fullGroceries.reduce((s, i) => s + i.eff, 0), cur);
+      const n = days.length || 1;
+      let locMeals = 0, totalMeals = 0;
+      for (const d of days) for (const m of Object.values(d.meals)) {
+        if (!m) continue;
+        totalMeals++;
+        const r = RECIPE_MAP[m.recipeId];
+        if (r && (r.reg === loc.tradition.id || loc.tradition.neighbors.includes(r.reg))) locMeals++;
+      }
+      return {
+        loc, cur, days, totalWeeks: Math.max(1, Math.ceil(days.length / 7)), eligibleCount,
+        plannedTotal, shopTotal,
+        avgKcal: Math.round(days.reduce((s, d) => s + d.kcal, 0) / n),
+        avgP: Math.round(days.reduce((s, d) => s + d.p, 0) / n),
+        avgC: Math.round(days.reduce((s, d) => s + d.c, 0) / n),
+        avgF: Math.round(days.reduce((s, d) => s + d.f, 0) / n),
+        localPct: totalMeals ? Math.round((locMeals / totalMeals) * 100) : 0,
+        warning: null
+      };
+    }
+
+    function generatePlan(cfg, seed, existingDays, regenWeek, pantrySet, overrides) {
+      const loc = resolveLocation(cfg.location, cfg.cityId);
+      const cur = getDisplayCurrency(loc, cfg.currency);
+      const daysCount = Math.min(31, Math.max(1, cfg.days));
+      const servings = Math.min(8, Math.max(1, cfg.household));
+      const rand = makeRng(seed);
+      const eligible = RECIPES.filter(r => recipeEligible(r, cfg));
+      if (!eligible.length) {
+        return { loc, cur, days: [], totalWeeks: 1, eligibleCount: 0, plannedTotal: 0, shopTotal: 0, avgKcal: 0, avgP: 0, avgC: 0, avgF: 0, localPct: 0, warning: 'Filtrat e zgjedhur nuk lanë asnjë recetë. Hiqni një kufizim për të vazhduar.' };
+      }
+
+      const costs = Object.fromEntries(eligible.map(r => [r.id, recipeCost(r, loc, cur, servings)]));
+      const poolFor = t => {
+        const exact = eligible.filter(r => r.types.includes(t));
+        if (exact.length) return exact;
+        if (t === 'dinner') return eligible.filter(r => r.types.includes('lunch')).length ? eligible.filter(r => r.types.includes('lunch')) : eligible;
+        if (t === 'lunch') return eligible.filter(r => r.types.includes('dinner')).length ? eligible.filter(r => r.types.includes('dinner')) : eligible;
+        return eligible;
+      };
+      const pools = { breakfast: poolFor('breakfast'), lunch: poolFor('lunch'), dinner: poolFor('dinner'), snack: poolFor('snack') };
+      const activeTypes = cfg.snacks ? ['breakfast', 'lunch', 'dinner', 'snack'] : ['breakfast', 'lunch', 'dinner'];
+      const dailyBudget = cfg.budget / daysCount;
+      const recD = recDailyBudgets(loc, cur, cfg.snacks);
+      const tight = dailyBudget < recD.balanced * servings * 0.9;
+      const uses = new Map();
+      const recUse = (id, d) => { const a = uses.get(id) || []; a.push(d); uses.set(id, a); };
+      const days = [];
+      const weekPerish = new Map();
+
+      for (let dIdx = 0; dIdx < daysCount; dIdx++) {
+        const wIdx = Math.floor(dIdx / 7);
+        if (!weekPerish.has(wIdx)) weekPerish.set(wIdx, new Set());
+        const wp = weekPerish.get(wIdx);
+        const dow = dIdx % 7;
+        const isSun = dow === 6, isFri = dow === 4;
+        const exDay = existingDays && existingDays[dIdx];
+        const keepWeek = regenWeek !== null && regenWeek !== undefined && wIdx !== regenWeek && exDay;
+        const meals = { breakfast: null, lunch: null, dinner: null, snack: null };
+
+        for (const t of activeTypes) {
+          const ex = exDay && exDay.meals[t];
+          if (ex && eligible.some(r => r.id === ex.recipeId) && (ex.locked || keepWeek)) {
+            meals[t] = { ...ex, cost: costs[ex.recipeId] };
+            recUse(ex.recipeId, dIdx);
+            continue;
+          }
+          const share = t === 'breakfast' ? 0.18 : t === 'snack' ? 0.10 : 0.40;
+          const target = dailyBudget * share;
+          let best = pools[t][0], bestSc = -1e9;
+          for (const cand of pools[t]) {
+            let sc = 0;
+            const isLoc = cand.reg === loc.tradition.id;
+            const isNb = loc.tradition.neighbors.includes(cand.reg);
+            sc += cfg.mode === 'authentic' ? (isLoc ? 64 : isNb ? 28 : 4) : (isLoc ? 38 : isNb ? 22 : 14);
+            if (isSun && (t === 'lunch' || t === 'dinner') && cand.sun) sc += 26;
+            if (isFri && (t === 'lunch' || t === 'dinner') && cand.fri) sc += 18;
+            if (tight && cand.val) sc += 16;
+            const c = costs[cand.id];
+            if (target > 0) sc += c <= target ? (16 - Math.abs(0.85 - c / target) * 10) : -((c / target - 1) * (tight ? 75 : 40));
+            for (const [ingId] of cand.ing) if (INGREDIENTS[ingId]?.perish && wp.has(ingId)) sc += 4;
+            for (const pd of (uses.get(cand.id) || [])) {
+              const dist = Math.abs(dIdx - pd);
+              sc -= dist === 0 ? 180 : dist === 1 ? 95 : dist === 2 ? 55 : dist <= 4 ? 26 : 8;
+            }
+            sc += rand() * 8;
+            if (sc > bestSc) { bestSc = sc; best = cand; }
+          }
+          meals[t] = { dayIndex: dIdx, type: t, recipeId: best.id, locked: false, cost: costs[best.id] };
+          recUse(best.id, dIdx);
+          for (const [ingId] of best.ing) if (INGREDIENTS[ingId]?.perish) wp.add(ingId);
+        }
+        days.push(makeDay(dIdx, meals, cur));
+      }
+
+      let total = days.reduce((s, d) => s + d.cost, 0);
+      for (let it = 0; it < daysCount * 3 && cfg.budget > 0 && total > cfg.budget; it++) {
+        let bestSwap = null;
+        for (let di = 0; di < days.length; di++) {
+          const day = days[di];
+          if (regenWeek !== null && regenWeek !== undefined && day.weekIndex !== regenWeek) continue;
+          const sameIds = new Set(Object.values(day.meals).filter(Boolean).map(m => m.recipeId));
+          for (const t of activeTypes) {
+            const slot = day.meals[t];
+            if (!slot || slot.locked) continue;
+            for (const cand of pools[t]) {
+              if (cand.id === slot.recipeId || sameIds.has(cand.id)) continue;
+              const sav = slot.cost - costs[cand.id];
+              if (sav <= 0.01) continue;
+              const cb = cand.reg === loc.tradition.id ? 1.45 : loc.tradition.neighbors.includes(cand.reg) ? 1.15 : 0.85;
+              const sc = sav * cb;
+              if (!bestSwap || sc > bestSwap.sc) bestSwap = { di, t, cand, sav, sc };
+            }
+          }
+        }
+        if (!bestSwap) break;
+        const d = days[bestSwap.di];
+        d.meals[bestSwap.t] = { ...d.meals[bestSwap.t], recipeId: bestSwap.cand.id, cost: costs[bestSwap.cand.id] };
+        days[bestSwap.di] = makeDay(bestSwap.di, d.meals, cur);
+        total -= bestSwap.sav;
+      }
+
+      return finalizeMetrics(cfg, loc, cur, days, eligible.length, pantrySet, overrides);
+    }
+
+    // ==================== 7. GJENDJA & RUAJTJA ====================
+    function loadSaved() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return null;
+        return JSON.parse(raw);
+      } catch { return null; }
+    }
+
+    const saved = loadSaved();
+    const state = {
+      step: 1, // Gjithmonë nis me Dritaren 1 (Buxheti) kur hapet për herë të parë!
+      theme: saved?.theme === 'dark' ? 'dark' : 'light',
+      cfg: {
+        budget: 5000, currency: 'LOCAL',
+        location: 'Tiranë, Shqipëri', cityId: 'tirana-al',
+        days: 7, household: 1, snacks: false,
+        diet: 'omnivore', allergies: [], dislikes: [], mode: 'authentic',
+        ...(saved?.cfg || {})
+      },
+      seed: 20261211,
+      tab: 'schedule',
+      weekIdx: 0,
+      groceryScope: 'week',
+      pantry: new Set(Array.isArray(saved?.pantry) ? saved.pantry : []),
+      overrides: saved?.overrides || {},
+      recipeModal: null,
+      swapModal: null,
+      editingIng: null,
+      toast: null,
+      plan: null
+    };
+
+    function persist() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify({
+          theme: state.theme,
+          cfg: state.cfg,
+          pantry: Array.from(state.pantry),
+          overrides: state.overrides
+        }));
+      } catch {}
+    }
+
+    function applyTheme() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+    }
+    applyTheme();
+
+    function flash(msg) {
+      state.toast = msg;
+      render();
+      setTimeout(() => { if (state.toast === msg) { state.toast = null; render(); } }, 2500);
+    }
+
+    function buildShareText(plan, groceries, scopeLbl) {
+      const lines = [
+        `🍽️ *Plani im Ushqimor (Terroir)*`,
+        `📍 ${plan.loc.city}, ${plan.loc.country} · ${state.cfg.days} ditë · ${state.cfg.household} ${state.cfg.household === 1 ? 'person' : 'persona'}`,
+        `💰 Buxheti: ${fmtMoney(state.cfg.budget, plan.cur)} | Pazari: ${fmtMoney(plan.shopTotal, plan.cur)}`,
+        ''
+      ];
+      const maxDays = Math.min(plan.days.length, 7);
+      lines.push(`*Orari (Ditët 1–${maxDays}):*`);
+      for (let i = 0; i < maxDays; i++) {
+        const d = plan.days[i];
+        const bf = d.meals.breakfast ? RECIPE_MAP[d.meals.breakfast.recipeId]?.name : '-';
+        const ln = d.meals.lunch ? RECIPE_MAP[d.meals.lunch.recipeId]?.name : '-';
+        const dn = d.meals.dinner ? RECIPE_MAP[d.meals.dinner.recipeId]?.name : '-';
+        lines.push(`• *D${d.dayNum} (${d.label}):* ${bf} / ${ln} / ${dn}`);
+      }
+      if (plan.days.length > 7) lines.push(`...dhe ${plan.days.length - 7} ditë të tjera!`);
+      lines.push('', `*Lista e Pazareve (${scopeLbl}):*`);
+      for (const it of groceries.slice(0, 18)) {
+        if (it.inPantry) continue;
+        lines.push(`▫️ ${it.name} — ${it.qty} (${fmtMoney(it.eff, plan.cur)})`);
+      }
+      if (groceries.length > 18) lines.push(`+ ${groceries.length - 18} artikuj të tjerë`);
+      if (location.href.startsWith('http')) lines.push('', `🔗 Provoje edhe ti: ${location.href}`);
+      return lines.join('\n');
+    }
+
+    const STEPS = [
+      { n: 1, lbl: 'Buxheti' },
+      { n: 2, lbl: 'Qyteti' },
+      { n: 3, lbl: 'Ditët' },
+      { n: 4, lbl: 'Alergjitë' }
+    ];
+
+    function renderWizardTop() {
+      return `
+        <header class="top-bar no-print">
+          <div class="top-bar-inner" style="max-width:560px">
+            <div class="top-row">
+              <div class="brand">
+                <div class="brand-icon">T</div>
+                <div>
+                  <div class="brand-title">Terroir</div>
+                  <div class="brand-sub">Hapi ${state.step} nga 4</div>
+                </div>
+              </div>
+              <div class="top-actions">
+                ${saved?.cfg ? `<button data-act="finishWizard" class="btn btn-sec btn-sm">Shko te Plani</button>` : ''}
+                <button data-act="toggleTheme" class="btn-icon" aria-label="Ndërro temën">${state.theme === 'light' ? '🌙' : '☀️'}</button>
+              </div>
+            </div>
+            <div class="step-progress">
+              ${STEPS.map(s => `
+                <button class="step-seg" data-goto-step="${s.n}">
+                  <div class="step-bar ${state.step === s.n ? 'active' : state.step > s.n ? 'done' : ''}"></div>
+                  <div class="step-lbl ${state.step === s.n ? 'active' : ''}">${s.n}. ${s.lbl}</div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    function renderStep1(loc, cur) {
+      const cfg = state.cfg;
+      const recD = recDailyBudgets(loc, cur, cfg.snacks);
+      const mult = cfg.days * cfg.household;
+      const pF = roundFriendly(recD.frugal * mult, cur);
+      const pB = roundFriendly(recD.balanced * mult, cur);
+      const pG = roundFriendly(recD.generous * mult, cur);
+
+      return `
+        <main class="wizard-main">
+          <div class="card">
+            <span class="eyebrow">Hapi 1 · Buxheti</span>
+            <h1 class="step-h1">Sa është buxheti juaj për ushqime?</h1>
+            <p class="step-desc">Vendosni shumën që keni në dispozicion. Hapat e tjerë vijnë një e nga një.</p>
+
+            <label for="inp-budget" class="field-lbl">Shuma &amp; Monedha</label>
+            <div class="input-row" style="margin-bottom:16px">
+              <div class="budget-big-wrap">
+                <span class="budget-sym">${cur.symbol.trim()}</span>
+                <input id="inp-budget" type="number" inputmode="decimal" min="1" step="any" value="${cfg.budget}" class="input-box budget-big" />
+              </div>
+              <select id="sel-cur" class="cur-select" aria-label="Monedha">
+                <option value="LOCAL" ${cfg.currency === 'LOCAL' ? 'selected' : ''}>${loc.cur.code}</option>
+                ${loc.cur.code !== 'ALL' ? `<option value="ALL" ${cfg.currency === 'ALL' ? 'selected' : ''}>ALL</option>` : ''}
+                ${loc.cur.code !== 'EUR' ? `<option value="EUR" ${cfg.currency === 'EUR' ? 'selected' : ''}>EUR</option>` : ''}
+                ${loc.cur.code !== 'USD' ? `<option value="USD" ${cfg.currency === 'USD' ? 'selected' : ''}>USD</option>` : ''}
+                ${loc.cur.code !== 'GBP' ? `<option value="GBP" ${cfg.currency === 'GBP' ? 'selected' : ''}>GBP</option>` : ''}
+              </select>
+            </div>
+
+            <span class="field-lbl">Sugjerime të shpejta (${esc(loc.city)} · ${cfg.days} ditë)</span>
+            <div class="grid-3">
+              <button data-set-budget="${pF}" class="preset-card ${cfg.budget === pF ? 'active' : ''}">
+                <div class="sub">Ekonomik</div>
+                <div class="val">${fmtMoney(pF, cur, true)}</div>
+              </button>
+              <button data-set-budget="${pB}" class="preset-card ${cfg.budget === pB ? 'active' : ''}">
+                <div class="sub">I balancuar</div>
+                <div class="val">${fmtMoney(pB, cur, true)}</div>
+              </button>
+              <button data-set-budget="${pG}" class="preset-card ${cfg.budget === pG ? 'active' : ''}">
+                <div class="sub">I bollshëm</div>
+                <div class="val">${fmtMoney(pG, cur, true)}</div>
+              </button>
+            </div>
+          </div>
+        </main>
+
+        <div class="bottom-bar no-print">
+          <div class="bottom-bar-inner">
+            <div style="font-size:0.8rem;color:var(--muted)">Buxheti: <strong id="footer-budget" class="mono" style="color:var(--ink)">${fmtMoney(cfg.budget, cur)}</strong></div>
+            <button data-next-step="2" class="btn btn-primary">Vazhdo →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStep2(loc) {
+      const cfg = state.cfg;
+      const q = norm(cfg.location);
+      const matches = CITIES.filter(c => {
+        const co = COUNTRY_MAP[c.cc];
+        return !q || norm(c.name).includes(q) || norm(c.alt).includes(q) || norm(co.name).includes(q) || norm(co.alt).includes(q);
+      }).slice(0, 7);
+
+      return `
+        <main class="wizard-main">
+          <div class="card">
+            <span class="eyebrow">Hapi 2 · Vendndodhja</span>
+            <h1 class="step-h1">Ku ndodheni?</h1>
+            <p class="step-desc">Shkruani qytetin dhe shtetin që të llogarisim çmimet reale të 2026-ës dhe traditën e vendit.</p>
+
+            <label for="inp-loc" class="field-lbl">Qyteti, Shteti</label>
+            <input id="inp-loc" type="text" value="${esc(cfg.location)}" placeholder="p.sh. Tiranë, Shqipëri · Prishtinë · Romë" class="input-box" style="margin-bottom:12px" />
+
+            <div class="chips">
+              ${QUICK_CITIES.map(id => {
+                const c = CITIES.find(x => x.id === id);
+                return `<button data-pick-city="${id}" class="chip ${cfg.cityId === id ? 'active' : ''}">${COUNTRY_MAP[c.cc].flag} ${esc(c.name)}</button>`;
+              }).join('')}
+            </div>
+
+            ${q && matches.length ? `
+              <div class="city-list">
+                ${matches.map(c => {
+                  const co = COUNTRY_MAP[c.cc];
+                  return `<button data-pick-city="${c.id}" class="city-row">
+                    <span>${co.flag} <strong>${esc(c.name)}</strong>, ${esc(co.name)}</span>
+                    <span class="mono" style="font-size:0.75rem;color:var(--muted)">Indeksi ${c.idx} · ${co.cur}</span>
+                  </button>`;
+                }).join('')}
+              </div>
+            ` : ''}
+
+            <div class="info-box">
+              <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--ink);margin-bottom:3px">
+                <span>${loc.flag} ${esc(loc.city)}, ${esc(loc.country)}</span>
+                <span class="mono">Indeksi ${loc.idx.toFixed(1)}</span>
+              </div>
+              <div>${esc(loc.tradition.name)} · Monedha vendase: <strong class="mono">${loc.cur.code}</strong></div>
+            </div>
+          </div>
+        </main>
+
+        <div class="bottom-bar no-print">
+          <div class="bottom-bar-inner">
+            <button data-goto-step="1" class="btn btn-sec">← Kthehu</button>
+            <button data-next-step="3" class="btn btn-primary">Vazhdo tek Ditët →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStep3(cur) {
+      const cfg = state.cfg;
+      const daily = cfg.budget / Math.max(1, cfg.days);
+      return `
+        <main class="wizard-main">
+          <div class="card">
+            <span class="eyebrow">Hapi 3 · Kohëzgjatja &amp; Familja</span>
+            <h1 class="step-h1">Për sa ditë po planifikoni?</h1>
+            <p class="step-desc">Mund të planifikoni nga 1 ditë deri në 1 muaj të plotë (31 ditë).</p>
+
+            <div class="grid-4" style="margin-bottom:14px">
+              ${[[7, '1 Javë'], [14, '2 Javë'], [21, '3 Javë'], [30, '1 Muaj']].map(([d, sub]) => `
+                <button data-set-days="${d}" class="preset-card ${cfg.days === d ? 'active' : ''}" style="text-align:center">
+                  <div class="val" style="font-size:1.05rem">${d} ditë</div>
+                  <div class="sub">${sub}</div>
+                </button>
+              `).join('')}
+            </div>
+
+            <div class="info-box" style="margin-top:0;margin-bottom:14px">
+              <div style="display:flex;justify-content:space-between;font-weight:700;color:var(--ink);margin-bottom:8px">
+                <span>Zgjidhni saktë (1–31 ditë)</span>
+                <span class="mono" style="color:var(--primary)">${cfg.days} ditë (~${fmtMoney(daily, cur)}/ditë)</span>
+              </div>
+              <input id="rng-days" type="range" min="1" max="31" value="${cfg.days}" style="width:100%;accent-color:var(--primary);height:8px" />
+            </div>
+
+            <div style="display:flex;flex-direction:column;gap:10px">
+              <div class="stepper-card">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem">Numri i personave</div>
+                  <div style="font-size:0.75rem;color:var(--muted)">Sasitë llogariten automatikisht</div>
+                </div>
+                <div style="display:flex;align-items:center;gap:10px">
+                  <button data-hh="-1" class="step-btn-sq">−</button>
+                  <span class="mono" style="font-weight:700;font-size:1.05rem;min-width:20px;text-align:center">${cfg.household}</span>
+                  <button data-hh="1" class="step-btn-sq">+</button>
+                </div>
+              </div>
+
+              <label class="stepper-card" style="cursor:pointer">
+                <div>
+                  <div style="font-weight:700;font-size:0.9rem">Përfshi meze ditore</div>
+                  <div style="font-size:0.75rem;color:var(--muted)">Fruta, kos ose tarator pasdite</div>
+                </div>
+                <input id="chk-snacks" type="checkbox" ${cfg.snacks ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--primary)" />
+              </label>
+            </div>
+          </div>
+        </main>
+
+        <div class="bottom-bar no-print">
+          <div class="bottom-bar-inner">
+            <button data-goto-step="2" class="btn btn-sec">← Kthehu</button>
+            <button data-next-step="4" class="btn btn-primary">Vazhdo tek Alergjitë →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStep4() {
+      const cfg = state.cfg;
+      const safeCount = RECIPES.filter(r => recipeEligible(r, cfg)).length;
+      return `
+        <main class="wizard-main">
+          <div class="card">
+            <span class="eyebrow">Hapi 4 · Alergjitë &amp; Shijet</span>
+            <h1 class="step-h1">Alergji ose ushqime që nuk i pëlqeni?</h1>
+            <p class="step-desc">Çdo recetë kontrollohet përbërës për përbërës. Nëse hani gjithçka, prekni direkt "Krijo Planin".</p>
+
+            <span class="field-lbl">Stili i ushqyerjes</span>
+            <div class="chips" style="margin-bottom:14px">
+              ${DIETS.map(([id, lbl]) => `<button data-diet="${id}" class="chip ${cfg.diet === id ? 'sage' : ''}">${lbl}</button>`).join('')}
+            </div>
+
+            <span class="field-lbl">Përjashto alergjenët</span>
+            <div class="chips" style="margin-bottom:14px">
+              ${ALLERGENS.map(([id, lbl]) => {
+                const on = cfg.allergies.includes(id);
+                return `<button data-alg="${id}" class="chip ${on ? 'danger' : ''}">${on ? '✕ ' : ''}Pa ${lbl}</button>`;
+              }).join('')}
+            </div>
+
+            <span class="field-lbl">Ushqime që nuk i pëlqeni</span>
+            <div class="input-row" style="margin-bottom:10px">
+              <input id="inp-dislike" type="text" placeholder="p.sh. kërpudha, ullinj, patëllxhan..." class="input-box" style="height:44px;font-size:0.9rem" />
+              <button data-act="addDislike" class="btn btn-sec" style="height:44px">Shto</button>
+            </div>
+            ${cfg.dislikes.length ? `
+              <div class="chips" style="margin-bottom:10px">
+                ${cfg.dislikes.map(d => `<span class="chip danger" style="display:inline-flex;align-items:center;gap:6px">Pa ${esc(d)} <button data-rm-dislike="${esc(d)}" style="color:#fff;font-weight:800;font-size:0.95rem">×</button></span>`).join('')}
+              </div>
+            ` : ''}
+            <div class="chips" style="margin-bottom:16px">
+              ${DISLIKE_SUGG.filter(s => !cfg.dislikes.some(d => norm(d) === norm(s))).slice(0, 6).map(s => `<button data-quick-dislike="${s}" class="chip" style="padding:5px 10px;font-size:0.74rem">+ ${s}</button>`).join('')}
+            </div>
+
+            <span class="field-lbl">Tradita Kulinare</span>
+            <div class="grid-2">
+              <button data-mode="authentic" class="preset-card ${cfg.mode === 'authentic' ? 'active' : ''}">
+                <div style="font-weight:700;font-size:0.84rem">Traditë Vendase</div>
+                <div class="sub">Fokus tek kuzhina lokale</div>
+              </button>
+              <button data-mode="balanced" class="preset-card ${cfg.mode === 'balanced' ? 'active' : ''}">
+                <div style="font-weight:700;font-size:0.84rem">Vendase + Botërore</div>
+                <div class="sub">75% lokale · 25% larmi</div>
+              </button>
+            </div>
+          </div>
+        </main>
+
+        <div class="bottom-bar no-print">
+          <div class="bottom-bar-inner">
+            <button data-goto-step="3" class="btn btn-sec">← Kthehu</button>
+            <button data-act="finishWizard" class="btn btn-primary">Krijo Planin (${safeCount}) →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderStep5() {
+      const plan = state.plan;
+      const { loc, cur, days } = plan;
+      const cfg = state.cfg;
+      const effScope = days.length <= 7 ? 'all' : state.groceryScope;
+      const groceries = buildGroceries(days, loc, cur, cfg.household, effScope === 'week' ? state.weekIdx : null, state.pantry, state.overrides);
+      const fullGroceries = buildGroceries(days, loc, cur, cfg.household, null, state.pantry, state.overrides);
+      const utilPct = cfg.budget > 0 ? Math.min(100, (plan.shopTotal / cfg.budget) * 100) : 100;
+      const over = cfg.budget > 0 && plan.shopTotal > cfg.budget * 1.03;
+      const remaining = cfg.budget - plan.shopTotal;
+      const weekDays = days.filter(d => d.weekIndex === state.weekIdx);
+      const weekCost = roundCur(weekDays.reduce((s, d) => s + d.cost, 0), cur);
+      const scopeLbl = effScope === 'week' ? `Java ${state.weekIdx + 1}` : `Gjithë muaji (${days.length}d)`;
+
+      return `
+        <header class="top-bar no-print">
+          <div class="top-bar-inner">
+            <div class="top-row">
+              <div class="brand">
+                <div class="brand-icon">T</div>
+                <div style="min-width:0">
+                  <div class="brand-title">${loc.flag} ${esc(loc.city)} · ${cfg.days} ditë</div>
+                  <div class="brand-sub mono">${fmtMoney(plan.shopTotal, cur)} / ${fmtMoney(cfg.budget, cur)} · ${cfg.household} ${cfg.household === 1 ? 'person' : 'persona'}</div>
+                </div>
+              </div>
+              <div class="top-actions">
+                <button data-act="shareWa" class="btn btn-wa btn-sm">WhatsApp</button>
+                <button data-act="regen" class="btn btn-primary btn-sm">Rifresko</button>
+                <button data-act="toggleTheme" class="btn-icon" aria-label="Ndërro temën">${state.theme === 'light' ? '🌙' : '☀️'}</button>
+              </div>
+            </div>
+          </div>
+        </header>
+
+        <main class="plan-main">
+          <!-- Shiriti i shpejtë i hapave -->
+          <div class="step-pills no-print">
+            <button data-goto-step="1" class="pill-mini">1. Buxheti: <strong class="mono">${fmtMoney(cfg.budget, cur)}</strong></button>
+            <button data-goto-step="2" class="pill-mini">2. ${loc.flag} <strong>${esc(loc.city)}</strong></button>
+            <button data-goto-step="3" class="pill-mini">3. <strong>${cfg.days} ditë · ${cfg.household}p</strong></button>
+            <button data-goto-step="4" class="pill-mini">4. Filtrat (${cfg.allergies.length + cfg.dislikes.length + (cfg.diet !== 'omnivore' ? 1 : 0)})</button>
+          </div>
+
+          ${plan.warning ? `<div class="card" style="border-color:var(--danger);color:var(--danger);font-size:0.88rem">${esc(plan.warning)}</div>` : ''}
+
+          <!-- Përmbledhja e Buxhetit & Traditës -->
+          <section class="summary-grid">
+            <div class="card" style="padding:16px 18px">
+              <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                <div>
+                  <div class="mono" style="font-size:1.55rem;font-weight:700;line-height:1.1">${fmtMoney(plan.shopTotal, cur)}</div>
+                  <div style="font-size:0.76rem;color:var(--muted);margin-top:2px">nga buxheti ${fmtMoney(cfg.budget, cur)}</div>
+                </div>
+                <span class="status-badge" style="background:${over ? 'var(--danger)' : 'var(--sage)'}">${over ? 'Mbi minimumin' : 'Brenda buxhetit'}</span>
+              </div>
+              <div class="progress-track">
+                <div class="progress-fill" style="width:${utilPct}%;background:${over ? 'var(--danger)' : 'var(--sage)'}"></div>
+              </div>
+              <div class="metrics-3">
+                <div><div style="color:var(--muted)">Mes. ditore</div><strong class="mono">${fmtMoney(plan.shopTotal / Math.max(1, days.length), cur)}</strong></div>
+                <div><div style="color:var(--muted)">${remaining >= 0 ? 'Kursehet' : 'Tejkalim'}</div><strong class="mono" style="color:${remaining >= 0 ? 'var(--sage)' : 'var(--danger)'}">${fmtMoney(Math.abs(remaining), cur)}</strong></div>
+                <div><div style="color:var(--muted)">Energjia</div><strong class="mono">${plan.avgKcal} kcal</strong></div>
+              </div>
+            </div>
+
+            <div class="card" style="padding:16px 18px;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:baseline;gap:8px">
+                <h2 class="serif" style="margin:0;font-size:1.05rem">${esc(loc.tradition.name)}</h2>
+                <span class="mono" style="font-size:0.72rem;color:var(--muted)">Indeksi ${loc.idx.toFixed(1)}</span>
+              </div>
+              <p style="margin:0;font-size:0.83rem;color:var(--ink-2)">${esc(loc.tradition.rhythm)}</p>
+              <div style="padding:9px 11px;border-radius:10px;background:var(--sage-soft);color:var(--sage-ink);font-size:0.78rem">
+                <strong>Këshillë pazari:</strong> ${esc(loc.tradition.tip)}
+              </div>
+            </div>
+          </section>
+
+          <!-- Tabet Desktop + Ndërruesi i Javëve -->
+          <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px" class="no-print">
+            <div class="desktop-tabs">
+              <button data-tab="schedule" class="d-tab ${state.tab === 'schedule' ? 'active' : ''}">Orari (${days.length}d)</button>
+              <button data-tab="groceries" class="d-tab ${state.tab === 'groceries' ? 'active' : ''}">Lista e Pazareve (${groceries.length})</button>
+              <button data-tab="insights" class="d-tab ${state.tab === 'insights' ? 'active' : ''}">Buxheti &amp; Ushqyerja</button>
+            </div>
+            ${plan.totalWeeks > 1 && state.tab !== 'insights' ? `
+              <div class="step-pills" style="flex:1;justify-content:flex-start">
+                ${Array.from({ length: plan.totalWeeks }, (_, w) => {
+                  const s = w * 7 + 1, e = Math.min((w + 1) * 7, days.length);
+                  return `<button data-week="${w}" class="chip ${state.weekIdx === w ? 'active' : ''}" style="padding:6px 12px;font-size:0.76rem">Java ${w + 1} (D${s}–${e})</button>`;
+                }).join('')}
+              </div>
+            ` : ''}
+          </div>
+
+          ${state.tab === 'schedule' ? `
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.8rem;color:var(--muted)">
+              <span><strong>Java ${state.weekIdx + 1}</strong> · <strong class="mono" style="color:var(--ink)">${fmtMoney(weekCost, cur)}</strong> · Prekni gatimin për recetën</span>
+              <button data-act="regenWeek" class="btn btn-sec btn-sm no-print">Përziej Javën ${state.weekIdx + 1}</button>
+            </div>
+            <div class="days-grid">
+              ${weekDays.map(d => `
+                <article class="day-card">
+                  <header class="day-head ${d.isSun ? 'sun' : ''}">
+                    <div><strong class="serif">Dita ${d.dayNum}</strong> <span style="font-size:0.75rem;color:var(--muted);text-transform:uppercase;margin-left:5px">${d.label}${d.isSun ? ' · E Diel' : ''}</span></div>
+                    <div class="mono" style="font-size:0.82rem"><span style="color:var(--muted);margin-right:8px">${d.kcal} kcal</span><strong>${fmtMoney(d.cost, cur)}</strong></div>
+                  </header>
+                  ${['breakfast', 'lunch', 'dinner', 'snack'].map(t => {
+                    const slot = d.meals[t];
+                    if (!slot) return '';
+                    const r = RECIPE_MAP[slot.recipeId];
+                    if (!r) return '';
+                    return `
+                      <div class="meal-item">
+                        <div class="meal-top">
+                          <span class="meal-tag">${MEAL_NAMES[t]}</span>
+                          <div style="display:flex;gap:5px" class="no-print">
+                            <button data-lock="${d.dayIndex}:${t}" class="btn btn-sm" style="height:26px;padding:0 8px;font-size:0.7rem;border:1px solid var(--border);background:${slot.locked ? 'var(--primary)' : 'var(--bg)'};color:${slot.locked ? '#fff' : 'var(--muted)'}">${slot.locked ? 'Fiksuar' : 'Fikso'}</button>
+                            <button data-swap="${d.dayIndex}:${t}" class="btn btn-sm" style="height:26px;padding:0 8px;font-size:0.7rem;border:1px solid var(--border);background:var(--bg);color:var(--muted)">Ndërro</button>
+                          </div>
+                        </div>
+                        <button data-recipe="${d.dayIndex}:${t}" class="meal-name">${esc(r.name)}</button>
+                        <div class="meal-foot">
+                          <span>${r.min} min · ${r.p}g prot.${r.val ? ' · Ekonomike' : ''}</span>
+                          <strong class="mono" style="color:var(--ink)">${fmtMoney(slot.cost, cur)}</strong>
+                        </div>
+                      </div>
+                    `;
+                  }).join('')}
+                </article>
+              `).join('')}
+            </div>
+          ` : ''}
+
+          ${state.tab === 'groceries' ? renderGroceries(groceries, effScope, cur, plan, scopeLbl) : ''}
+          ${state.tab === 'insights' ? renderInsights(plan, fullGroceries, cur) : ''}
+        </main>
+
+        <!-- SHIRITI FIKS POSHTË NË CELULAR -->
+        <nav class="mobile-nav no-print" aria-label="Navigimi në celular">
+          <button data-tab="schedule" class="m-nav-btn ${state.tab === 'schedule' ? 'active' : ''}">
+            <span class="m-nav-ico">📅</span><span>Orari</span>
+          </button>
+          <button data-tab="groceries" class="m-nav-btn ${state.tab === 'groceries' ? 'active' : ''}">
+            <span class="m-nav-ico">🛒</span><span>Pazari (${groceries.length})</span>
+          </button>
+          <button data-tab="insights" class="m-nav-btn ${state.tab === 'insights' ? 'active' : ''}">
+            <span class="m-nav-ico">📊</span><span>Analiza</span>
+          </button>
+          <button data-goto-step="1" class="m-nav-btn">
+            <span class="m-nav-ico">⚙️</span><span>Ndrysho</span>
+          </button>
+        </nav>
+      `;
+    }
+
+    function renderGroceries(groceries, effScope, cur, plan, scopeLbl) {
+      const byAisle = new Map();
+      for (const it of groceries) {
+        const arr = byAisle.get(it.aisle) || [];
+        arr.push(it);
+        byAisle.set(it.aisle, arr);
+      }
+      const rawTotal = groceries.reduce((s, i) => s + i.est, 0);
+      const buyTotal = groceries.reduce((s, i) => s + i.eff, 0);
+      const savedAmt = groceries.filter(i => i.inPantry).reduce((s, i) => s + i.est, 0);
+      const checked = groceries.filter(i => i.inPantry).length;
+
+      return `
+        <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px" class="no-print">
+          <div class="chips">
+            <button data-gscope="week" class="chip ${effScope === 'week' ? 'active' : ''}" style="padding:6px 12px;font-size:0.78rem">Pazari i Javës ${state.weekIdx + 1}</button>
+            ${plan.days.length > 7 ? `<button data-gscope="all" class="chip ${effScope === 'all' ? 'active' : ''}" style="padding:6px 12px;font-size:0.78rem">Gjithë muaji (${plan.days.length}d)</button>` : ''}
+          </div>
+          ${checked || Object.keys(state.overrides).length ? `<button data-act="resetGroceries" style="font-size:0.78rem;color:var(--muted);text-decoration:underline">Rivendos listën</button>` : ''}
+        </div>
+
+        <div class="groc-layout">
+          <div>
+            ${Array.from(byAisle.entries()).map(([aisle, items]) => {
+              const sub = items.reduce((s, i) => s + i.eff, 0);
+              return `
+                <div class="aisle-card">
+                  <div class="aisle-head">
+                    <strong class="serif" style="font-size:0.95rem">${AISLES[aisle].label}</strong>
+                    <span class="mono" style="font-size:0.76rem;color:var(--muted)">${items.length} artikuj · ${fmtMoney(sub, cur)}</span>
+                  </div>
+                  ${items.map(it => `
+                    <div class="groc-row ${it.inPantry ? 'done' : ''}">
+                      <label style="display:flex;align-items:flex-start;gap:10px;flex:1;min-width:170px;cursor:pointer">
+                        <input type="checkbox" data-pantry="${it.id}" ${it.inPantry ? 'checked' : ''} style="width:18px;height:18px;margin-top:2px;accent-color:var(--sage)" />
+                        <div>
+                          <div class="groc-title" style="font-weight:600;font-size:0.9rem">${esc(it.name)}</div>
+                          <div style="font-size:0.73rem;color:var(--muted)">${esc(it.recipes.slice(0, 2).join(', '))}${it.recipes.length > 2 ? ` +${it.recipes.length - 2}` : ''}</div>
+                        </div>
+                      </label>
+                      <div style="display:flex;align-items:center;gap:7px">
+                        <span class="mono" style="font-size:0.75rem;padding:3px 9px;border-radius:99px;background:var(--subtle)">${it.qty}</span>
+                        ${state.editingIng === it.id ? `
+                          <input id="inp-price-edit" type="number" inputmode="decimal" min="0" step="any" value="${(it.custom ?? it.est).toFixed(cur.dec)}" style="width:74px;height:32px;padding:0 7px;border-radius:8px;border:1px solid var(--primary);background:var(--bg);font-family:var(--font-mono);font-size:0.8rem" />
+                          <button data-save-price="${it.id}" class="btn btn-primary btn-sm">Ruaj</button>
+                        ` : `
+                          <strong class="mono" style="font-size:0.84rem;min-width:68px;text-align:right">${it.inPantry ? 'Në shtëpi' : fmtMoney(it.eff, cur)}</strong>
+                          ${!it.inPantry ? `<button data-edit-price="${it.id}" class="btn btn-sec btn-sm no-print" style="height:28px;padding:0 8px;font-size:0.72rem">Çmimi</button>` : ''}
+                        `}
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+              `;
+            }).join('')}
+          </div>
+
+          <aside class="card" style="padding:18px;display:flex;flex-direction:column;gap:10px">
+            <h3 class="serif" style="margin:0;font-size:1.05rem">Shporta · ${scopeLbl}</h3>
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--ink-2)"><span>Artikuj gjithsej</span><span class="mono">${groceries.length}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--ink-2)"><span>Tashmë në shtëpi</span><span class="mono">${checked}</span></div>
+            <div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--ink-2)"><span>Vlerësimi i tregut</span><span class="mono">${fmtMoney(rawTotal, cur)}</span></div>
+            ${savedAmt > 0 ? `<div style="display:flex;justify-content:space-between;font-size:0.84rem;color:var(--sage)"><span>Kursyer</span><span class="mono">-${fmtMoney(savedAmt, cur)}</span></div>` : ''}
+            <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-weight:700;font-size:1rem"><span>Totali për blerje</span><span class="mono">${fmtMoney(buyTotal, cur)}</span></div>
+            <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px" class="no-print">
+              <button data-act="shareWa" class="btn btn-wa">Ndaj në WhatsApp</button>
+              <button data-act="copyList" class="btn btn-primary">Kopjo Listën</button>
+              <button data-act="csvList" class="btn btn-sec">Shkarko CSV</button>
+            </div>
+          </aside>
+        </div>
+      `;
+    }
+
+    function renderInsights(plan, fullGroceries, cur) {
+      const totals = { produce: 0, protein: 0, dairy_eggs: 0, grains_legumes: 0, pantry: 0 };
+      let grand = 0;
+      for (const it of fullGroceries) { totals[it.aisle] += it.eff; grand += it.eff; }
+      const rows = Object.keys(totals).map(k => ({ k, label: AISLES[k].label, val: totals[k], pct: grand ? (totals[k] / grand) * 100 : 0 })).sort((a, b) => b.val - a.val);
+      const dailyTarget = state.cfg.budget / Math.max(1, plan.days.length);
+      const maxD = Math.max(dailyTarget, ...plan.days.map(d => d.cost), 1);
+
+      return `
+        <section class="ins-grid">
+          <div class="card" style="padding:18px">
+            <h3 class="serif" style="margin:0 0 4px">Shpenzimet sipas Kategorisë</h3>
+            <p style="margin:0 0 14px;font-size:0.8rem;color:var(--muted)">Për ${plan.days.length} ditë në ${esc(plan.loc.city)}</p>
+            <div style="display:flex;flex-direction:column;gap:11px">
+              ${rows.map(r => `
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px">
+                    <span style="font-weight:600">${r.label}</span>
+                    <span class="mono">${fmtMoney(r.val, cur)} (${Math.round(r.pct)}%)</span>
+                  </div>
+                  <div class="progress-track" style="margin:0"><div class="progress-fill" style="width:${Math.max(3, r.pct)}%;background:${AISLES[r.k].color}"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px">
+            <h3 class="serif" style="margin:0 0 4px">Mesatarja Ditore Ushqyese</h3>
+            <p style="margin:0 0 14px;font-size:0.8rem;color:var(--muted)">Për 1 person / ditë</p>
+            <div class="grid-2" style="gap:10px">
+              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--ink)">${plan.avgKcal}</div><div>kcal / ditë</div></div>
+              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--ink)">${plan.avgP}g</div><div>Proteina</div></div>
+              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--ink)">${plan.avgC}g</div><div>Karbohidrate</div></div>
+              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.3rem;font-weight:700;color:var(--ink)">${plan.avgF}g</div><div>Yndyrna</div></div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px;grid-column:1 / -1">
+            <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px">
+              <div>
+                <h3 class="serif" style="margin:0">Ritmi Ditor i Shpenzimeve</h3>
+                <div style="font-size:0.78rem;color:var(--muted)">E gjelbër = brenda objektivit ${fmtMoney(dailyTarget, cur)}/ditë</div>
+              </div>
+              <span class="mono" style="font-size:0.8rem;color:var(--muted)">Mesatarja: ${fmtMoney(plan.plannedTotal / Math.max(1, plan.days.length), cur)}/ditë</span>
+            </div>
+            <div class="daily-chart">
+              ${plan.days.map(d => {
+                const h = Math.max(10, Math.round((d.cost / maxD) * 100));
+                const under = d.cost <= dailyTarget * 1.02;
+                return `
+                  <div class="bar-col">
+                    <span class="mono" style="font-size:0.65rem;color:var(--muted)">${fmtMoney(d.cost, cur, true)}</span>
+                    <div class="bar-stick" style="height:${h}%;background:${under ? 'var(--sage)' : 'var(--primary)'}"></div>
+                    <span style="font-size:0.7rem;font-weight:700">D${d.dayNum}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderRecipeModal(slot, plan, hh) {
+      const r = RECIPE_MAP[slot.recipeId];
+      if (!r) return '';
+      return `
+        <div data-close-modal="1" class="modal-bg">
+          <div class="modal-box">
+            <div class="modal-head">
+              <div>
+                <div class="meal-tag">Dita ${slot.dayIndex + 1} · ${MEAL_NAMES[slot.type]}</div>
+                <h2 class="serif" style="margin:4px 0 0;font-size:1.25rem">${esc(r.name)}</h2>
+              </div>
+              <button data-act="closeModals" style="font-size:1.5rem;line-height:1;padding:2px 6px;color:var(--muted)">×</button>
+            </div>
+            <div class="modal-body">
+              <div style="padding:10px 12px;border-radius:12px;background:var(--sage-soft);color:var(--sage-ink);font-size:0.8rem"><strong>Shënim kulinar:</strong> ${esc(r.note)}</div>
+              <div class="mono" style="font-size:0.8rem;color:var(--muted)">${r.min} min · ${r.kcal} kcal · ${r.p}g P · ${r.c}g K · ${r.f}g Y · <strong style="color:var(--ink)">${fmtMoney(slot.cost, plan.cur)} (${hh} rac.)</strong></div>
+              <div>
+                <h3 class="serif" style="margin:0 0 8px;font-size:1rem">Përbërësit (${hh} ${hh === 1 ? 'person' : 'persona'})</h3>
+                <div style="display:flex;flex-direction:column;gap:6px;font-size:0.84rem">
+                  ${r.ing.map(([id, amt]) => {
+                    const ing = INGREDIENTS[id];
+                    const sc = amt * hh;
+                    const c = roundCur(ingCostUsd(id, sc, plan.loc) * plan.cur.rate, plan.cur);
+                    return `<div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--border);padding-bottom:5px"><span>${esc(ing.name)}</span><span class="mono" style="font-size:0.8rem">${fmtQty(sc, ing.unit)} · ${fmtMoney(c, plan.cur)}</span></div>`;
+                  }).join('')}
+                </div>
+              </div>
+              <div>
+                <h3 class="serif" style="margin:0 0 8px;font-size:1rem">Përgatitja</h3>
+                <ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:0.88rem;color:var(--ink-2)">
+                  ${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}
+                </ol>
+              </div>
+            </div>
+            <div class="modal-foot">
+              <button data-dislike-dish="${esc(r.name)}" style="font-size:0.8rem;font-weight:700;color:var(--danger)">Përjashto gatimin</button>
+              <div style="display:flex;gap:8px">
+                <button data-open-swap="${slot.dayIndex}:${slot.type}" class="btn btn-sec btn-sm">Ndërro</button>
+                <button data-act="closeModals" class="btn btn-primary btn-sm">Mbyll</button>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderSwapModal(slot, plan, cfg) {
+      const alts = RECIPES.filter(r => r.id !== slot.recipeId && recipeEligible(r, cfg) && (r.types.includes(slot.type) || (slot.type === 'dinner' && r.types.includes('lunch')) || (slot.type === 'lunch' && r.types.includes('dinner'))))
+        .map(r => {
+          const cost = recipeCost(r, plan.loc, plan.cur, cfg.household);
+          const isLocal = r.reg === plan.loc.tradition.id || plan.loc.tradition.neighbors.includes(r.reg);
+          return { r, cost, delta: roundCur(cost - slot.cost, plan.cur), isLocal };
+        })
+        .sort((a, b) => (b.isLocal - a.isLocal) || (a.cost - b.cost));
+
+      return `
+        <div data-close-modal="1" class="modal-bg">
+          <div class="modal-box">
+            <div class="modal-head">
+              <div>
+                <div class="meal-tag">Dita ${slot.dayIndex + 1} · ${MEAL_NAMES[slot.type]}</div>
+                <h2 class="serif" style="margin:4px 0 0;font-size:1.15rem">Zgjidhni një vakt tjetër</h2>
+              </div>
+              <button data-act="closeModals" style="font-size:1.5rem;line-height:1;padding:2px 6px;color:var(--muted)">×</button>
+            </div>
+            <div class="modal-body" style="gap:8px">
+              ${alts.slice(0, 18).map(a => `
+                <button data-apply-swap="${a.r.id}" style="width:100%;padding:12px 14px;border-radius:14px;background:var(--bg);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px">
+                  <div>
+                    <div class="serif" style="font-weight:700;font-size:0.92rem">${esc(a.r.name)}</div>
+                    <div style="font-size:0.75rem;color:var(--muted);margin-top:2px">${a.isLocal ? 'Traditë Vendase · ' : ''}${a.r.min} min · ${a.r.kcal} kcal · ${a.r.p}g prot.</div>
+                  </div>
+                  <div style="text-align:right;flex-shrink:0">
+                    <div class="mono" style="font-weight:700;font-size:0.84rem">${fmtMoney(a.cost, plan.cur)}</div>
+                    <div class="mono" style="font-size:0.72rem;color:${a.delta <= 0 ? 'var(--sage)' : 'var(--primary)'}">${a.delta <= 0 ? 'Kursen ' : '+'}${fmtMoney(Math.abs(a.delta), plan.cur)}</div>
+                  </div>
+                </button>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function render() {
+      persist();
+      const loc = resolveLocation(state.cfg.location, state.cfg.cityId);
+      const cur = getDisplayCurrency(loc, state.cfg.currency);
+      let html = '';
+
+      if (state.step <= 4) {
+        html += renderWizardTop();
+        if (state.step === 1) html += renderStep1(loc, cur);
+        else if (state.step === 2) html += renderStep2(loc);
+        else if (state.step === 3) html += renderStep3(cur);
+        else if (state.step === 4) html += renderStep4();
+      } else {
+        if (!state.plan) state.plan = generatePlan(state.cfg, state.seed, null, null, state.pantry, state.overrides);
+        html += renderStep5();
+      }
+
+      if (state.recipeModal && state.plan) html += renderRecipeModal(state.recipeModal, state.plan, state.cfg.household);
+      if (state.swapModal && state.plan) html += renderSwapModal(state.swapModal, state.plan, state.cfg);
+      if (state.toast) html += `<div class="toast">${esc(state.toast)}</div>`;
+
+      document.getElementById('app').innerHTML = html;
+      bindEvents(loc, cur);
+    }
+
+    function recompute(freshSeed, regenWeek) {
+      if (freshSeed) state.seed = Date.now() + Math.floor(Math.random() * 9999);
+      state.plan = generatePlan(state.cfg, state.seed, state.plan?.days, regenWeek, state.pantry, state.overrides);
+      if (state.weekIdx >= state.plan.totalWeeks) state.weekIdx = Math.max(0, state.plan.totalWeeks - 1);
+      render();
+    }
+
+    function bindEvents(loc, cur) {
+      const $ = id => document.getElementById(id);
+
+      document.querySelectorAll('[data-goto-step]').forEach(b => b.addEventListener('click', () => {
+        state.step = Number(b.dataset.gotoStep);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        render();
+      }));
+      document.querySelectorAll('[data-next-step]').forEach(b => b.addEventListener('click', () => {
+        if (state.step === 1 && (!state.cfg.budget || state.cfg.budget <= 0)) {
+          flash('Shkruani një buxhet më të madh se 0');
+          return;
+        }
+        state.step = Number(b.dataset.nextStep);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+        render();
+      }));
+
+      $('inp-budget')?.addEventListener('input', e => {
+        const v = parseFloat(e.target.value);
+        state.cfg.budget = Number.isFinite(v) && v >= 0 ? v : 0;
+        const f = $('footer-budget');
+        if (f) f.textContent = fmtMoney(state.cfg.budget, cur);
+      });
+      $('inp-budget')?.addEventListener('change', () => render());
+      $('sel-cur')?.addEventListener('change', e => {
+        const oldCur = cur;
+        state.cfg.currency = e.target.value;
+        const newCur = getDisplayCurrency(loc, state.cfg.currency);
+        state.cfg.budget = roundFriendly((state.cfg.budget / oldCur.rate) * newCur.rate, newCur);
+        render();
+      });
+      document.querySelectorAll('[data-set-budget]').forEach(b => b.addEventListener('click', () => { state.cfg.budget = Number(b.dataset.setBudget); render(); }));
+
+      const inpLoc = $('inp-loc');
+      if (inpLoc) {
+        inpLoc.addEventListener('input', e => {
+          state.cfg.location = e.target.value;
+          state.cfg.cityId = null;
+          render();
+          const el = $('inp-loc');
+          if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+        });
+      }
+      document.querySelectorAll('[data-pick-city]').forEach(b => b.addEventListener('click', () => {
+        const c = CITIES.find(x => x.id === b.dataset.pickCity);
+        if (!c) return;
+        const co = COUNTRY_MAP[c.cc];
+        const prevCur = cur;
+        state.cfg.cityId = c.id;
+        state.cfg.location = `${c.name}, ${co.name}`;
+        if (state.cfg.currency === 'LOCAL') {
+          const nextLoc = resolveLocation(state.cfg.location, c.id);
+          if (nextLoc.cur.code !== prevCur.code) {
+            state.cfg.budget = roundFriendly((state.cfg.budget / prevCur.rate) * nextLoc.cur.rate, nextLoc.cur);
+          }
+        }
+        render();
+      }));
+
+      document.querySelectorAll('[data-set-days]').forEach(b => b.addEventListener('click', () => { state.cfg.days = Number(b.dataset.setDays); render(); }));
+      $('rng-days')?.addEventListener('input', e => { state.cfg.days = Number(e.target.value); render(); });
+      document.querySelectorAll('[data-hh]').forEach(b => b.addEventListener('click', () => { state.cfg.household = Math.min(8, Math.max(1, state.cfg.household + Number(b.dataset.hh))); render(); }));
+      $('chk-snacks')?.addEventListener('change', e => { state.cfg.snacks = e.target.checked; render(); });
+
+      document.querySelectorAll('[data-diet]').forEach(b => b.addEventListener('click', () => { state.cfg.diet = b.dataset.diet; render(); }));
+      document.querySelectorAll('[data-alg]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.alg;
+        state.cfg.allergies = state.cfg.allergies.includes(id) ? state.cfg.allergies.filter(a => a !== id) : [...state.cfg.allergies, id];
+        render();
+      }));
+      const inpDis = $('inp-dislike');
+      if (inpDis) {
+        inpDis.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            e.preventDefault();
+            const val = inpDis.value.trim();
+            if (val && !state.cfg.dislikes.some(d => norm(d) === norm(val))) { state.cfg.dislikes.push(val); render(); }
+          }
+        });
+      }
+      document.querySelectorAll('[data-rm-dislike]').forEach(b => b.addEventListener('click', () => { state.cfg.dislikes = state.cfg.dislikes.filter(d => d !== b.dataset.rmDislike); render(); }));
+      document.querySelectorAll('[data-quick-dislike]').forEach(b => b.addEventListener('click', () => { state.cfg.dislikes.push(b.dataset.quickDislike); render(); }));
+      document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { state.cfg.mode = b.dataset.mode; render(); }));
+
+      document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }));
+      document.querySelectorAll('[data-week]').forEach(b => b.addEventListener('click', () => { state.weekIdx = Number(b.dataset.week); render(); }));
+      document.querySelectorAll('[data-gscope]').forEach(b => b.addEventListener('click', () => { state.groceryScope = b.dataset.gscope; render(); }));
+      document.querySelectorAll('[data-lock]').forEach(b => b.addEventListener('click', () => {
+        const [di, t] = b.dataset.lock.split(':');
+        const m = state.plan.days[Number(di)].meals[t];
+        if (m) m.locked = !m.locked;
+        render();
+      }));
+      document.querySelectorAll('[data-recipe]').forEach(b => b.addEventListener('click', () => {
+        const [di, t] = b.dataset.recipe.split(':');
+        state.recipeModal = state.plan.days[Number(di)].meals[t];
+        render();
+      }));
+      document.querySelectorAll('[data-swap]').forEach(b => b.addEventListener('click', () => {
+        const [di, t] = b.dataset.swap.split(':');
+        state.swapModal = state.plan.days[Number(di)].meals[t];
+        render();
+      }));
+      document.querySelectorAll('[data-open-swap]').forEach(b => b.addEventListener('click', () => {
+        const [di, t] = b.dataset.openSwap.split(':');
+        state.recipeModal = null;
+        state.swapModal = state.plan.days[Number(di)].meals[t];
+        render();
+      }));
+      document.querySelectorAll('[data-apply-swap]').forEach(b => b.addEventListener('click', () => {
+        const slot = state.swapModal;
+        const r = RECIPE_MAP[b.dataset.applySwap];
+        if (slot && r) {
+          const day = state.plan.days[slot.dayIndex];
+          day.meals[slot.type] = { ...slot, recipeId: r.id, cost: recipeCost(r, state.plan.loc, state.plan.cur, state.cfg.household) };
+          state.plan.days[slot.dayIndex] = makeDay(slot.dayIndex, day.meals, state.plan.cur);
+          state.plan = finalizeMetrics(state.cfg, state.plan.loc, state.plan.cur, state.plan.days, state.plan.eligibleCount, state.pantry, state.overrides);
+          state.swapModal = null;
+          flash(`U ndërrua me: ${r.name}`);
+        }
+      }));
+      document.querySelectorAll('[data-dislike-dish]').forEach(b => b.addEventListener('click', () => {
+        state.cfg.dislikes.push(b.dataset.dislikeDish);
+        state.recipeModal = null;
+        recompute(false, null);
+        flash(`U përjashtua "${b.dataset.dislikeDish}"`);
+      }));
+      document.querySelectorAll('[data-pantry]').forEach(cb => cb.addEventListener('change', () => {
+        const id = cb.dataset.pantry;
+        if (cb.checked) state.pantry.add(id); else state.pantry.delete(id);
+        state.plan = finalizeMetrics(state.cfg, state.plan.loc, state.plan.cur, state.plan.days, state.plan.eligibleCount, state.pantry, state.overrides);
+        render();
+      }));
+      document.querySelectorAll('[data-edit-price]').forEach(b => b.addEventListener('click', () => { state.editingIng = b.dataset.editPrice; render(); $('inp-price-edit')?.focus(); }));
+      document.querySelectorAll('[data-save-price]').forEach(b => b.addEventListener('click', () => {
+        const v = parseFloat($('inp-price-edit')?.value);
+        if (Number.isFinite(v) && v >= 0) state.overrides[b.dataset.savePrice] = v;
+        state.editingIng = null;
+        state.plan = finalizeMetrics(state.cfg, state.plan.loc, state.plan.cur, state.plan.days, state.plan.eligibleCount, state.pantry, state.overrides);
+        render();
+      }));
+      document.querySelectorAll('[data-close-modal]').forEach(el => el.addEventListener('click', e => {
+        if (e.target === el) { state.recipeModal = null; state.swapModal = null; render(); }
+      }));
+
+      document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
+        const act = b.dataset.act;
+        if (act === 'toggleTheme') { state.theme = state.theme === 'light' ? 'dark' : 'light'; applyTheme(); render(); }
+        else if (act === 'addDislike') {
+          const val = $('inp-dislike')?.value.trim();
+          if (val && !state.cfg.dislikes.some(d => norm(d) === norm(val))) { state.cfg.dislikes.push(val); render(); }
+        }
+        else if (act === 'finishWizard') {
+          state.step = 5; state.weekIdx = 0; state.tab = 'schedule';
+          state.plan = generatePlan(state.cfg, state.seed, null, null, state.pantry, state.overrides);
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          flash(`Plani ${state.cfg.days}-ditor për ${state.plan.loc.city} është gati!`);
+        }
+        else if (act === 'regen') { recompute(true, null); flash(`U gjenerua plan i ri (${state.cfg.days} ditë)`); }
+        else if (act === 'regenWeek') { recompute(true, state.weekIdx); flash(`U përzie Java ${state.weekIdx + 1}`); }
+        else if (act === 'resetGroceries') { state.pantry = new Set(); state.overrides = {}; state.plan = finalizeMetrics(state.cfg, state.plan.loc, state.plan.cur, state.plan.days, state.plan.eligibleCount, state.pantry, state.overrides); render(); }
+        else if (act === 'closeModals') { state.recipeModal = null; state.swapModal = null; render(); }
+        else if (act === 'shareWa' || act === 'copyList' || act === 'csvList') {
+          const effScope = state.plan.days.length <= 7 ? 'all' : state.groceryScope;
+          const groceries = buildGroceries(state.plan.days, state.plan.loc, state.plan.cur, state.cfg.household, effScope === 'week' ? state.weekIdx : null, state.pantry, state.overrides);
+          const scopeLbl = effScope === 'week' ? `Java ${state.weekIdx + 1}` : `Gjithë muaji (${state.plan.days.length}d)`;
+          if (act === 'shareWa') {
+            const text = buildShareText(state.plan, groceries, scopeLbl);
+            window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+          } else if (act === 'copyList') {
+            const text = buildShareText(state.plan, groceries, scopeLbl);
+            navigator.clipboard?.writeText(text).then(() => flash('U kopjua për WhatsApp!')).catch(() => flash('Kopjimi nuk mbështetet'));
+          } else {
+            const rows = [['Kategoria', 'Artikulli', 'Sasia', 'Çmimi', 'Monedha', 'Në shtëpi'], ...groceries.map(i => [AISLES[i.aisle].label, i.name, i.qty, i.eff.toFixed(state.plan.cur.dec), state.plan.cur.code, i.inPantry ? 'Po' : 'Jo'])];
+            const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
+            const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a'); a.href = url; a.download = `terroir-pazari-${state.cfg.days}d.csv`; a.click();
+            URL.revokeObjectURL(url);
+            flash('U shkarkua lista CSV');
+          }
+        }
+      }));
+    }
+
+    render();
+  })();
+  </script>
+</body>
+</html>
