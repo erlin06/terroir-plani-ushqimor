@@ -218,7 +218,8 @@
     }
     @media (min-width: 640px) { .plan-main { padding-bottom: 36px; } }
 
-    .step-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; }
+    .step-pills { display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px; scrollbar-width: none; -ms-overflow-style: none; }
+    .step-pills::-webkit-scrollbar { display: none; }
     .pill-mini {
       padding: 6px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 600;
       background: var(--surface); border: 1px solid var(--border); white-space: nowrap; color: var(--ink-2);
@@ -1301,13 +1302,13 @@
               <div class="brand">
                 <div class="brand-icon">T</div>
                 <div style="min-width:0">
-                  <div class="brand-title">${loc.flag} ${esc(loc.city)} · ${cfg.days} ditë</div>
-                  <div class="brand-sub mono">${fmtMoney(plan.shopTotal, cur)} / ${fmtMoney(cfg.budget, cur)} · ${cfg.household} ${cfg.household === 1 ? 'person' : 'persona'}</div>
+                  <div class="brand-title">${loc.flag} ${esc(loc.city)}</div>
+                  <div class="brand-sub mono">${cfg.days}d · ${fmtMoney(plan.shopTotal, cur)}</div>
                 </div>
               </div>
               <div class="top-actions">
-                <button data-act="shareWa" class="btn btn-wa btn-sm">WhatsApp</button>
-                <button data-act="regen" class="btn btn-primary btn-sm">Rifresko</button>
+                <button data-act="shareWa" class="btn btn-wa btn-sm" style="padding:0 10px">WhatsApp</button>
+                <button data-act="regen" class="btn btn-primary btn-sm" style="padding:0 10px">Rifresko</button>
                 <button data-act="toggleTheme" class="btn-icon" aria-label="Ndërro temën">${state.theme === 'light' ? '🌙' : '☀️'}</button>
               </div>
             </div>
