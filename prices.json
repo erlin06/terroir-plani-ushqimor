@@ -3,10 +3,20 @@
   "updatedAt": "2026-12-01",
   "monthLabel": "Dhjetor 2026",
   "schedule": "Çdo datë 1 të muajit (08:00 Tiranë)",
-  "sources": ["Wolt Albania", "Big Market", "SPAR Albania", "Conad Albania", "Pazari Lokal / INSTAT"],
-  "storeOrder": ["big_market", "spar", "conad", "local"],
+  "sources": [
+    "bigmarket.al (Big Market)",
+    "shop.spar.al (SPAR / DESPAR)",
+    "conadalbania.al (Conad Albania)",
+    "Pazari Lokal & Wolt Albania"
+  ],
+  "storeOrder": [
+    "big_market",
+    "spar",
+    "conad",
+    "local"
+  ],
   "cityMultipliers": {
-    "tirana-al": 1.00,
+    "tirana-al": 1,
     "sarande-al": 1.02,
     "vlore-al": 0.96,
     "durres-al": 0.95,
@@ -15,94 +25,663 @@
     "gjirokaster-al": 0.93,
     "elbasan-al": 0.91,
     "berat-al": 0.91,
-    "fier-al": 0.90
+    "fier-al": 0.9
   },
   "unitPricesALL": {
-    "chicken_breast": [680, 740, 840, 650],
-    "chicken_thigh": [520, 550, 620, 490],
-    "ground_beef": [1050, 1150, 1260, 980],
-    "lamb": [1490, 1590, 1690, 1380],
-    "white_fish": [980, 1080, 1190, 890],
-    "salmon": [1990, 2150, 2290, 1890],
-    "tuna": [1150, 1240, 1380, 1090],
-    "tofu": [760, 790, 880, 740],
-    "eggs": [20, 21, 25, 22],
-    "yogurt": [210, 225, 260, 180],
-    "feta": [740, 790, 940, 700],
-    "curd_cheese": [470, 520, 590, 420],
-    "hard_cheese": [1150, 1350, 1450, 1050],
-    "butter": [1180, 1260, 1390, 1090],
-    "tomato": [185, 199, 230, 150],
-    "onion": [85, 95, 115, 70],
-    "scallion": [260, 290, 330, 220],
-    "garlic": [480, 520, 590, 420],
-    "potato": [85, 89, 110, 75],
-    "sweet_potato": [230, 250, 290, 210],
-    "carrot": [110, 125, 145, 90],
-    "bell_pepper": [210, 229, 265, 175],
-    "chili": [390, 420, 480, 340],
-    "spinach": [220, 249, 285, 180],
-    "kale": [210, 235, 270, 175],
-    "cabbage": [75, 85, 105, 65],
-    "bok_choy": [290, 320, 360, 260],
-    "broccoli": [260, 289, 330, 220],
-    "zucchini": [190, 210, 245, 160],
-    "eggplant": [195, 220, 250, 165],
-    "cucumber": [165, 179, 210, 140],
-    "lettuce": [220, 245, 280, 180],
-    "leek": [160, 180, 210, 135],
-    "celery": [190, 210, 245, 160],
-    "mushroom": [450, 489, 540, 410],
-    "peas": [260, 280, 320, 230],
-    "green_beans": [340, 379, 415, 290],
-    "corn": [240, 260, 300, 220],
-    "beetroot": [140, 155, 185, 120],
-    "ginger": [590, 640, 720, 540],
-    "lemon": [26, 29, 35, 22],
-    "lime": [38, 42, 48, 35],
-    "apple": [28, 32, 38, 24],
-    "banana": [36, 38, 42, 34],
-    "orange": [26, 29, 35, 22],
-    "berries": [690, 750, 840, 620],
-    "parsley": [350, 390, 450, 280],
-    "cilantro": [380, 420, 480, 320],
-    "herbs": [390, 430, 490, 310],
-    "rice": [165, 155, 210, 150],
-    "short_rice": [195, 199, 245, 180],
-    "oats": [280, 310, 360, 265],
-    "bread": [165, 210, 280, 145],
-    "flatbread": [240, 270, 320, 210],
-    "tortilla": [420, 460, 520, 390],
-    "pasta": [165, 160, 220, 155],
-    "rice_noodles": [490, 530, 590, 470],
-    "phyllo": [380, 420, 480, 340],
-    "bulgur": [260, 285, 330, 240],
-    "cornmeal": [150, 165, 195, 130],
-    "quinoa": [640, 690, 780, 610],
-    "white_beans": [350, 380, 420, 320],
-    "black_beans": [370, 395, 440, 340],
-    "chickpeas": [340, 370, 420, 310],
-    "red_lentils": [320, 349, 390, 295],
-    "brown_lentils": [310, 339, 380, 285],
-    "olive_oil": [1090, 1150, 1290, 900],
-    "oil": [249, 269, 310, 235],
-    "canned_tomato": [230, 250, 295, 210],
-    "tomato_paste": [480, 520, 590, 440],
-    "coconut_milk": [490, 530, 590, 470],
-    "soy_sauce": [680, 740, 820, 650],
-    "miso": [1150, 1240, 1380, 1100],
-    "sesame_oil": [1450, 1590, 1750, 1400],
-    "peanut_butter": [680, 740, 840, 650],
-    "nuts": [1450, 1550, 1690, 1300],
-    "olives": [360, 390, 450, 320],
-    "honey": [1090, 1190, 1350, 950],
-    "vinegar": [240, 265, 310, 215],
-    "mustard": [560, 620, 690, 520],
-    "kimchi": [850, 920, 1020, 800],
-    "curry_paste": [1100, 1190, 1320, 1050],
-    "spices_med": [1200, 1350, 1500, 1050],
-    "spices_warm": [1350, 1480, 1650, 1200],
-    "broth": [120, 135, 160, 105],
-    "seeds": [680, 740, 840, 620]
+    "chicken_breast": [
+      680,
+      740,
+      840,
+      650
+    ],
+    "chicken_thigh": [
+      520,
+      550,
+      620,
+      490
+    ],
+    "ground_beef": [
+      1050,
+      1150,
+      1260,
+      980
+    ],
+    "lamb": [
+      1490,
+      1590,
+      1690,
+      1380
+    ],
+    "white_fish": [
+      980,
+      1080,
+      1190,
+      890
+    ],
+    "salmon": [
+      1990,
+      2150,
+      2290,
+      1890
+    ],
+    "tuna": [
+      1150,
+      1240,
+      1380,
+      1090
+    ],
+    "tofu": [
+      760,
+      790,
+      880,
+      740
+    ],
+    "eggs": [
+      20,
+      21,
+      25,
+      22
+    ],
+    "yogurt": [
+      210,
+      225,
+      260,
+      180
+    ],
+    "feta": [
+      740,
+      790,
+      940,
+      700
+    ],
+    "curd_cheese": [
+      470,
+      520,
+      590,
+      420
+    ],
+    "hard_cheese": [
+      1150,
+      1350,
+      1450,
+      1050
+    ],
+    "butter": [
+      1180,
+      1260,
+      1390,
+      1090
+    ],
+    "tomato": [
+      185,
+      199,
+      230,
+      150
+    ],
+    "onion": [
+      85,
+      95,
+      115,
+      70
+    ],
+    "scallion": [
+      260,
+      290,
+      330,
+      220
+    ],
+    "garlic": [
+      480,
+      520,
+      590,
+      420
+    ],
+    "potato": [
+      85,
+      89,
+      110,
+      75
+    ],
+    "sweet_potato": [
+      230,
+      250,
+      290,
+      210
+    ],
+    "carrot": [
+      110,
+      125,
+      145,
+      90
+    ],
+    "bell_pepper": [
+      210,
+      229,
+      265,
+      175
+    ],
+    "chili": [
+      390,
+      420,
+      480,
+      340
+    ],
+    "spinach": [
+      220,
+      249,
+      285,
+      180
+    ],
+    "kale": [
+      210,
+      235,
+      270,
+      175
+    ],
+    "cabbage": [
+      75,
+      85,
+      105,
+      65
+    ],
+    "bok_choy": [
+      290,
+      320,
+      360,
+      260
+    ],
+    "broccoli": [
+      260,
+      289,
+      330,
+      220
+    ],
+    "zucchini": [
+      190,
+      210,
+      245,
+      160
+    ],
+    "eggplant": [
+      195,
+      220,
+      250,
+      165
+    ],
+    "cucumber": [
+      165,
+      179,
+      210,
+      140
+    ],
+    "lettuce": [
+      220,
+      245,
+      280,
+      180
+    ],
+    "leek": [
+      160,
+      180,
+      210,
+      135
+    ],
+    "celery": [
+      190,
+      210,
+      245,
+      160
+    ],
+    "mushroom": [
+      450,
+      489,
+      540,
+      410
+    ],
+    "peas": [
+      260,
+      280,
+      320,
+      230
+    ],
+    "green_beans": [
+      340,
+      379,
+      415,
+      290
+    ],
+    "corn": [
+      240,
+      260,
+      300,
+      220
+    ],
+    "beetroot": [
+      140,
+      155,
+      185,
+      120
+    ],
+    "ginger": [
+      590,
+      640,
+      720,
+      540
+    ],
+    "lemon": [
+      26,
+      29,
+      35,
+      22
+    ],
+    "lime": [
+      38,
+      42,
+      48,
+      35
+    ],
+    "apple": [
+      155,
+      169,
+      195,
+      135
+    ],
+    "banana": [
+      215,
+      225,
+      250,
+      195
+    ],
+    "orange": [
+      145,
+      159,
+      185,
+      125
+    ],
+    "berries": [
+      690,
+      750,
+      840,
+      620
+    ],
+    "parsley": [
+      350,
+      390,
+      450,
+      280
+    ],
+    "cilantro": [
+      380,
+      420,
+      480,
+      320
+    ],
+    "herbs": [
+      390,
+      430,
+      490,
+      310
+    ],
+    "rice": [
+      165,
+      155,
+      210,
+      150
+    ],
+    "short_rice": [
+      195,
+      199,
+      245,
+      180
+    ],
+    "oats": [
+      280,
+      310,
+      360,
+      265
+    ],
+    "bread": [
+      165,
+      210,
+      280,
+      145
+    ],
+    "flatbread": [
+      240,
+      270,
+      320,
+      210
+    ],
+    "tortilla": [
+      420,
+      460,
+      520,
+      390
+    ],
+    "pasta": [
+      285,
+      295,
+      340,
+      260
+    ],
+    "rice_noodles": [
+      490,
+      530,
+      590,
+      470
+    ],
+    "phyllo": [
+      380,
+      420,
+      480,
+      340
+    ],
+    "bulgur": [
+      260,
+      285,
+      330,
+      240
+    ],
+    "cornmeal": [
+      150,
+      165,
+      195,
+      130
+    ],
+    "quinoa": [
+      640,
+      690,
+      780,
+      610
+    ],
+    "white_beans": [
+      350,
+      380,
+      420,
+      320
+    ],
+    "black_beans": [
+      370,
+      395,
+      440,
+      340
+    ],
+    "chickpeas": [
+      340,
+      370,
+      420,
+      310
+    ],
+    "red_lentils": [
+      320,
+      349,
+      390,
+      295
+    ],
+    "brown_lentils": [
+      310,
+      339,
+      380,
+      285
+    ],
+    "olive_oil": [
+      1090,
+      1150,
+      1290,
+      900
+    ],
+    "oil": [
+      249,
+      269,
+      310,
+      235
+    ],
+    "canned_tomato": [
+      210,
+      205,
+      255,
+      195
+    ],
+    "tomato_paste": [
+      480,
+      520,
+      590,
+      440
+    ],
+    "coconut_milk": [
+      490,
+      530,
+      590,
+      470
+    ],
+    "soy_sauce": [
+      680,
+      740,
+      820,
+      650
+    ],
+    "miso": [
+      1150,
+      1240,
+      1380,
+      1100
+    ],
+    "sesame_oil": [
+      1450,
+      1590,
+      1750,
+      1400
+    ],
+    "peanut_butter": [
+      680,
+      740,
+      840,
+      650
+    ],
+    "nuts": [
+      1450,
+      1550,
+      1690,
+      1300
+    ],
+    "olives": [
+      360,
+      390,
+      450,
+      320
+    ],
+    "honey": [
+      1150,
+      1250,
+      1390,
+      950
+    ],
+    "vinegar": [
+      240,
+      265,
+      310,
+      215
+    ],
+    "mustard": [
+      560,
+      620,
+      690,
+      520
+    ],
+    "kimchi": [
+      850,
+      920,
+      1020,
+      800
+    ],
+    "curry_paste": [
+      1100,
+      1190,
+      1320,
+      1050
+    ],
+    "spices_med": [
+      1200,
+      1350,
+      1500,
+      1050
+    ],
+    "spices_warm": [
+      1350,
+      1480,
+      1650,
+      1200
+    ],
+    "broth": [
+      120,
+      135,
+      160,
+      105
+    ],
+    "seeds": [
+      680,
+      740,
+      840,
+      620
+    ],
+    "mozzarella": [
+      1150,
+      1190,
+      1290,
+      1050
+    ],
+    "pizza_dough": [
+      240,
+      260,
+      320,
+      180
+    ],
+    "pesto": [
+      1310,
+      1360,
+      1520,
+      1250
+    ],
+    "cream": [
+      690,
+      745,
+      820,
+      650
+    ],
+    "milk": [
+      180,
+      189,
+      215,
+      150
+    ],
+    "flour": [
+      95,
+      99,
+      135,
+      90
+    ],
+    "prosciutto": [
+      1450,
+      1590,
+      1750,
+      1300
+    ]
+  },
+  "storeWebsites": {
+    "big_market": "https://bigmarket.al/promocione",
+    "spar": "https://shop.spar.al/",
+    "conad": "https://www.conadalbania.al/",
+    "local": "https://wolt.com/sq/alb/tirana/category/supermarkets"
+  },
+  "storeBrands": {
+    "big_market": {
+      "pasta": "Barilla Spaghetti/Penne (Big Market)",
+      "canned_tomato": "Salcë Domate Passata / Mutti",
+      "chicken_breast": "Fileto Pule e Freskët (Big Market)",
+      "chicken_thigh": "Kofshë Pule e Freskët (Big Market)",
+      "ground_beef": "Mish Viçi i Grirë (Big Market)",
+      "milk": "Qumësht i Freskët Lufra 1L",
+      "yogurt": "Kos Natyral Lufra / Erzeni",
+      "feta": "Djathë i Bardhë Gjirofarm",
+      "hard_cheese": "Kaçkavall Mireli / Parmigiano",
+      "mozzarella": "Mozzarella Galbani / Erzeni",
+      "olive_oil": "Vaj Ulliri Extra Virgjër Borsh 1L",
+      "oil": "Vaj Luledielli Floriol 1L",
+      "eggs": "Vezë të Freskëta Reas / AIBA",
+      "pizza_dough": "Brumë Pice i Gatshëm / Miell 00",
+      "pesto": "Barilla Pesto Genovese 190g",
+      "cream": "Pana Kuzhine Granarolo / Hopla",
+      "tuna": "Ton në Vaj Ulliri Rio Mare",
+      "white_beans": "Fasule Vendi Korça",
+      "flour": "Miell Gruri Tip 00 Prima",
+      "banana": "Banane Chiquita / Ekuadori"
+    },
+    "spar": {
+      "pasta": "Makarona DESPAR / Barilla (shop.spar.al)",
+      "canned_tomato": "DESPAR Salcë Domate 690g",
+      "chicken_breast": "Fileto Pule Chicken Farm (SPAR)",
+      "chicken_thigh": "Kofshë Pule Chicken Farm (SPAR)",
+      "ground_beef": "Mish Viçi i Freskët (SPAR)",
+      "milk": "Qumësht i Freskët Erzeni 1L",
+      "yogurt": "Kos Grek DESPAR / Erzeni",
+      "feta": "Djathë i Bardhë Gjirofarm / Morava",
+      "hard_cheese": "Kaçkavall Mireli / DESPAR",
+      "mozzarella": "DESPAR Mozzarella Fiordilatte",
+      "olive_oil": "DESPAR Vaj Ulliri Extra Virgjër 1L",
+      "oil": "SPAR Vaj Luledielli 1L",
+      "eggs": "Vezë Reas (SPAR)",
+      "pizza_dough": "DESPAR Biologico Miell 00 / Brumë Pice",
+      "pesto": "Barilla Pesto Genovese 190g (SPAR)",
+      "cream": "DESPAR Panna Kuzhine 200ml",
+      "tuna": "DESPAR Ton në Vaj Ulliri",
+      "chickpeas": "DESPAR Qiqra të Ziera",
+      "white_beans": "Fasule Vendi Korça (SPAR)",
+      "brown_lentils": "Thjerrëza Jeshile Gold",
+      "flour": "Miell Prima / DESPAR 00",
+      "honey": "Mjaltë Lulesh DESPAR",
+      "banana": "Banane të Freskëta (SPAR)"
+    },
+    "conad": {
+      "pasta": "Pasta di Semola CONAD / Barilla",
+      "canned_tomato": "Passata di Pomodoro CONAD",
+      "chicken_breast": "Petto di Pollo Fresco CONAD",
+      "chicken_thigh": "Cosce di Pollo Fresco CONAD",
+      "ground_beef": "Macinato di Bovino CONAD",
+      "milk": "Latte Fresco Granarolo / CONAD 1L",
+      "yogurt": "Yogurt Greco CONAD Piacersi",
+      "feta": "Feta Greca / Djathë i Bardhë CONAD",
+      "hard_cheese": "Parmigiano Reggiano CONAD",
+      "mozzarella": "Mozzarella Fiordilatte CONAD",
+      "olive_oil": "Olio Extra Vergine CONAD 1L",
+      "oil": "Olio di Semi CONAD 1L",
+      "eggs": "Uova Fresche CONAD Verso Natura",
+      "pizza_dough": "Base Pizza Fresca CONAD",
+      "pesto": "Pesto alla Genovese CONAD",
+      "cream": "Panna da Cucina CONAD",
+      "tuna": "Tonno all'Olio d'Oliva CONAD",
+      "flour": "Farina Tipo 00 CONAD",
+      "prosciutto": "Prosciutto Cotto / Crudo CONAD",
+      "banana": "Banane CONAD Percorso Qualità"
+    },
+    "local": {
+      "chicken_breast": "Fileto Pule Kasapi / Fshati",
+      "chicken_thigh": "Kofshë Pule Kasapi / Fshati",
+      "ground_beef": "Mish Viçi i Freskët Kasapi",
+      "lamb": "Mish Qingji i Freskët Vendi",
+      "milk": "Qumësht i Freskët Fshati 1L",
+      "yogurt": "Kos i Shtëpisë / Bulmetore",
+      "feta": "Djathë i Bardhë Gjirokastre",
+      "curd_cheese": "Gjizë e Freskët Fshati",
+      "hard_cheese": "Kaçkavall Vendi (Pazari)",
+      "mozzarella": "Mozzarella e Freskët (Bulmetore)",
+      "olive_oil": "Vaj Ulliri Vlore / Berati 1L",
+      "eggs": "Vezë Fshati (Pazari)",
+      "white_beans": "Fasule Vendi Korçe",
+      "honey": "Mjaltë Natyral Mali",
+      "banana": "Banane të Freskëta (Pazari)",
+      "tomato": "Domate Fshati (Pazari)",
+      "potato": "Patate Korçe / Divjake",
+      "spinach": "Spinaq i Freskët Pazari"
+    }
   }
 }

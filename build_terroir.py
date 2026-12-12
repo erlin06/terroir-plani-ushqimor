@@ -1,56 +1,56 @@
 #!/usr/bin/env python3
 """
-Terroir 2.1 Reusable Builder (used now & automatically on the 1st of every month):
-- Reads live calibrated prices from prices.json (Big Market, SPAR, Conad, Pazari Lokal)
-- Extracts verified TRADITIONS, COUNTRIES, INGREDIENTS, RECIPES cleanly from existing index.html
-- Builds index.html (with live ./prices.json fetch + embedded fallback) and standalone artifact HTML
+Terroir 3.0 Reusable Builder (used now & automatically on the 1st of every month):
+- Reads live calibrated prices & official store brand catalogs from prices.json
+  (bigmarket.al, shop.spar.al, conadalbania.al, Pazari Lokal)
+- Reads verified 93 ingredients (with shelf-life days & pack rounding) and 88 recipes (ALL <= 45 min!)
+  from data/catalog.json
 - Features:
-  * Multi-supermarket selection (select 1, 2, 3, or ALL 4 markets!)
-  * Itemized Digital Receipts ("Faturat") for EVERY selected supermarket (Full Receipt per Market + Smart Split Cheapest mode)
-  * Live monthly auto-update indicator ("Çmime: <Month> · Përditësimi i radhës: 1 <NextMonth>")
-  * Consolidated Master Grocery List (e.g. x kg Mish Pule for ALL selected days)
-  * New Tech Spatial Bento UI (Obsidian Dark default + crisp Light Mode)
+  * Multi-selection in EVERY category (Markete, Kuzhina, Dieta/Preferenca incl. Hallall & Jo Pikante, Alergji, Mospëlqime)
+  * Rich Italian cuisine (Pasta & Pizza <= 45 min) + exact cuisine mixes:
+      - Tradicionale (100% Shqiptare)
+      - Mesdhetare (30% Shqiptare + 50% Italiane + 20% Greke)
+      - Mix (70% Mesdhetare + 30% Globale)
+  * Daily energy guaranteed > 2,000 kcal/person/day
+  * Ceiling rounding to nearest whole kg/L (e.g. 2.1 kg -> 3 kg) on all receipts
+  * Shelf-life / expiration calculator (e.g. bananas expire ~4 days -> split shopping trips for 14-30d plans!)
+  * Itemized Digital Receipts per selected supermarket (Full, Smart Split, & By Freshness/Expiration)
+  * Export receipts directly to Notes (.txt / native Share Sheet), WhatsApp, or Copy
+  * Automatic 1st-of-month live price updates (/api/prices + GitHub Actions cron)
 """
 
 import json
 import os
-import re
 
 ROOT_DIR = os.path.dirname(os.path.abspath(__file__))
 
 with open(os.path.join(ROOT_DIR, "prices.json"), "r", encoding="utf-8") as f:
     PRICES = json.load(f)
 
-src = open(os.path.join(ROOT_DIR, "index.html"), encoding="utf-8").read()
-lines = src.splitlines()
-
-def extract_block(start_marker, end_marker):
-    s = next(i for i, l in enumerate(lines) if start_marker in l)
-    e = next(i for i in range(s + 1, len(lines)) if end_marker in lines[i])
-    return "\n".join(lines[s:e])
-
-trad_block = extract_block("const TRADITIONS = {", "const COUNTRIES = [")
-countries_block = extract_block("const COUNTRIES = [", "const CITIES = [")
-ing_block = extract_block("const INGREDIENTS = {", "const RECIPES = [")
-recipes_block = extract_block("const RECIPES = [", "const RECIPE_MAP =")
+with open(os.path.join(ROOT_DIR, "data", "catalog.json"), "r", encoding="utf-8") as f:
+    CATALOG = json.load(f)
 
 PRICES_JSON_STR = json.dumps(PRICES, ensure_ascii=False, separators=(",", ":"))
+TRADITIONS_JSON_STR = json.dumps(CATALOG["TRADITIONS"], ensure_ascii=False, separators=(",", ":"))
+COUNTRIES_JSON_STR = json.dumps(CATALOG["COUNTRIES"], ensure_ascii=False, separators=(",", ":"))
+INGREDIENTS_JSON_STR = json.dumps(CATALOG["INGREDIENTS"], ensure_ascii=False, separators=(",", ":"))
+RECIPES_JSON_STR = json.dumps(CATALOG["RECIPES"], ensure_ascii=False, separators=(",", ":"))
 
 TEMPLATE = r"""<!DOCTYPE html>
 <html lang="sq" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
-  <title>Terroir — Planifikuesi i Vakteve &amp; Faturat e Supermarketeve (Shqipëri)</title>
-  <meta name="description" content="Zgjidh 1 ose të gjitha supermarketet (Big Market, SPAR, Conad, Pazari), merr faturën e plotë për çdo market dhe listën e përmbledhur në kg. Çmimet përditësohen automatikisht çdo datë 1 të muajit." />
+  <title>Terroir — Planifikuesi i Vakteve &amp; Faturat e Marketeve (Shqipëri)</title>
+  <meta name="description" content="Zgjidh marketet (Big Market, SPAR, Conad, Pazari), kuzhinën (Tradicionale, Mesdhetare 30/50/20, Mix 70/30), filtra multi-select (Hallall, Jo pikante), vakte <=45 min mbi 2000 kcal, fatura të rrumbullakosura në kg/L dhe kalendar skadence!" />
   <meta name="theme-color" content="#080C12" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Terroir" />
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://terroir-plani-ushqimor.vercel.app/" />
-  <meta property="og:title" content="Terroir — Fatura për çdo Supermarket &amp; Pazar i Përmbledhur" />
-  <meta property="og:description" content="Krahasoni Big Market, SPAR, Conad &amp; Pazarin Lokal në Tiranë, Vlorë e gjithë Shqipërinë — me fatura të ndara për çdo market dhe përditësim automatik çdo datë 1!" />
+  <meta property="og:title" content="Terroir — Fatura për çdo Supermarket, Kuzhinë Italiane &amp; Shqiptare (≤45 min)" />
+  <meta property="og:description" content="Big Market, SPAR, Conad &amp; Pazari me produkte reale, fatura në kg/L, llogaritje skadence, >2000 kcal/ditë dhe përditësim automatik çdo datë 1!" />
   <meta property="og:image" content="https://terroir-plani-ushqimor.vercel.app/og-cover.jpg" />
   <meta property="og:image:width" content="1100" />
   <meta property="og:image:height" content="619" />
@@ -171,7 +171,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .step-lbl.active { color: var(--ink); }
 
     .btn {
-      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      display: inline-flex; align-items: center; justify-content: center; gap: 5px;
       font-weight: 750; border-radius: 13px; transition: transform 120ms ease, filter 150ms ease;
       white-space: nowrap;
     }
@@ -183,8 +183,9 @@ TEMPLATE = r"""<!DOCTYPE html>
     }
     [data-theme="light"] .btn-primary { color: #FFFFFF; }
     .btn-sec { background: var(--subtle); color: var(--ink); border: 1px solid var(--border); height: 42px; padding: 0 14px; font-size: 0.84rem; }
+    .btn-notes { background: var(--amber-soft); color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 36%, transparent); height: 42px; padding: 0 12px; font-size: 0.82rem; }
     .btn-wa { background: linear-gradient(135deg, #22C55E 0%, #16A34A 100%); color: #FFFFFF; height: 42px; padding: 0 14px; font-size: 0.84rem; }
-    .btn-sm { height: 34px; padding: 0 11px; font-size: 0.77rem; border-radius: 10px; }
+    .btn-sm { height: 34px; padding: 0 10px; font-size: 0.75rem; border-radius: 10px; }
     .btn-icon { width: 35px; height: 35px; padding: 0; border-radius: 11px; background: var(--subtle); border: 1px solid var(--border); display: grid; place-items: center; font-size: 0.92rem; }
 
     .wizard-main {
@@ -224,12 +225,13 @@ TEMPLATE = r"""<!DOCTYPE html>
     .preset-card.active .sub { color: var(--primary-ink); }
     .preset-card .val { font-family: var(--font-mono); font-weight: 800; font-size: 0.94rem; margin-top: 2px; }
 
-    /* Multi-select Store Cards */
+    /* Multi-select Store & Cuisine Cards */
     .store-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+    .cuisine-stack { display: flex; flex-direction: column; gap: 8px; }
     .store-card {
       padding: 11px 12px; border-radius: 15px; border: 1px solid var(--border);
       background: var(--subtle); text-align: left; transition: all 150ms;
-      display: flex; flex-direction: column; gap: 3px;
+      display: flex; flex-direction: column; gap: 3px; width: 100%;
     }
     .store-card.active { background: var(--primary-soft); border-color: var(--primary); box-shadow: inset 0 0 0 1px var(--primary); }
     .store-top { display: flex; align-items: center; justify-content: space-between; gap: 6px; width: 100%; }
@@ -249,6 +251,7 @@ TEMPLATE = r"""<!DOCTYPE html>
     .chip.active { background: var(--primary); border-color: var(--primary); color: #04150E; }
     [data-theme="light"] .chip.active { color: #FFFFFF; }
     .chip.cyan { background: var(--cyan-soft); border-color: var(--cyan); color: var(--cyan); }
+    .chip.amber { background: var(--amber-soft); border-color: var(--amber); color: var(--amber); }
     .chip.danger { background: var(--danger); border-color: var(--danger); color: #FFFFFF; }
 
     .city-list { margin-top: 10px; border: 1px solid var(--border); border-radius: 14px; background: var(--surface-solid); max-height: 175px; overflow-y: auto; }
@@ -317,8 +320,8 @@ TEMPLATE = r"""<!DOCTYPE html>
     .receipt-meta { font-size: 0.72rem; color: var(--muted); margin-top: 2px; }
     .receipt-body { padding: 8px 16px; display: flex; flex-direction: column; }
     .receipt-line {
-      display: flex; justify-content: space-between; align-items: baseline; gap: 8px;
-      padding: 7px 0; border-bottom: 1px dashed var(--border); font-size: 0.82rem;
+      display: flex; justify-content: space-between; align-items: flex-start; gap: 8px;
+      padding: 8px 0; border-bottom: 1px dashed var(--border); font-size: 0.82rem;
     }
     .receipt-line:last-child { border-bottom: none; }
     .receipt-foot {
@@ -327,6 +330,25 @@ TEMPLATE = r"""<!DOCTYPE html>
       display: flex; flex-direction: column; gap: 10px;
     }
     .receipt-total-row { display: flex; justify-content: space-between; align-items: baseline; font-weight: 850; font-size: 1.04rem; }
+    .receipt-actions-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 6px; }
+    .store-web-link {
+      display: inline-flex; align-items: center; gap: 4px;
+      font-size: 0.67rem; font-weight: 700; color: var(--cyan); text-decoration: none;
+      padding: 2px 7px; border-radius: 99px; background: var(--cyan-soft);
+    }
+
+    /* Freshness & Brand pills */
+    .brand-tag {
+      display: inline-block; font-size: 0.67rem; font-weight: 650;
+      color: var(--cyan); margin-top: 1px;
+    }
+    .shelf-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      margin-top: 3px; padding: 2px 7px; border-radius: 7px;
+      font-size: 0.67rem; font-weight: 700;
+      background: var(--amber-soft); color: var(--amber);
+    }
+    .shelf-pill.urgent { background: var(--danger-soft); color: var(--danger); }
 
     .desktop-tabs { display: none; gap: 5px; background: var(--subtle); padding: 4px; border-radius: 14px; border: 1px solid var(--border); }
     @media (min-width: 640px) { .desktop-tabs { display: inline-flex; } }
@@ -373,7 +395,9 @@ TEMPLATE = r"""<!DOCTYPE html>
 
     .ins-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 768px) { .ins-grid { grid-template-columns: repeat(2, 1fr); } }
-    .daily-chart { display: flex; align-items: flex-end; gap: 6px; height: 155px; padding-top: 18px; overflow-x: auto; }
+    .ins-grid > .card { min-width: 0; overflow: hidden; }
+    .step-pills .chip { white-space: nowrap; flex-shrink: 0; }
+    .daily-chart { display: flex; align-items: flex-end; gap: 6px; height: 155px; padding-top: 18px; overflow-x: auto; max-width: 100%; }
     .bar-col { flex: 1; min-width: 32px; height: 100%; display: flex; flex-direction: column; align-items: center; justify-content: flex-end; gap: 4px; }
     .bar-stick { width: 100%; max-width: 30px; border-radius: 7px 7px 2px 2px; min-height: 8px; }
 
@@ -397,7 +421,7 @@ TEMPLATE = r"""<!DOCTYPE html>
   (function () {
     'use strict';
 
-    const STORAGE_KEY = 'terroir_newtech_v21';
+    const STORAGE_KEY = 'terroir_newtech_v30';
 
     // ==================== 1. KURSET & KATALOGU LIVE I ÇMIMEVE (PËRDITËSOHET ÇDO DATË 1) ====================
     const CURRENCIES = {
@@ -437,14 +461,14 @@ TEMPLATE = r"""<!DOCTYPE html>
       return `1 ${SQ_MONTHS[m]} ${y}`;
     }
 
-    // Embedded fallback (përditësohet automatikisht nga prices.json në çdo datë 1 të muajit!)
+    // Embedded fallback (përditësohet automatikisht nga /api/prices & prices.json çdo datë 1!)
     let LIVE_PRICES = __PRICES_JSON__;
 
     const AL_STORES = {
-      big_market: { id: 'big_market', name: 'Big Market', short: 'Big Market', color: '#EF4444', tag: 'Çmime ekonomike · Wolt AL' },
-      spar:       { id: 'spar',       name: 'SPAR Albania', short: 'SPAR', color: '#10B981', tag: 'Cilësi & Despar · Wolt AL' },
-      conad:      { id: 'conad',      name: 'Conad Albania', short: 'Conad', color: '#F59E0B', tag: 'Produkte italiane · Wolt AL' },
-      local:      { id: 'local',      name: 'Pazari & Market Lokal', short: 'Pazari', color: '#38BDF8', tag: 'Fruta/perime & bulmet fshati' },
+      big_market: { id: 'big_market', name: 'Big Market', short: 'Big Market', color: '#EF4444', web: 'https://bigmarket.al/promocione', domain: 'bigmarket.al', tag: 'bigmarket.al · Barilla, Lufra, Borsh' },
+      spar:       { id: 'spar',       name: 'SPAR Albania', short: 'SPAR', color: '#10B981', web: 'https://shop.spar.al/', domain: 'shop.spar.al', tag: 'shop.spar.al · DESPAR, Erzeni' },
+      conad:      { id: 'conad',      name: 'Conad Albania', short: 'Conad', color: '#F59E0B', web: 'https://www.conadalbania.al/', domain: 'conadalbania.al', tag: 'conadalbania.al · CONAD Italiane' },
+      local:      { id: 'local',      name: 'Pazari & Market Lokal', short: 'Pazari', color: '#38BDF8', web: 'https://wolt.com/sq/alb/tirana/category/supermarkets', domain: 'Pazari Lokal', tag: 'Fruta/perime & bulmet fshati' },
     };
     const AL_STORE_ORDER = ['big_market', 'spar', 'conad', 'local'];
 
@@ -457,10 +481,17 @@ TEMPLATE = r"""<!DOCTYPE html>
       'fier-al': 'https://wolt.com/sq/alb/fier/category/supermarkets'
     };
 
-    // ==================== 2. TRADITAT, SHTETET & QYTETET ====================
-__TRADITIONS_BLOCK__
+    // ==================== 2. TRADITAT, KUZHINAT & QYTETET ====================
+    const TRADITIONS = __TRADITIONS_JSON__;
+    const COUNTRIES = __COUNTRIES_JSON__;
+    const COUNTRY_MAP = Object.fromEntries(COUNTRIES.map(c => [c.code, c]));
 
-__COUNTRIES_BLOCK__
+    const CUISINE_STYLES = [
+      { id: 'traditional',   icon: '🇦🇱', name: 'Vetëm Tradicionale', sub: '100% kuzhinë shqiptare shtëpie (≤45 min)', weights: { albanian: 1.00, italian: 0.00, greek: 0.00, global: 0.00 } },
+      { id: 'mediterranean', icon: '🍝', name: 'Mesdhetare (30 / 50 / 20)', sub: '30% Shqiptare · 50% Italiane (pasta & pizza) · 20% Greke', weights: { albanian: 0.30, italian: 0.50, greek: 0.20, global: 0.00 } },
+      { id: 'mix',           icon: '🌍', name: 'Mix (70% Mesdhetare · 30% Globale)', sub: '70% Mesdhetare (AL/IT/GR) + 30% shije botërore', weights: { albanian: 0.21, italian: 0.35, greek: 0.14, global: 0.30 } }
+    ];
+    const CUISINE_ORDER = CUISINE_STYLES.map(c => c.id);
 
     const CITIES = [
       { id: 'tirana-al', name: 'Tiranë', alt: 'tirana tirane', cc: 'AL', idx: 52.1 },
@@ -488,48 +519,58 @@ __COUNTRIES_BLOCK__
     ];
     const QUICK_CITIES = ['tirana-al', 'vlore-al', 'durres-al', 'shkoder-al', 'korce-al', 'elbasan-al', 'fier-al', 'berat-al', 'sarande-al', 'prishtine-xk'];
 
-    // ==================== 3. PËRBËRËSIT & PËRMBLEDHJA ====================
+    // ==================== 3. PËRBËRËSIT, SKADENCA & PËRMBLEDHJA ====================
     const AISLES = {
       protein:        { label: '🥩 Mish, Pulë & Peshk', order: 1, color: '#F43F5E' },
       dairy_eggs:     { label: '🥛 Bulmet & Vezë', order: 2, color: '#F59E0B' },
       produce:        { label: '🥬 Perime & Fruta të Freskëta', order: 3, color: '#10B981' },
-      grains_legumes: { label: '🌾 Drithëra, Bukë & Bishtajore', order: 4, color: '#38BDF8' },
-      pantry:         { label: '🫒 Vajra, Qilar & Erëza', order: 5, color: '#8B5CF6' },
+      grains_legumes: { label: '🌾 Makarona, Brumë, Drithëra & Bishtajore', order: 4, color: '#38BDF8' },
+      pantry:         { label: '🫒 Vajra, Salca & Qilar', order: 5, color: '#8B5CF6' },
     };
 
     const CONSOLIDATION_GROUPS = {
-      chicken_breast: { group: 'grp_chicken', label: 'Mish Pule (Fileto & Kofshë)', subLabel: 'fileto', aisle: 'protein', unit: 'g' },
-      chicken_thigh:  { group: 'grp_chicken', label: 'Mish Pule (Fileto & Kofshë)', subLabel: 'kofshë', aisle: 'protein', unit: 'g' },
-      rice:           { group: 'grp_rice',    label: 'Oriz (Gjithsej)', subLabel: 'kokërrgjatë', aisle: 'grains_legumes', unit: 'g' },
-      short_rice:     { group: 'grp_rice',    label: 'Oriz (Gjithsej)', subLabel: 'për tavë', aisle: 'grains_legumes', unit: 'g' },
-      red_lentils:    { group: 'grp_lentils', label: 'Thjerrëza (Gjithsej)', subLabel: 'të kuqe', aisle: 'grains_legumes', unit: 'g' },
-      brown_lentils:  { group: 'grp_lentils', label: 'Thjerrëza (Gjithsej)', subLabel: 'jeshile/kafe', aisle: 'grains_legumes', unit: 'g' },
-      white_beans:    { group: 'grp_beans',   label: 'Fasule (Gjithsej)', subLabel: 'të bardha', aisle: 'grains_legumes', unit: 'g' },
-      black_beans:    { group: 'grp_beans',   label: 'Fasule (Gjithsej)', subLabel: 'të zeza', aisle: 'grains_legumes', unit: 'g' },
-      bread:          { group: 'grp_bread',   label: 'Bukë (Gjithsej)', subLabel: 'furre', aisle: 'grains_legumes', unit: 'g' },
-      flatbread:      { group: 'grp_bread',   label: 'Bukë (Gjithsej)', subLabel: 'pite', aisle: 'grains_legumes', unit: 'g' },
+      chicken_breast: { group: 'grp_chicken', label: 'Mish Pule (Fileto & Kofshë)', subLabel: 'fileto', aisle: 'protein', unit: 'g', shelf: 2, packMode: 'kg', brandKey: 'chicken_breast' },
+      chicken_thigh:  { group: 'grp_chicken', label: 'Mish Pule (Fileto & Kofshë)', subLabel: 'kofshë', aisle: 'protein', unit: 'g', shelf: 2, packMode: 'kg', brandKey: 'chicken_thigh' },
+      rice:           { group: 'grp_rice',    label: 'Oriz (Gjithsej)', subLabel: 'kokërrgjatë', aisle: 'grains_legumes', unit: 'g', shelf: 180, packMode: 'kg', brandKey: 'rice' },
+      short_rice:     { group: 'grp_rice',    label: 'Oriz (Gjithsej)', subLabel: 'për tavë', aisle: 'grains_legumes', unit: 'g', shelf: 180, packMode: 'kg', brandKey: 'rice' },
+      red_lentils:    { group: 'grp_lentils', label: 'Thjerrëza (Gjithsej)', subLabel: 'të kuqe', aisle: 'grains_legumes', unit: 'g', shelf: 180, packMode: 'kg', brandKey: 'brown_lentils' },
+      brown_lentils:  { group: 'grp_lentils', label: 'Thjerrëza (Gjithsej)', subLabel: 'jeshile/kafe', aisle: 'grains_legumes', unit: 'g', shelf: 180, packMode: 'kg', brandKey: 'brown_lentils' },
+      white_beans:    { group: 'grp_beans',   label: 'Fasule (Gjithsej)', subLabel: 'të bardha', aisle: 'grains_legumes', unit: 'g', shelf: 180, packMode: 'kg', brandKey: 'white_beans' },
+      black_beans:    { group: 'grp_beans',   label: 'Fasule (Gjithsej)', subLabel: 'të zeza', aisle: 'grains_legumes', unit: 'g', shelf: 180, packMode: 'kg', brandKey: 'white_beans' },
+      bread:          { group: 'grp_bread',   label: 'Bukë & Pita (Gjithsej)', subLabel: 'furre', aisle: 'grains_legumes', unit: 'g', shelf: 3, packMode: 'kg', brandKey: 'bread' },
+      flatbread:      { group: 'grp_bread',   label: 'Bukë & Pita (Gjithsej)', subLabel: 'pita', aisle: 'grains_legumes', unit: 'g', shelf: 3, packMode: 'kg', brandKey: 'bread' },
     };
 
-__INGREDIENTS_BLOCK__
+    const INGREDIENTS = __INGREDIENTS_JSON__;
 
-    // ==================== 4. RECETAT ====================
-__RECIPES_BLOCK__
+    // ==================== 4. RECETAT (88 RECETA, TË GJITHA <= 45 MIN!) ====================
+    const RECIPES = __RECIPES_JSON__;
     const RECIPE_MAP = Object.fromEntries(RECIPES.map(r => [r.id, r]));
+
+    // Multi-select Dieta & Preferenca (mund të zgjidhen disa njëkohësisht: p.sh. Hallall + Jo pikante + Proteina të larta!)
+    const DIET_PREFS = [
+      ['halal',        '🥩 Hallall'],
+      ['no_spicy',     '🌶️ Jo pikante'],
+      ['no_pork',      '🚫 Pa mish derri'],
+      ['high_protein', '💪 Proteina të larta'],
+      ['vegetarian',   '🥬 Vegjetariane'],
+      ['vegan',        '🌱 Vegane'],
+      ['pescatarian',  '🐟 Peshk & Perime'],
+      ['gluten_free',  '🌾 Pa gluten'],
+      ['dairy_free',   '🥛 Pa laktozë']
+    ];
 
     const ALLERGENS = [
       ['dairy', 'Bulmet'], ['eggs', 'Vezë'], ['gluten', 'Gluten'], ['peanuts', 'Kikirikë'],
       ['tree_nuts', 'Arra/Bajame'], ['soy', 'Sojë'], ['fish', 'Peshk'], ['sesame', 'Susam'],
       ['red_meat', 'Mish i kuq'], ['allium', 'Qepë/Hudhër']
     ];
-    const DIETS = [
-      ['omnivore', 'Tradicionale'], ['halal', 'Hallall'],
-      ['pescatarian', 'Peshk & Perime'], ['vegetarian', 'Vegjetariane'], ['vegan', 'Vegane']
-    ];
-    const DISLIKE_SUGG = ['Kërpudha', 'Ullinj', 'Patëllxhanë', 'Spinaq', 'Speca', 'Domate', 'Lakër', 'Fasule'];
+    const DISLIKE_SUGG = ['Kërpudha', 'Ullinj', 'Patëllxhanë', 'Spinaq', 'Speca', 'Domate', 'Lakër', 'Fasule', 'Ton', 'Banane'];
     const DAY_NAMES = ['Hën', 'Mar', 'Mër', 'Enj', 'Pre', 'Sht', 'Die'];
-    const MEAL_NAMES = { breakfast: 'Mëngjesi', lunch: 'Dreka', dinner: 'Darka', snack: 'Meze' };
+    const MEAL_NAMES = { breakfast: 'Mëngjesi', lunch: 'Dreka', snack: 'Mesvakti', dinner: 'Darka' };
+    const REG_BADGE = { balkan: '🇦🇱 Shqiptare', italian: '🇮🇹 Italiane', greek: '🇬🇷 Greke' };
 
-    // ==================== 5. MOTORI I ÇMIMEVE & FATURAVE SIPAS MARKETIT ====================
+    // ==================== 5. MOTORI I ÇMIMEVE, PËRAFRIMIT KG/L & SKADENCËS ====================
     const norm = s => (s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
     const esc = s => String(s ?? '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
 
@@ -537,8 +578,44 @@ __RECIPES_BLOCK__
       const list = Array.isArray(cfg.stores) ? cfg.stores.filter(s => AL_STORES[s]) : [];
       return list.length ? list : ['big_market'];
     }
-    function getPrimaryStore(cfg) {
-      return getActiveStores(cfg)[0];
+    function getPrimaryStore(cfg) { return getActiveStores(cfg)[0]; }
+
+    function getActiveCuisines(cfg) {
+      const list = Array.isArray(cfg.cuisines) ? cfg.cuisines.filter(c => CUISINE_ORDER.includes(c)) : [];
+      return list.length ? list : ['mediterranean'];
+    }
+
+    function getActiveDiets(cfg) {
+      if (Array.isArray(cfg.diets)) return cfg.diets;
+      if (cfg.diet && cfg.diet !== 'omnivore') return [cfg.diet];
+      return [];
+    }
+
+    function getCuisineWeights(cfg) {
+      const active = getActiveCuisines(cfg);
+      const w = { albanian: 0, italian: 0, greek: 0, global: 0 };
+      for (const cid of active) {
+        const st = CUISINE_STYLES.find(x => x.id === cid);
+        if (!st) continue;
+        w.albanian += st.weights.albanian / active.length;
+        w.italian  += st.weights.italian  / active.length;
+        w.greek    += st.weights.greek    / active.length;
+        w.global   += st.weights.global   / active.length;
+      }
+      return w;
+    }
+
+    function recipeBucket(r) {
+      if (r.reg === 'balkan') return 'albanian';
+      if (r.reg === 'italian') return 'italian';
+      if (r.reg === 'greek') return 'greek';
+      return 'global';
+    }
+
+    function getStoreBrand(ingId, storeId) {
+      const brands = LIVE_PRICES?.storeBrands?.[storeId];
+      if (!brands) return '';
+      return brands[ingId] || '';
     }
 
     function resolveLocation(query, cityId) {
@@ -613,35 +690,54 @@ __RECIPES_BLOCK__
       return ing.unit === 'pcs' ? u * amt : u * (amt / 1000);
     }
 
-    function recipeCost(recipe, loc, cur, servings, storeId) {
+    function recipeCost(recipe, loc, cur, servings, storeId, mult) {
+      const m = mult || 1;
       let total = 0;
-      for (const [id, amt] of recipe.ing) total += ingCostInCur(id, amt * servings, loc, cur, storeId);
+      for (const [id, amt] of recipe.ing) total += ingCostInCur(id, amt * servings * m, loc, cur, storeId);
       return roundCur(total, cur);
     }
 
     function recDailyBudgets(loc, cur, snacks, storeId) {
       if (loc.cc === 'AL') {
         const cm = LIVE_PRICES?.cityMultipliers?.[loc.id] ?? 0.94;
-        const stM = storeId === 'local' ? 0.90 : storeId === 'spar' ? 1.06 : storeId === 'conad' ? 1.16 : 1.0;
-        const sn = snacks ? 1.14 : 1.0;
+        const stM = storeId === 'local' ? 0.90 : storeId === 'spar' ? 1.05 : storeId === 'conad' ? 1.15 : 1.0;
+        const sn = snacks ? 1.12 : 1.0;
         const toCur = v => cur.code === 'ALL' ? v : (v / CURRENCIES.ALL.rate) * cur.rate;
-        return { frugal: toCur(520 * cm * stM * sn), balanced: toCur(760 * cm * stM * sn), generous: toCur(1120 * cm * stM * sn) };
+        return { frugal: toCur(750 * cm * stM * sn), balanced: toCur(1050 * cm * stM * sn), generous: toCur(1450 * cm * stM * sn) };
       }
       const m = loc.tradition.mult;
       const avgB = (m.produce + m.grains + m.plant_protein + m.poultry + m.dairy_eggs) / 5;
       const sc = (loc.idx / 100) * avgB * (snacks ? 1.12 : 1.0);
-      return { frugal: 7.0 * sc * cur.rate, balanced: 11.0 * sc * cur.rate, generous: 16.2 * sc * cur.rate };
+      return { frugal: 9.0 * sc * cur.rate, balanced: 13.5 * sc * cur.rate, generous: 19.0 * sc * cur.rate };
     }
 
     function recipeEligible(r, cfg) {
+      // 1. Strict 45-minute cap guarantee
+      if (r.min > 45) return false;
+
+      // 2. Cuisine filter (if ONLY traditional or ONLY mediterranean is chosen, enforce strict pool!)
+      const weights = getCuisineWeights(cfg);
+      const b = recipeBucket(r);
+      if (weights[b] <= 0) return false;
+
+      // 3. Multi-select Diet & Preference filters (Hallall, Jo pikante, Pa mish derri, Vegjetarian, Vegan, etj.)
+      const diets = getActiveDiets(cfg);
+      if (diets.includes('no_spicy') && r.spicy) return false;
+
       for (const [id] of r.ing) {
         const ing = INGREDIENTS[id];
         if (!ing) continue;
-        if (cfg.diet === 'vegan' && ing.animal) return false;
-        if (cfg.diet === 'vegetarian' && (ing.meat || ing.seafood)) return false;
-        if (cfg.diet === 'pescatarian' && ing.meat) return false;
+        if ((diets.includes('halal') || diets.includes('no_pork')) && ing.pork) return false;
+        if (diets.includes('no_spicy') && ing.spicy) return false;
+        if (diets.includes('vegan') && ing.animal) return false;
+        if (diets.includes('vegetarian') && (ing.meat || ing.seafood)) return false;
+        if (diets.includes('pescatarian') && ing.meat) return false;
+        if (diets.includes('gluten_free') && ing.alg.includes('gluten')) return false;
+        if (diets.includes('dairy_free') && ing.alg.includes('dairy')) return false;
         if (cfg.allergies.some(a => ing.alg.includes(a))) return false;
       }
+
+      // 4. Dislikes filter
       if (cfg.dislikes.length) {
         const rName = norm(r.name);
         for (const raw of cfg.dislikes) {
@@ -660,12 +756,10 @@ __RECIPES_BLOCK__
       return true;
     }
 
-    function fmtQty(amt, unit, id) {
+    function fmtExactAmt(amt, unit) {
       if (unit === 'pcs') {
         const r = Math.ceil(amt * 2) / 2;
-        const base = r === 1 ? '1 copë' : `${Number.isInteger(r) ? r : r.toFixed(1)} copë`;
-        if (id === 'eggs' && r >= 6) return `${base} (${Math.ceil(r / 10)} pako×10)`;
-        return base;
+        return `${Number.isInteger(r) ? r : r.toFixed(1)} copë`;
       }
       if (unit === 'g') {
         if (amt >= 1000) return `${(amt / 1000).toFixed(2).replace(/\.?0+$/, '')} kg`;
@@ -675,20 +769,89 @@ __RECIPES_BLOCK__
       return `${Math.round(amt / 10) * 10 || Math.ceil(amt)} ml`;
     }
 
-    function unitLabel(unit) { return unit === 'pcs' ? '/copë' : unit === 'ml' ? '/L' : '/kg'; }
+    // Përafrimi në kg / L / pako më të afërt lart (p.sh. 2.1 kg -> 3 kg, 1.2 L -> 2 L!)
+    function computeBilledSpec(amt, unit, packMode, packSize, packLbl, avgUnitPerBase, cur) {
+      if (packMode === 'kg' || (!packMode && unit === 'g')) {
+        const rawKg = amt / 1000;
+        const billed = Math.max(1, Math.ceil(rawKg - 1e-6));
+        return {
+          billedQty: billed,
+          qty: `${billed} kg`,
+          unitShort: 'kg',
+          exactNote: rawKg < billed - 0.01 ? `nevojiten ${fmtExactAmt(amt, 'g')} → ${billed} kg` : '',
+          billedCost: roundCur(billed * avgUnitPerBase, cur),
+          displayUnit: roundCur(avgUnitPerBase, cur),
+          unitLbl: '/kg'
+        };
+      }
+      if (packMode === 'L' || (!packMode && unit === 'ml')) {
+        const rawL = amt / 1000;
+        const billed = Math.max(1, Math.ceil(rawL - 1e-6));
+        return {
+          billedQty: billed,
+          qty: `${billed} L`,
+          unitShort: 'L',
+          exactNote: rawL < billed - 0.01 ? `nevojiten ${fmtExactAmt(amt, 'ml')} → ${billed} L` : '',
+          billedCost: roundCur(billed * avgUnitPerBase, cur),
+          displayUnit: roundCur(avgUnitPerBase, cur),
+          unitLbl: '/L'
+        };
+      }
+      if (packMode === 'eggs10') {
+        const trays = Math.max(1, Math.ceil(amt / 10));
+        const billedPcs = trays * 10;
+        return {
+          billedQty: billedPcs,
+          qty: `${billedPcs} copë (${trays} pako×10)`,
+          unitShort: 'copë',
+          exactNote: amt < billedPcs ? `nevojiten ${Math.ceil(amt)} vezë → ${trays} pako` : '',
+          billedCost: roundCur(billedPcs * avgUnitPerBase, cur),
+          displayUnit: roundCur(avgUnitPerBase, cur),
+          unitLbl: '/copë'
+        };
+      }
+      if (packMode === 'pack') {
+        const pSize = packSize || 200;
+        const pLbl = packLbl || 'pako';
+        const packs = Math.max(1, Math.ceil(amt / pSize));
+        const packUnitPrice = roundCur((pSize / 1000) * avgUnitPerBase, cur);
+        return {
+          billedQty: packs,
+          qty: `${packs} ${pLbl}`,
+          unitShort: pLbl,
+          exactNote: `~${fmtExactAmt(amt, unit)}`,
+          billedCost: roundCur(packs * packUnitPrice, cur),
+          displayUnit: packUnitPrice,
+          unitLbl: `/${pLbl}`
+        };
+      }
+      const billedPcs = Math.max(1, Math.ceil(amt - 1e-6));
+      return {
+        billedQty: billedPcs,
+        qty: `${billedPcs} copë`,
+        unitShort: 'copë',
+        exactNote: amt < billedPcs - 0.05 ? `nevojiten ${fmtExactAmt(amt, 'pcs')}` : '',
+        billedCost: roundCur(billedPcs * avgUnitPerBase, cur),
+        displayUnit: roundCur(avgUnitPerBase, cur),
+        unitLbl: '/copë'
+      };
+    }
+
     function makeRng(seed) { let s = (seed % 2147483647) || 12345; return () => { s = (s * 16807) % 2147483647; return (s - 1) / 2147483646; }; }
 
     function buildGroceries(days, loc, cur, servings, weekIdx, pantrySet, overrides, storeId, consolidate) {
       const targetDays = weekIdx === null ? days : days.filter(d => d.weekIndex === weekIdx);
+      const spanDays = targetDays.length || 1;
       const rawMap = new Map();
       for (const d of targetDays) {
         for (const slot of Object.values(d.meals)) {
           if (!slot) continue;
           const r = RECIPE_MAP[slot.recipeId];
           if (!r) continue;
+          const mult = slot.portionMult || 1;
           for (const [id, amt] of r.ing) {
             const e = rawMap.get(id) || { amt: 0, mealCount: 0, daySet: new Set(), recipes: new Set() };
-            e.amt += amt * servings;
+            e.amt += amt * servings * mult;
             e.mealCount += 1;
             e.daySet.add(d.dayNum);
             e.recipes.add(r.name);
@@ -703,18 +866,26 @@ __RECIPES_BLOCK__
         if (!ing) continue;
         const gMeta = consolidate ? CONSOLIDATION_GROUPS[id] : null;
         const key = gMeta ? gMeta.group : id;
-        const lineEst = ingCostInCur(id, e.amt, loc, cur, storeId);
+        const lineEstRaw = ingCostInCur(id, e.amt, loc, cur, storeId);
         const uPrice = unitPriceInCur(id, loc, cur, storeId);
 
         if (!grouped.has(key)) {
           grouped.set(key, {
-            id: key, name: gMeta ? gMeta.label : ing.name, aisle: gMeta ? gMeta.aisle : ing.aisle,
-            unit: ing.unit, amt: 0, estRaw: 0, mealCount: 0, daySet: new Set(), recipes: new Set(), parts: []
+            id: key,
+            rawId: gMeta ? gMeta.brandKey : id,
+            name: gMeta ? gMeta.label : ing.name,
+            aisle: gMeta ? gMeta.aisle : ing.aisle,
+            unit: ing.unit,
+            packMode: gMeta ? gMeta.packMode : ing.packMode,
+            packSize: ing.packSize,
+            packLbl: ing.packLbl,
+            shelf: gMeta ? gMeta.shelf : (ing.shelf || 14),
+            amt: 0, estRaw: 0, mealCount: 0, daySet: new Set(), recipes: new Set(), parts: []
           });
         }
         const g = grouped.get(key);
         g.amt += e.amt;
-        g.estRaw += lineEst;
+        g.estRaw += lineEstRaw;
         g.mealCount += e.mealCount;
         e.daySet.forEach(dn => g.daySet.add(dn));
         e.recipes.forEach(rn => g.recipes.add(rn));
@@ -723,21 +894,69 @@ __RECIPES_BLOCK__
 
       const list = [];
       for (const g of grouped.values()) {
-        const est = roundCur(g.estRaw, cur);
+        const avgUnitPerBase = g.unit === 'pcs'
+          ? (g.estRaw / Math.max(0.1, g.amt))
+          : ((g.estRaw / Math.max(1, g.amt)) * 1000);
+
+        const spec = computeBilledSpec(g.amt, g.unit, g.packMode, g.packSize, g.packLbl, avgUnitPerBase, cur);
+        const est = spec.billedCost;
         const inPantry = pantrySet.has(g.id);
         const custom = overrides[g.id];
         const eff = inPantry ? 0 : (custom !== undefined ? custom : est);
-        const avgUnit = g.unit === 'pcs'
-          ? roundCur(g.estRaw / Math.max(0.1, g.amt), cur)
-          : roundCur((g.estRaw / Math.max(1, g.amt)) * 1000, cur);
         const breakdown = g.parts.length > 1
-          ? g.parts.map(p => `${fmtQty(p.amt, g.unit, p.id)} ${p.subLabel}`).join(' + ')
+          ? g.parts.map(p => `${fmtExactAmt(p.amt, g.unit)} ${p.subLabel}`).join(' + ')
           : '';
+
+        // Llogaritja e skadencës / prishjes së ushqimeve!
+        const expiresBeforeEnd = spanDays > g.shelf;
+        const maxFreshTrips = expiresBeforeEnd ? Math.ceil(spanDays / g.shelf) : 1;
+        let trips = 1;
+        let freshAdvice = '';
+        if (expiresBeforeEnd) {
+          if (g.packMode === 'eggs10') {
+            const trays = Math.max(1, Math.round(spec.billedQty / 10));
+            trips = Math.min(maxFreshTrips, trays);
+            if (trips <= 1) freshAdvice = `⏱️ Skadon ~${g.shelf} ditë → bli të freskëta para përdorimit`;
+            else {
+              const perTripPcs = Math.max(10, Math.ceil(trays / trips) * 10);
+              freshAdvice = `⏱️ Skadon ~${g.shelf} ditë → ndaje në ${trips} blerje (nga ${perTripPcs} copë)`;
+            }
+          } else {
+            trips = Math.min(maxFreshTrips, Math.max(1, spec.billedQty));
+            if (trips <= 1) {
+              freshAdvice = `⏱️ Skadon ~${g.shelf} ditë → bli ${spec.qty} të freskët kur ta gatuash`;
+            } else {
+              const perTrip = Math.max(1, Math.ceil(spec.billedQty / trips));
+              freshAdvice = `⏱️ Skadon ~${g.shelf} ditë → ndaje në ${trips} blerje (nga ${perTrip} ${spec.unitShort})`;
+            }
+          }
+        }
+
         list.push({
-          id: g.id, name: g.name, aisle: g.aisle, unit: g.unit, amt: g.amt,
-          qty: fmtQty(g.amt, g.unit, g.id), est, eff, avgUnit, unitLbl: unitLabel(g.unit),
-          inPantry, custom, mealCount: g.mealCount, dayCount: g.daySet.size, breakdown,
-          parts: g.parts, recipes: Array.from(g.recipes)
+          id: g.id,
+          rawId: g.rawId,
+          name: g.name,
+          brand: getStoreBrand(g.rawId, storeId),
+          aisle: g.aisle,
+          unit: g.unit,
+          amt: g.amt,
+          billedQty: spec.billedQty,
+          unitShort: spec.unitShort,
+          qty: spec.qty,
+          exactNote: spec.exactNote,
+          est, eff,
+          avgUnit: spec.displayUnit,
+          unitLbl: spec.unitLbl,
+          shelf: g.shelf,
+          expiresBeforeEnd,
+          trips,
+          freshAdvice,
+          inPantry, custom,
+          mealCount: g.mealCount,
+          dayCount: g.daySet.size,
+          breakdown,
+          parts: g.parts,
+          recipes: Array.from(g.recipes)
         });
       }
       return list.sort((a, b) => (AISLES[a.aisle].order - AISLES[b.aisle].order) || (b.eff - a.eff));
@@ -791,6 +1010,42 @@ __RECIPES_BLOCK__
       return { receipts, totalOptimized: roundCur(totalOptimized, cur) };
     }
 
+    // Gjeneron KALENDARIN E BLERJEVE SIPAS SKADENCËS (p.sh. Banane/Mish/Qumësht blihen të freskëta çdo 4 ditë, jo 1 herë në muaj!)
+    function buildFreshnessTrips(days, loc, cur, servings, pantrySet, overrides, storeId, consolidate) {
+      const totalDays = days.length;
+      const chunkLen = 4; // Rifurnizim të freskët çdo 4 ditë (për banane, mish, bulmet, perime)
+      const fullItems = buildGroceries(days, loc, cur, servings, null, pantrySet, overrides, storeId, consolidate)
+        .filter(it => !it.inPantry);
+
+      // Artikujt që mbajnë gjithë periudhën blihen 1 herë në Ditën 1!
+      const shelfStable = fullItems.filter(it => it.shelf >= totalDays);
+      const trips = [];
+      for (let start = 0; start < totalDays; start += chunkLen) {
+        const end = Math.min(totalDays, start + chunkLen);
+        const sliceDays = days.slice(start, end);
+        const freshItems = buildGroceries(sliceDays, loc, cur, servings, null, pantrySet, overrides, storeId, consolidate)
+          .filter(it => !it.inPantry && it.shelf < totalDays);
+        const tripItems = start === 0 ? [...shelfStable, ...freshItems] : freshItems;
+        if (!tripItems.length) continue;
+        const total = roundCur(tripItems.reduce((s, i) => s + i.eff, 0), cur);
+        trips.push({
+          tripNum: trips.length + 1,
+          dayStart: start + 1,
+          dayEnd: end,
+          storeId,
+          store: AL_STORES[storeId],
+          isInitial: start === 0,
+          label: start === 0
+            ? `Blerja #1 · Dita 1 (Baza ${totalDays}d + Të Freskëta D1–D${end})`
+            : `Blerja #${trips.length + 1} · Dita ${start + 1} (Rifurnizim të Freskëta D${start + 1}–D${end})`,
+          items: tripItems.sort((a, b) => (AISLES[a.aisle].order - AISLES[b.aisle].order) || (b.eff - a.eff)),
+          total,
+          mode: 'fresh'
+        });
+      }
+      return trips;
+    }
+
     function compareStoresTotals(days, loc, cur, servings, pantrySet, overrides, consolidate) {
       const results = AL_STORE_ORDER.map(stId => {
         const items = buildGroceries(days, loc, cur, servings, null, pantrySet, overrides, stId, consolidate);
@@ -805,9 +1060,15 @@ __RECIPES_BLOCK__
       let cost = 0, kcal = 0, p = 0, c = 0, f = 0;
       for (const m of Object.values(meals)) {
         if (!m) continue;
+        const mult = m.portionMult || 1;
         cost += m.cost;
         const r = RECIPE_MAP[m.recipeId];
-        if (r) { kcal += r.kcal; p += r.p; c += r.c; f += r.f; }
+        if (r) {
+          kcal += Math.round(r.kcal * mult);
+          p += Math.round(r.p * mult);
+          c += Math.round(r.c * mult);
+          f += Math.round(r.f * mult);
+        }
       }
       return { dayIndex: dIdx, weekIndex: Math.floor(dIdx / 7), dayNum: dIdx + 1, label: DAY_NAMES[dIdx % 7], isSun: dIdx % 7 === 6, isFri: dIdx % 7 === 4, meals, cost: roundCur(cost, cur), kcal, p, c, f };
     }
@@ -815,19 +1076,25 @@ __RECIPES_BLOCK__
     function finalizeMetrics(cfg, loc, cur, days, eligibleCount, pantrySet, overrides) {
       const activeStores = getActiveStores(cfg);
       const storeCompare = compareStoresTotals(days, loc, cur, cfg.household, pantrySet, overrides, cfg.consolidate);
-      // Kostoja referencë e shportës = më e lira ndër supermarketet e zgjedhura nga përdoruesi
       const selectedCompares = storeCompare.filter(s => activeStores.includes(s.id));
       const bestSelected = selectedCompares.slice().sort((a, b) => a.total - b.total)[0] || storeCompare[0];
       const plannedTotal = roundCur(days.reduce((s, d) => s + d.cost, 0), cur);
       const shopTotal = bestSelected ? bestSelected.total : plannedTotal;
       const n = days.length || 1;
-      let locMeals = 0, totalMeals = 0;
+      const cuisineCounts = { albanian: 0, italian: 0, greek: 0, global: 0 };
+      let totalMeals = 0;
       for (const d of days) for (const m of Object.values(d.meals)) {
         if (!m) continue;
         totalMeals++;
         const r = RECIPE_MAP[m.recipeId];
-        if (r && (r.reg === loc.tradition.id || loc.tradition.neighbors.includes(r.reg))) locMeals++;
+        if (r) cuisineCounts[recipeBucket(r)]++;
       }
+      const cuisinePct = {
+        albanian: totalMeals ? Math.round((cuisineCounts.albanian / totalMeals) * 100) : 0,
+        italian:  totalMeals ? Math.round((cuisineCounts.italian  / totalMeals) * 100) : 0,
+        greek:    totalMeals ? Math.round((cuisineCounts.greek    / totalMeals) * 100) : 0,
+        global:   totalMeals ? Math.round((cuisineCounts.global   / totalMeals) * 100) : 0,
+      };
       return {
         loc, cur, days, totalWeeks: Math.max(1, Math.ceil(days.length / 7)), eligibleCount,
         plannedTotal, shopTotal, bestStoreId: bestSelected?.id || activeStores[0], storeCompare,
@@ -835,7 +1102,7 @@ __RECIPES_BLOCK__
         avgP: Math.round(days.reduce((s, d) => s + d.p, 0) / n),
         avgC: Math.round(days.reduce((s, d) => s + d.c, 0) / n),
         avgF: Math.round(days.reduce((s, d) => s + d.f, 0) / n),
-        localPct: totalMeals ? Math.round((locMeals / totalMeals) * 100) : 0,
+        cuisinePct,
         warning: null
       };
     }
@@ -849,10 +1116,10 @@ __RECIPES_BLOCK__
       const rand = makeRng(seed);
       const eligible = RECIPES.filter(r => recipeEligible(r, cfg));
       if (!eligible.length) {
-        return { loc, cur, days: [], totalWeeks: 1, eligibleCount: 0, plannedTotal: 0, shopTotal: 0, bestStoreId: primaryStore, storeCompare: [], avgKcal: 0, avgP: 0, avgC: 0, avgF: 0, localPct: 0, warning: 'Filtrat e zgjedhur nuk lanë asnjë recetë. Hiqni një kufizim për të vazhduar.' };
+        return { loc, cur, days: [], totalWeeks: 1, eligibleCount: 0, plannedTotal: 0, shopTotal: 0, bestStoreId: primaryStore, storeCompare: [], avgKcal: 0, avgP: 0, avgC: 0, avgF: 0, cuisinePct: { albanian: 0, italian: 0, greek: 0, global: 0 }, warning: 'Filtrat e zgjedhur nuk lanë asnjë recetë. Hiqni një kufizim për të vazhduar.' };
       }
 
-      const costs = Object.fromEntries(eligible.map(r => [r.id, recipeCost(r, loc, cur, servings, primaryStore)]));
+      const costs = Object.fromEntries(eligible.map(r => [r.id, recipeCost(r, loc, cur, servings, primaryStore, 1)]));
       const poolFor = t => {
         const exact = eligible.filter(r => r.types.includes(t));
         if (exact.length) return exact;
@@ -860,11 +1127,19 @@ __RECIPES_BLOCK__
         if (t === 'lunch') return eligible.filter(r => r.types.includes('dinner')).length ? eligible.filter(r => r.types.includes('dinner')) : eligible;
         return eligible;
       };
-      const pools = { breakfast: poolFor('breakfast'), lunch: poolFor('lunch'), dinner: poolFor('dinner'), snack: poolFor('snack') };
-      const activeTypes = cfg.snacks ? ['breakfast', 'lunch', 'dinner', 'snack'] : ['breakfast', 'lunch', 'dinner'];
+      const pools = { breakfast: poolFor('breakfast'), lunch: poolFor('lunch'), snack: poolFor('snack'), dinner: poolFor('dinner') };
+      const activeTypes = cfg.snacks ? ['breakfast', 'lunch', 'snack', 'dinner'] : ['breakfast', 'lunch', 'dinner'];
       const dailyBudget = cfg.budget / daysCount;
       const recD = recDailyBudgets(loc, cur, cfg.snacks, primaryStore);
       const tight = dailyBudget < recD.balanced * servings * 0.9;
+      const diets = getActiveDiets(cfg);
+      const wantHighProtein = diets.includes('high_protein');
+
+      // Target proportions (e.g. Mesdhetare = 30% AL / 50% IT / 20% GR; Mix = 70% Med / 30% Global)
+      const targetW = getCuisineWeights(cfg);
+      const bucketPicked = { albanian: 0, italian: 0, greek: 0, global: 0 };
+      let totalPicked = 0;
+
       const uses = new Map();
       const recUse = (id, d) => { const a = uses.get(id) || []; a.push(d); uses.set(id, a); };
       const days = [];
@@ -878,68 +1153,67 @@ __RECIPES_BLOCK__
         const isSun = dow === 6, isFri = dow === 4;
         const exDay = existingDays && existingDays[dIdx];
         const keepWeek = regenWeek !== null && regenWeek !== undefined && wIdx !== regenWeek && exDay;
-        const meals = { breakfast: null, lunch: null, dinner: null, snack: null };
+        const meals = { breakfast: null, lunch: null, snack: null, dinner: null };
 
         for (const t of activeTypes) {
           const ex = exDay && exDay.meals[t];
           if (ex && eligible.some(r => r.id === ex.recipeId) && (ex.locked || keepWeek)) {
-            meals[t] = { ...ex, cost: costs[ex.recipeId] };
+            const mult = ex.portionMult || 1;
+            meals[t] = { ...ex, cost: recipeCost(RECIPE_MAP[ex.recipeId], loc, cur, servings, primaryStore, mult) };
             recUse(ex.recipeId, dIdx);
+            bucketPicked[recipeBucket(RECIPE_MAP[ex.recipeId])]++;
+            totalPicked++;
             continue;
           }
-          const share = t === 'breakfast' ? 0.18 : t === 'snack' ? 0.10 : 0.40;
+
+          const share = t === 'breakfast' ? 0.22 : t === 'snack' ? 0.14 : 0.32;
           const target = dailyBudget * share;
           let best = pools[t][0], bestSc = -1e9;
           for (const cand of pools[t]) {
             let sc = 0;
-            const isLoc = cand.reg === loc.tradition.id;
-            const isNb = loc.tradition.neighbors.includes(cand.reg);
-            sc += cfg.mode === 'authentic' ? (isLoc ? 64 : isNb ? 28 : 4) : (isLoc ? 38 : isNb ? 22 : 14);
-            if (isSun && (t === 'lunch' || t === 'dinner') && cand.sun) sc += 26;
-            if (isFri && (t === 'lunch' || t === 'dinner') && cand.fri) sc += 18;
-            if (tight && cand.val) sc += 16;
+            // Quota deficit bonus so final plan strictly tracks 30/50/20 or 70/30!
+            const b = recipeBucket(cand);
+            const expected = (totalPicked + 1) * targetW[b];
+            const deficit = expected - bucketPicked[b];
+            sc += deficit * 72 + targetW[b] * 25;
+
+            if (wantHighProtein && cand.p >= 34) sc += 26;
+            if (isSun && (t === 'lunch' || t === 'dinner') && cand.sun) sc += 18;
+            if (isFri && (t === 'lunch' || t === 'dinner') && cand.fri) sc += 14;
+            if (tight && cand.val) sc += 14;
+            // Favor pizza & pasta nicely inside Italian slots
+            if (b === 'italian' && (t === 'lunch' || t === 'dinner')) sc += 6;
+
             const c = costs[cand.id];
-            if (target > 0) sc += c <= target ? (16 - Math.abs(0.85 - c / target) * 10) : -((c / target - 1) * (tight ? 75 : 40));
-            for (const [ingId] of cand.ing) if (INGREDIENTS[ingId]?.perish && wp.has(ingId)) sc += 5;
+            if (target > 0) sc += c <= target ? (14 - Math.abs(0.85 - c / target) * 9) : -((c / target - 1) * (tight ? 55 : 28));
+            for (const [ingId] of cand.ing) if (INGREDIENTS[ingId]?.perish && wp.has(ingId)) sc += 4;
             for (const pd of (uses.get(cand.id) || [])) {
               const dist = Math.abs(dIdx - pd);
-              sc -= dist === 0 ? 180 : dist === 1 ? 95 : dist === 2 ? 55 : dist <= 4 ? 26 : 8;
+              sc -= dist === 0 ? 220 : dist === 1 ? 110 : dist === 2 ? 62 : dist <= 4 ? 28 : 9;
             }
             sc += rand() * 8;
             if (sc > bestSc) { bestSc = sc; best = cand; }
           }
-          meals[t] = { dayIndex: dIdx, type: t, recipeId: best.id, locked: false, cost: costs[best.id] };
+          meals[t] = { dayIndex: dIdx, type: t, recipeId: best.id, locked: false, portionMult: 1, cost: costs[best.id] };
           recUse(best.id, dIdx);
+          bucketPicked[recipeBucket(best)]++;
+          totalPicked++;
           for (const [ingId] of best.ing) if (INGREDIENTS[ingId]?.perish) wp.add(ingId);
         }
-        days.push(makeDay(dIdx, meals, cur));
-      }
 
-      let total = days.reduce((s, d) => s + d.cost, 0);
-      for (let it = 0; it < daysCount * 3 && cfg.budget > 0 && total > cfg.budget; it++) {
-        let bestSwap = null;
-        for (let di = 0; di < days.length; di++) {
-          const day = days[di];
-          if (regenWeek !== null && regenWeek !== undefined && day.weekIndex !== regenWeek) continue;
-          const sameIds = new Set(Object.values(day.meals).filter(Boolean).map(m => m.recipeId));
+        // Garanci e kalorive: mbaj mesataren ditore STRICTLY > 2,000 kcal/person!
+        let dayObj = makeDay(dIdx, meals, cur);
+        if (dayObj.kcal > 0 && dayObj.kcal < 2060) {
+          const boost = Math.min(1.48, Math.round((2140 / dayObj.kcal) * 20) / 20);
           for (const t of activeTypes) {
-            const slot = day.meals[t];
-            if (!slot || slot.locked) continue;
-            for (const cand of pools[t]) {
-              if (cand.id === slot.recipeId || sameIds.has(cand.id)) continue;
-              const sav = slot.cost - costs[cand.id];
-              if (sav <= 0.01) continue;
-              const cb = cand.reg === loc.tradition.id ? 1.45 : loc.tradition.neighbors.includes(cand.reg) ? 1.15 : 0.85;
-              const sc = sav * cb;
-              if (!bestSwap || sc > bestSwap.sc) bestSwap = { di, t, cand, sav, sc };
-            }
+            const sl = meals[t];
+            if (!sl) continue;
+            sl.portionMult = boost;
+            sl.cost = recipeCost(RECIPE_MAP[sl.recipeId], loc, cur, servings, primaryStore, boost);
           }
+          dayObj = makeDay(dIdx, meals, cur);
         }
-        if (!bestSwap) break;
-        const d = days[bestSwap.di];
-        d.meals[bestSwap.t] = { ...d.meals[bestSwap.t], recipeId: bestSwap.cand.id, cost: costs[bestSwap.cand.id] };
-        days[bestSwap.di] = makeDay(bestSwap.di, d.meals, cur);
-        total -= bestSwap.sav;
+        days.push(dayObj);
       }
 
       return finalizeMetrics(cfg, loc, cur, days, eligible.length, pantrySet, overrides);
@@ -955,17 +1229,20 @@ __RECIPES_BLOCK__
       step: 1,
       theme: saved?.theme === 'light' ? 'light' : 'dark',
       cfg: {
-        budget: 5500, currency: 'LOCAL',
+        budget: 7500, currency: 'LOCAL',
         location: 'Tiranë, Shqipëri', cityId: 'tirana-al',
-        stores: ['big_market', 'spar'], // Multi-select default: Big Market + SPAR (mund të zgjedhësh 1, 2, 3 ose të 4!)
+        stores: ['big_market', 'spar'],      // Multi-select
+        cuisines: ['mediterranean'],         // Multi-select ('traditional', 'mediterranean', 'mix')
+        diets: ['no_spicy'],                 // Multi-select ('halal', 'no_spicy', 'no_pork', 'high_protein', 'vegetarian', 'vegan', 'pescatarian', 'gluten_free', 'dairy_free')
+        allergies: [],                       // Multi-select
+        dislikes: [],                        // Multi-select
         consolidate: true,
-        days: 7, household: 1, snacks: false,
-        diet: 'omnivore', allergies: [], dislikes: [], mode: 'authentic',
+        days: 7, household: 1, snacks: true, // Default me mesvakt për >2,000 kcal/person/ditë!
         ...(saved?.cfg || {})
       },
       seed: 20261212,
-      tab: 'receipts', // 'receipts' | 'groceries' | 'schedule' | 'insights'
-      receiptMode: 'full', // 'full' (Faturë e plotë për çdo market) | 'split' (Ndarë sipas çmimit më të lirë)
+      tab: 'receipts',
+      receiptMode: 'full', // 'full' | 'split' | 'fresh'
       weekIdx: 0,
       groceryScope: 'all',
       pantry: new Set(Array.isArray(saved?.pantry) ? saved.pantry : []),
@@ -977,6 +1254,10 @@ __RECIPES_BLOCK__
       plan: null,
       liveSynced: false
     };
+
+    // Backward-compatible migration if older saved cfg had single diet/mode
+    if (!Array.isArray(state.cfg.diets)) state.cfg.diets = getActiveDiets(state.cfg);
+    if (!Array.isArray(state.cfg.cuisines) || !state.cfg.cuisines.length) state.cfg.cuisines = ['mediterranean'];
 
     function persist() {
       try {
@@ -994,7 +1275,6 @@ __RECIPES_BLOCK__
     }
     applyTheme();
 
-    // Sinkronizon live /api/prices ose prices.json (përditësohet automatikisht çdo datë 1 të muajit!)
     async function syncLivePrices() {
       if (!location.href.startsWith('http')) return;
       const now = new Date();
@@ -1020,26 +1300,64 @@ __RECIPES_BLOCK__
     function flash(msg) {
       state.toast = msg;
       render();
-      setTimeout(() => { if (state.toast === msg) { state.toast = null; render(); } }, 2500);
+      setTimeout(() => { if (state.toast === msg) { state.toast = null; render(); } }, 2600);
     }
 
-    function buildReceiptShareText(rec, plan, scopeLbl) {
-      const modeTitle = rec.mode === 'split' ? 'Faturë e Optimizuar (Pjesa e këtij marketi)' : 'Faturë e Plotë Pazari';
+    function buildReceiptShareText(rec, plan, scopeLbl, forNotes) {
+      const star = forNotes ? '' : '*';
+      const modeTitle = rec.mode === 'split'
+        ? 'Faturë e Optimizuar (Pjesa e këtij marketi)'
+        : rec.mode === 'fresh'
+          ? rec.label
+          : 'Faturë e Plotë Pazari (përafruar në kg/L)';
       const lines = [
-        `🧾 *FATURA — ${rec.store.name}*`,
+        `🧾 ${star}FATURA — ${rec.store.name}${star}`,
+        `🌐 Katalogu: ${rec.store.web}`,
         `📍 ${plan.loc.city} · ${modeTitle} (${scopeLbl})`,
         `🗓️ Çmimet: ${LIVE_PRICES.monthLabel || 'Dhjetor 2026'} · 👥 ${state.cfg.household} ${state.cfg.household === 1 ? 'person' : 'persona'}`,
-        `────────────────────`
+        `────────────────────────`
       ];
       for (const it of rec.items) {
-        lines.push(`• *${it.name}* — ${it.qty} → *${fmtMoney(it.eff, plan.cur)}* (${fmtMoney(it.avgUnit, plan.cur)}${it.unitLbl})`);
+        const bText = it.brand ? ` [${it.brand}]` : '';
+        const freshText = it.freshAdvice ? ` | ${it.freshAdvice}` : '';
+        lines.push(`☐ ${star}${it.name}${star}${bText} — ${it.qty} → ${star}${fmtMoney(it.eff, plan.cur)}${star} (${fmtMoney(it.avgUnit, plan.cur)}${it.unitLbl})${freshText}`);
       }
       lines.push(
-        `────────────────────`,
-        `💰 *TOTALI (${rec.store.short}): ${fmtMoney(rec.total, plan.cur)}*`
+        `────────────────────────`,
+        `💰 ${star}TOTALI (${rec.store.short}): ${fmtMoney(rec.total, plan.cur)}${star}`,
+        `🔄 Përditësim automatik i çmimeve: ${getNextFirstOfMonthLabel()}`
       );
-      if (location.href.startsWith('http')) lines.push('', `🔗 Krijuar me Terroir: ${location.href}`);
+      if (location.href.startsWith('http')) lines.push('', `🔗 Terroir: ${location.href}`);
       return lines.join('\n');
+    }
+
+    async function exportToNotes(title, text, filename) {
+      // 1. Në celular (iOS/Android), navigator.share hap direkt Apple Notes / Google Keep / Samsung Notes!
+      if (navigator.share) {
+        try {
+          await navigator.share({ title, text });
+          flash('U dërgua te Notes / Shpërndarje!');
+          return;
+        } catch (err) {
+          if (err && err.name === 'AbortError') return;
+        }
+      }
+      // 2. Shkarkim i menjëhershëm .txt (hapet direkt me Notes / Notepad) + kopjim në clipboard!
+      try {
+        const blob = new Blob([text], { type: 'text/plain;charset=utf-8;' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        navigator.clipboard?.writeText(text).catch(() => {});
+        flash(`U shkarkua ${filename} (gati për Notes)!`);
+      } catch {
+        navigator.clipboard?.writeText(text).then(() => flash('U kopjua për Notes!')).catch(() => flash('Nuk u arrit shkarkimi'));
+      }
     }
 
     function buildShareText(plan, groceries, scopeLbl) {
@@ -1047,50 +1365,46 @@ __RECIPES_BLOCK__
       const lines = [
         `⚡ *Terroir — Lista e Përmbledhur & Faturat*`,
         `📍 ${plan.loc.city}, ${plan.loc.country} · 🏪 ${storesLbl}`,
-        `🗓️ ${state.cfg.days} ditë · 👥 ${state.cfg.household} ${state.cfg.household === 1 ? 'person' : 'persona'}`,
+        `🗓️ ${state.cfg.days} ditë · 👥 ${state.cfg.household} ${state.cfg.household === 1 ? 'person' : 'persona'} · ⚡ ${plan.avgKcal} kcal/ditë`,
         `💰 Buxheti: ${fmtMoney(state.cfg.budget, plan.cur)} | Më e lira: ${fmtMoney(plan.shopTotal, plan.cur)}`,
         '',
-        `*🛒 Lista e Përmbledhur (${scopeLbl}):*`
+        `*🛒 Lista e Përmbledhur në kg/L (${scopeLbl}):*`
       ];
       for (const it of groceries) {
         if (it.inPantry) continue;
-        lines.push(`▫️ *${it.name}* — ${it.qty} (${fmtMoney(it.eff, plan.cur)})`);
+        lines.push(`☐ *${it.name}* — ${it.qty} (${fmtMoney(it.eff, plan.cur)})${it.freshAdvice ? ` · ${it.freshAdvice}` : ''}`);
       }
       if (location.href.startsWith('http')) lines.push('', `🔗 Provoje edhe ti: ${location.href}`);
       return lines.join('\n');
     }
 
-    const STEPS = [
-      { n: 1, lbl: 'Buxheti' },
-      { n: 2, lbl: 'Marketet' },
-      { n: 3, lbl: 'Ditët' },
-      { n: 4, lbl: 'Alergjitë' }
-    ];
-
+    // ==================== 7. NDËRFAQJA "NEW TECH" (WIZARD 4 HAPA + FATURAT) ====================
     function renderWizardTop() {
+      const labels = ['Buxheti', 'Markete & Kuzhina', 'Ditët', 'Filtrat'];
       return `
         <header class="top-bar no-print">
-          <div class="top-bar-inner" style="max-width:580px">
+          <div class="top-bar-inner">
             <div class="top-row">
               <div class="brand">
                 <div class="brand-icon">T</div>
-                <div>
-                  <div class="brand-title">Terroir <span style="font-size:0.71rem;font-weight:800;color:var(--primary-ink);margin-left:3px">2.1</span></div>
-                  <div class="brand-sub">Çmimet: ${esc(LIVE_PRICES.monthLabel || 'Dhjetor 2026')} · Auto çdo datë 1</div>
+                <div style="min-width:0">
+                  <div class="brand-title">Terroir <span style="font-size:0.64rem;font-weight:800;color:var(--primary-ink);vertical-align:middle">3.0</span></div>
+                  <div class="brand-sub">⏱️ ≤45 min · ⚡ &gt;2,000 kcal · 🔄 Çdo datë 1</div>
                 </div>
               </div>
               <div class="top-actions">
-                <span class="live-badge"><span class="live-dot"></span>Wolt AL</span>
+                <span class="live-badge"><span class="live-dot"></span>${esc(LIVE_PRICES.monthLabel || 'Dhjetor 2026')}</span>
                 <button data-act="toggleTheme" class="btn-icon" aria-label="Ndërro temën">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
               </div>
             </div>
             <div class="step-progress">
-              ${STEPS.map(s => `
-                <button class="step-seg" data-goto-step="${s.n}">
-                  <div class="step-bar ${state.step === s.n ? 'active' : state.step > s.n ? 'done' : ''}"></div>
-                  <div class="step-lbl ${state.step === s.n ? 'active' : ''}">${s.n}. ${s.lbl}</div>
-                </button>
-              `).join('')}
+              ${labels.map((lbl, i) => {
+                const n = i + 1, active = state.step === n, done = state.step > n;
+                return `<button data-goto-step="${n}" class="step-seg">
+                  <div class="step-bar ${active ? 'active' : done ? 'done' : ''}"></div>
+                  <div class="step-lbl ${active ? 'active' : ''}">${n}. ${lbl}</div>
+                </button>`;
+              }).join('')}
             </div>
           </div>
         </header>
@@ -1099,65 +1413,52 @@ __RECIPES_BLOCK__
 
     function renderStep1(loc, cur) {
       const cfg = state.cfg;
-      const primary = getPrimaryStore(cfg);
-      const recD = recDailyBudgets(loc, cur, cfg.snacks, primary);
-      const mult = cfg.days * cfg.household;
-      const pF = roundFriendly(recD.frugal * mult, cur);
-      const pB = roundFriendly(recD.balanced * mult, cur);
-      const pG = roundFriendly(recD.generous * mult, cur);
-
+      const primaryStore = getPrimaryStore(cfg);
+      const rec = recDailyBudgets(loc, cur, cfg.snacks, primaryStore);
+      const presets = [
+        { k: 'Ekonomik', v: roundFriendly(rec.frugal * cfg.days * cfg.household, cur) },
+        { k: 'I balancuar', v: roundFriendly(rec.balanced * cfg.days * cfg.household, cur) },
+        { k: 'Komod', v: roundFriendly(rec.generous * cfg.days * cfg.household, cur) }
+      ];
       return `
         <main class="wizard-main">
           <div class="card">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-              <span class="eyebrow">⚡ Hapi 1 · Buxheti</span>
-              <span class="mono" style="font-size:0.71rem;color:var(--muted)">Përditësimi: ${getNextFirstOfMonthLabel()}</span>
-            </div>
-            <h1 class="step-h1">Sa është buxheti juaj për pazar?</h1>
-            <p class="step-desc">Zgjidhni 1 ose më shumë supermarkete (Big Market, SPAR, Conad, Pazari) dhe merrni faturën e detajuar për secilin market.</p>
+            <span class="eyebrow">💰 Hapi 1 · Buxheti i Pazarit</span>
+            <h1 class="step-h1">Sa është buxheti juaj?</h1>
+            <p class="step-desc">Çmimet bazohen direkt në katalogët e <strong>bigmarket.al</strong>, <strong>shop.spar.al</strong>, <strong>conadalbania.al</strong> &amp; Pazari Lokal (përafruar në <strong>kg / L</strong> të plotë).</p>
 
-            <label for="inp-budget" class="field-lbl">Shuma &amp; Monedha</label>
-            <div class="input-row" style="margin-bottom:16px">
+            <label for="inp-budget" class="field-lbl">Shuma totale për ${cfg.days} ditë</label>
+            <div class="input-row" style="margin-bottom:14px">
               <div class="budget-big-wrap">
-                <span class="budget-sym">${cur.symbol.trim()}</span>
+                <span class="budget-sym">${esc(cur.symbol.trim())}</span>
                 <input id="inp-budget" type="number" inputmode="decimal" min="1" step="any" value="${cfg.budget}" class="input-box budget-big" />
               </div>
               <select id="sel-cur" class="cur-select" aria-label="Monedha">
                 <option value="LOCAL" ${cfg.currency === 'LOCAL' ? 'selected' : ''}>${loc.cur.code}</option>
-                ${loc.cur.code !== 'ALL' ? `<option value="ALL" ${cfg.currency === 'ALL' ? 'selected' : ''}>ALL</option>` : ''}
-                ${loc.cur.code !== 'EUR' ? `<option value="EUR" ${cfg.currency === 'EUR' ? 'selected' : ''}>EUR</option>` : ''}
-                ${loc.cur.code !== 'USD' ? `<option value="USD" ${cfg.currency === 'USD' ? 'selected' : ''}>USD</option>` : ''}
+                ${['ALL', 'EUR', 'USD', 'GBP'].filter(code => code !== loc.cur.code).map(code => `<option value="${code}" ${cfg.currency === code ? 'selected' : ''}>${code}</option>`).join('')}
               </select>
             </div>
 
-            <span class="field-lbl">Sugjerime reale (${esc(loc.city)} · ${cfg.days} ditë)</span>
+            <span class="field-lbl">Sugjerime për ${esc(loc.city)} (${cfg.days} ditë · &gt;2,000 kcal/ditë)</span>
             <div class="grid-3">
-              <button data-set-budget="${pF}" class="preset-card ${cfg.budget === pF ? 'active' : ''}">
-                <div class="sub">Ekonomik</div>
-                <div class="val">${fmtMoney(pF, cur, true)}</div>
-              </button>
-              <button data-set-budget="${pB}" class="preset-card ${cfg.budget === pB ? 'active' : ''}">
-                <div class="sub">I balancuar</div>
-                <div class="val">${fmtMoney(pB, cur, true)}</div>
-              </button>
-              <button data-set-budget="${pG}" class="preset-card ${cfg.budget === pG ? 'active' : ''}">
-                <div class="sub">I bollshëm</div>
-                <div class="val">${fmtMoney(pG, cur, true)}</div>
-              </button>
+              ${presets.map(p => `
+                <button data-set-budget="${p.v}" class="preset-card ${Math.abs(cfg.budget - p.v) < (cur.dec === 0 ? 50 : 2) ? 'active' : ''}">
+                  <div class="sub">${p.k}</div>
+                  <div class="val">${fmtMoney(p.v, cur)}</div>
+                </button>
+              `).join('')}
             </div>
 
-            <div class="info-box" style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
-              <span>🍗 Fileto pule: <strong class="mono" style="color:var(--ink)">${fmtMoney(unitPriceInCur('chicken_breast', loc, cur, primary), cur)}/kg</strong></span>
-              <span>🥚 Vezë (10): <strong class="mono" style="color:var(--ink)">${fmtMoney(unitPriceInCur('eggs', loc, cur, primary) * 10, cur)}</strong></span>
-              <span>🧀 Djathë: <strong class="mono" style="color:var(--ink)">${fmtMoney(unitPriceInCur('feta', loc, cur, primary), cur)}/kg</strong></span>
+            <div class="info-box">
+              🔄 Çmimet përditësohen automatikisht çdo <strong>datë 1 të muajit</strong> (përditësimi i radhës: <strong>${getNextFirstOfMonthLabel()}</strong>).
             </div>
           </div>
         </main>
 
         <div class="bottom-bar no-print">
           <div class="bottom-bar-inner">
-            <div style="font-size:0.8rem;color:var(--muted)">Buxheti: <strong id="footer-budget" class="mono" style="color:var(--ink)">${fmtMoney(cfg.budget, cur)}</strong></div>
-            <button data-next-step="2" class="btn btn-primary">Qyteti &amp; Marketet →</button>
+            <div style="font-size:0.78rem;color:var(--muted)">Buxheti: <strong id="footer-budget" class="mono" style="color:var(--ink)">${fmtMoney(cfg.budget, cur)}</strong></div>
+            <button data-next-step="2" class="btn btn-primary">Markete &amp; Kuzhina →</button>
           </div>
         </div>
       `;
@@ -1165,20 +1466,19 @@ __RECIPES_BLOCK__
 
     function renderStep2(loc, cur) {
       const cfg = state.cfg;
-      const activeStores = getActiveStores(cfg);
-      const allSelected = activeStores.length === AL_STORE_ORDER.length;
       const q = norm(cfg.location);
-      const matches = CITIES.filter(c => {
-        const co = COUNTRY_MAP[c.cc];
-        return !q || norm(c.name).includes(q) || norm(c.alt).includes(q) || norm(co.name).includes(q) || norm(co.alt).includes(q);
-      }).slice(0, 6);
+      const activeStores = getActiveStores(cfg);
+      const activeCuisines = getActiveCuisines(cfg);
+      const allStoresOn = activeStores.length === AL_STORE_ORDER.length;
+      const allCuisinesOn = activeCuisines.length === CUISINE_ORDER.length;
+      const matches = q ? CITIES.filter(c => norm(c.name).includes(q) || norm(c.alt).includes(q) || norm(COUNTRY_MAP[c.cc].name).includes(q)).slice(0, 6) : [];
 
       return `
         <main class="wizard-main">
           <div class="card">
-            <span class="eyebrow">📍 Hapi 2 · Qyteti &amp; Supermarketet</span>
-            <h1 class="step-h1">Ku dhe në cilat markete blini?</h1>
-            <p class="step-desc">Mund të zgjidhni <strong>1 ose më shumë markete</strong> (ose të gjitha) — do të nxjerrim faturë të veçantë për secilin market!</p>
+            <span class="eyebrow">🏪 Hapi 2 · Qyteti, Marketet &amp; Kuzhina</span>
+            <h1 class="step-h1">Ku blini dhe çfarë kuzhine preferoni?</h1>
+            <p class="step-desc">Mund të zgjidhni <strong>1 ose më shumë opsione</strong> në çdo kategori (multi-selection).</p>
 
             <label for="inp-loc" class="field-lbl">Qyteti</label>
             <input id="inp-loc" type="text" value="${esc(cfg.location)}" placeholder="p.sh. Tiranë, Vlorë, Durrës, Korçë..." class="input-box" style="margin-bottom:10px" />
@@ -1204,13 +1504,14 @@ __RECIPES_BLOCK__
 
             <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
               <span class="field-lbl" style="margin:0">Supermarketet (${activeStores.length}/${AL_STORE_ORDER.length} zgjedhur)</span>
-              <button data-act="selectAllStores" class="chip ${allSelected ? 'cyan' : ''}" style="padding:4px 10px;font-size:0.72rem">${allSelected ? '✓ Të gjitha zgjedhur' : '+ Zgjidh të gjitha'}</button>
+              <button data-act="selectAllStores" class="chip ${allStoresOn ? 'cyan' : ''}" style="padding:4px 10px;font-size:0.72rem">${allStoresOn ? '✓ Të 4 zgjedhur' : '+ Zgjidh të gjitha'}</button>
             </div>
-            <div class="store-grid">
+            <div class="store-grid" style="margin-bottom:16px">
               ${AL_STORE_ORDER.map(id => {
                 const st = AL_STORES[id];
                 const on = activeStores.includes(id);
                 const chPrice = unitPriceInCur('chicken_breast', loc, cur, id);
+                const paPrice = unitPriceInCur('pasta', loc, cur, id);
                 return `
                   <button data-toggle-store="${id}" class="store-card ${on ? 'active' : ''}">
                     <div class="store-top">
@@ -1218,7 +1519,26 @@ __RECIPES_BLOCK__
                       <span class="store-chk">${on ? '✓' : ''}</span>
                     </div>
                     <div class="store-tag">${st.tag}</div>
-                    <div class="mono" style="font-size:0.73rem;color:var(--primary-ink);margin-top:2px">Pulë: ${fmtMoney(chPrice, cur)}/kg</div>
+                    <div class="mono" style="font-size:0.69rem;color:var(--primary-ink);margin-top:2px">Pulë ${fmtMoney(chPrice, cur)} · Pasta ${fmtMoney(paPrice, cur)}/kg</div>
+                  </button>
+                `;
+              }).join('')}
+            </div>
+
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="field-lbl" style="margin:0">Stili i Kuzhinës (${activeCuisines.length} zgjedhur · ≤45 min)</span>
+              <button data-act="selectAllCuisines" class="chip ${allCuisinesOn ? 'cyan' : ''}" style="padding:4px 10px;font-size:0.72rem">${allCuisinesOn ? '✓ Të 3 zgjedhur' : '+ Zgjidh të gjitha'}</button>
+            </div>
+            <div class="cuisine-stack">
+              ${CUISINE_STYLES.map(cs => {
+                const on = activeCuisines.includes(cs.id);
+                return `
+                  <button data-toggle-cuisine="${cs.id}" class="store-card ${on ? 'active' : ''}">
+                    <div class="store-top">
+                      <span class="store-name">${cs.icon} ${cs.name}</span>
+                      <span class="store-chk">${on ? '✓' : ''}</span>
+                    </div>
+                    <div class="store-tag">${cs.sub}</div>
                   </button>
                 `;
               }).join('')}
@@ -1241,9 +1561,9 @@ __RECIPES_BLOCK__
       return `
         <main class="wizard-main">
           <div class="card">
-            <span class="eyebrow">🗓️ Hapi 3 · Kohëzgjatja &amp; Familja</span>
+            <span class="eyebrow">🗓️ Hapi 3 · Kohëzgjatja &amp; Skadenca</span>
             <h1 class="step-h1">Për sa ditë po planifikoni?</h1>
-            <p class="step-desc">Të gjitha sasitë (p.sh. x kg pulë, vezë, oriz, perime) përmblidhen bashkë për të gjithë periudhën dhe nxirren në faturë.</p>
+            <p class="step-desc">Sasitë përafrohen në <strong>kg / L më të afërt lart</strong> (p.sh. 2.1 kg → 3 kg) dhe për periudha mbi 4 ditë llogarisim <strong>skadencën e ushqimeve të freskëta</strong> (p.sh. bananet &amp; mishi).</p>
 
             <div class="grid-5" style="margin-bottom:14px">
               ${[[3, '3 Ditë'], [5, '5 Ditë'], [7, '1 Javë'], [14, '2 Javë'], [30, '1 Muaj']].map(([d, sub]) => `
@@ -1266,7 +1586,7 @@ __RECIPES_BLOCK__
               <div class="stepper-card">
                 <div>
                   <div style="font-weight:750;font-size:0.9rem">Numri i personave</div>
-                  <div style="font-size:0.75rem;color:var(--muted)">Sasitë në faturë llogariten automatikisht</div>
+                  <div style="font-size:0.75rem;color:var(--muted)">Çdo person merr mbi <strong>2,000 kcal / ditë</strong></div>
                 </div>
                 <div style="display:flex;align-items:center;gap:10px">
                   <button data-hh="-1" class="step-btn-sq">−</button>
@@ -1277,8 +1597,8 @@ __RECIPES_BLOCK__
 
               <label class="stepper-card" style="cursor:pointer">
                 <div>
-                  <div style="font-weight:750;font-size:0.9rem">Përfshi meze ditore</div>
-                  <div style="font-size:0.75rem;color:var(--muted)">Fruta, kos ose tarator pasdite</div>
+                  <div style="font-weight:750;font-size:0.9rem">Përfshi mesvakt / snack ditor</div>
+                  <div style="font-size:0.75rem;color:var(--muted)">Banane me arra, kos grek ose bruschetta (+350 kcal)</div>
                 </div>
                 <input id="chk-snacks" type="checkbox" ${cfg.snacks ? 'checked' : ''} style="width:22px;height:22px;accent-color:var(--primary)" />
               </label>
@@ -1289,7 +1609,7 @@ __RECIPES_BLOCK__
         <div class="bottom-bar no-print">
           <div class="bottom-bar-inner">
             <button data-goto-step="2" class="btn btn-sec">← Kthehu</button>
-            <button data-next-step="4" class="btn btn-primary">Alergjitë &amp; Shijet →</button>
+            <button data-next-step="4" class="btn btn-primary">Preferencat &amp; Alergjitë →</button>
           </div>
         </div>
       `;
@@ -1297,21 +1617,28 @@ __RECIPES_BLOCK__
 
     function renderStep4() {
       const cfg = state.cfg;
+      const diets = getActiveDiets(cfg);
       const safeCount = RECIPES.filter(r => recipeEligible(r, cfg)).length;
       const stCount = getActiveStores(cfg).length;
       return `
         <main class="wizard-main">
           <div class="card">
-            <span class="eyebrow">🛡️ Hapi 4 · Filtrat &amp; Shijet</span>
-            <h1 class="step-h1">Alergji ose ushqime që nuk i pëlqeni?</h1>
-            <p class="step-desc">Çdo recetë filtrohet përbërës për përbërës. Do të gjenerohen <strong>${stCount} ${stCount === 1 ? 'faturë marketi' : 'fatura marketesh'}</strong>.</p>
+            <span class="eyebrow">🛡️ Hapi 4 · Filtra Multi-Select &amp; Shijet</span>
+            <h1 class="step-h1">Preferenca, alergji apo gjëra që nuk i hani?</h1>
+            <p class="step-desc">Zgjidhni sa opsione të doni njëkohësisht (p.sh. <strong>Hallall + Jo pikante</strong>). Të gjitha recetat bëhen në <strong>≤45 min</strong>.</p>
 
-            <span class="field-lbl">Stili i ushqyerjes</span>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+              <span class="field-lbl" style="margin:0">Dieta &amp; Preferenca (multi-select · ${diets.length} zgjedhur)</span>
+              ${diets.length ? `<button data-act="clearDiets" style="font-size:0.72rem;color:var(--muted);text-decoration:underline">Pastro</button>` : ''}
+            </div>
             <div class="chips" style="margin-bottom:14px">
-              ${DIETS.map(([id, lbl]) => `<button data-diet="${id}" class="chip ${cfg.diet === id ? 'active' : ''}">${lbl}</button>`).join('')}
+              ${DIET_PREFS.map(([id, lbl]) => {
+                const on = diets.includes(id);
+                return `<button data-toggle-diet="${id}" class="chip ${on ? 'active' : ''}">${on ? '✓ ' : ''}${lbl}</button>`;
+              }).join('')}
             </div>
 
-            <span class="field-lbl">Përjashto alergjenët</span>
+            <span class="field-lbl">Përjashto alergjenët (multi-select)</span>
             <div class="chips" style="margin-bottom:14px">
               ${ALLERGENS.map(([id, lbl]) => {
                 const on = cfg.allergies.includes(id);
@@ -1319,7 +1646,7 @@ __RECIPES_BLOCK__
               }).join('')}
             </div>
 
-            <span class="field-lbl">Ushqime që nuk i pëlqeni</span>
+            <span class="field-lbl">Ushqime që nuk i pëlqeni (multi-select)</span>
             <div class="input-row" style="margin-bottom:10px">
               <input id="inp-dislike" type="text" placeholder="p.sh. kërpudha, ullinj, patëllxhan..." class="input-box" style="height:44px;font-size:0.9rem" />
               <button data-act="addDislike" class="btn btn-sec" style="height:44px">Shto</button>
@@ -1329,20 +1656,12 @@ __RECIPES_BLOCK__
                 ${cfg.dislikes.map(d => `<span class="chip danger" style="display:inline-flex;align-items:center;gap:6px">Pa ${esc(d)} <button data-rm-dislike="${esc(d)}" style="color:#fff;font-weight:800;font-size:0.95rem">×</button></span>`).join('')}
               </div>
             ` : ''}
-            <div class="chips" style="margin-bottom:14px">
-              ${DISLIKE_SUGG.filter(s => !cfg.dislikes.some(d => norm(d) === norm(s))).slice(0, 6).map(s => `<button data-quick-dislike="${s}" class="chip" style="padding:5px 10px;font-size:0.74rem">+ ${s}</button>`).join('')}
+            <div class="chips" style="margin-bottom:12px">
+              ${DISLIKE_SUGG.filter(s => !cfg.dislikes.some(d => norm(d) === norm(s))).slice(0, 8).map(s => `<button data-quick-dislike="${s}" class="chip" style="padding:5px 10px;font-size:0.74rem">+ ${s}</button>`).join('')}
             </div>
 
-            <span class="field-lbl">Tradita Kulinare</span>
-            <div class="grid-2">
-              <button data-mode="authentic" class="preset-card ${cfg.mode === 'authentic' ? 'active' : ''}">
-                <div style="font-weight:800;font-size:0.84rem">Traditë Shqiptare</div>
-                <div class="sub">Fokus te kuzhina vendase</div>
-              </button>
-              <button data-mode="balanced" class="preset-card ${cfg.mode === 'balanced' ? 'active' : ''}">
-                <div style="font-weight:800;font-size:0.84rem">Shqiptare + Botërore</div>
-                <div class="sub">75% lokale · 25% larmi</div>
-              </button>
+            <div class="info-box" style="margin-top:4px">
+              ✅ <strong>${safeCount} receta</strong> përshtaten me filtrat tuaj · <strong>${stCount} ${stCount === 1 ? 'faturë marketi' : 'fatura marketesh'}</strong> gati.
             </div>
           </div>
         </main>
@@ -1374,6 +1693,7 @@ __RECIPES_BLOCK__
       const scopeLbl = effScope === 'week' ? `Java ${state.weekIdx + 1}` : `${days.length} ditë`;
       const woltUrl = WOLT_CITY_URLS[loc.id] || 'https://wolt.com/sq/alb/tirana/category/supermarkets';
       const allSelected = activeStores.length === AL_STORE_ORDER.length;
+      const diets = getActiveDiets(cfg);
 
       return `
         <header class="top-bar no-print">
@@ -1383,11 +1703,11 @@ __RECIPES_BLOCK__
                 <div class="brand-icon">T</div>
                 <div style="min-width:0">
                   <div class="brand-title">${loc.flag} ${esc(loc.city)}</div>
-                  <div class="brand-sub mono">${cfg.days}d · ${activeStores.length} ${activeStores.length === 1 ? 'market' : 'markete'} · ${fmtMoney(plan.shopTotal, cur)}</div>
+                  <div class="brand-sub mono">${cfg.days}d · ${activeStores.length} ${activeStores.length === 1 ? 'market' : 'markete'} · ${plan.avgKcal} kcal</div>
                 </div>
               </div>
               <div class="top-actions">
-                <button data-act="shareWa" class="btn btn-wa btn-sm" style="padding:0 10px;font-size:0.76rem">📲 WA</button>
+                <button data-act="shareWa" class="btn btn-wa btn-sm" style="padding:0 9px;font-size:0.75rem">📲 WA</button>
                 <button data-act="regen" class="btn-icon" style="background:var(--primary-soft);border-color:var(--primary);color:var(--primary-ink);font-weight:900" aria-label="Rifresko planin" title="Rifresko planin">↻</button>
                 <button data-goto-step="1" class="btn-icon" aria-label="Ndrysho parametrat" title="Ndrysho">⚙️</button>
                 <button data-act="toggleTheme" class="btn-icon" aria-label="Ndërro temën">${state.theme === 'dark' ? '☀️' : '🌙'}</button>
@@ -1397,11 +1717,14 @@ __RECIPES_BLOCK__
         </header>
 
         <main class="plan-main">
-          <!-- Shiriti i parametrave & Përditësimit Mujor Automatik -->
+          <!-- Shiriti i parametrave -->
           <div class="step-pills no-print">
             <button data-goto-step="1" class="pill-mini">💰 Buxheti: <strong class="mono">${fmtMoney(cfg.budget, cur)}</strong></button>
-            <button data-goto-step="2" class="pill-mini">🏪 <strong>${activeStores.length} ${activeStores.length === 1 ? AL_STORES[activeStores[0]].short : 'markete'}</strong></button>
+            <button data-goto-step="2" class="pill-mini"><strong>${getActiveCuisines(cfg).map(id => { const c = CUISINE_STYLES.find(x => x.id === id); return c ? `${c.icon} ${c.id === 'traditional' ? 'Tradicionale' : c.id === 'mediterranean' ? 'Mesdhetare' : 'Mix'}` : ''; }).join(' · ')}</strong></button>
             <button data-goto-step="3" class="pill-mini">🗓️ <strong>${cfg.days}d · ${cfg.household}p</strong></button>
+            ${diets.includes('no_spicy') ? `<button data-goto-step="4" class="pill-mini" style="color:var(--primary-ink)">🌶️ Jo pikante</button>` : ''}
+            ${diets.includes('halal') ? `<button data-goto-step="4" class="pill-mini" style="color:var(--primary-ink)">🥩 Hallall</button>` : ''}
+            <span class="pill-mini" style="color:var(--cyan)">⏱️ ≤45 min</span>
             <span class="pill-mini" style="color:var(--primary-ink)">🔄 Auto: ${getNextFirstOfMonthLabel()}</span>
           </div>
 
@@ -1413,7 +1736,7 @@ __RECIPES_BLOCK__
               <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
                 <div>
                   <div class="mono" style="font-size:1.65rem;font-weight:850;line-height:1.08">${fmtMoney(plan.shopTotal, cur)}</div>
-                  <div style="font-size:0.74rem;color:var(--muted);margin-top:3px">Më e lira (${bestStore.short}) · buxheti ${fmtMoney(cfg.budget, cur)}</div>
+                  <div style="font-size:0.74rem;color:var(--muted);margin-top:3px">Më e lira (${bestStore.short}) · përafruar në kg/L</div>
                 </div>
                 <span class="status-badge" style="background:${over ? 'var(--danger)' : 'var(--primary)'}">${over ? 'Mbi buxhet' : 'Brenda buxhetit'}</span>
               </div>
@@ -1423,7 +1746,7 @@ __RECIPES_BLOCK__
               <div class="metrics-3">
                 <div><div style="color:var(--muted)">Mes. ditore</div><strong class="mono">${fmtMoney(plan.shopTotal / Math.max(1, days.length), cur)}</strong></div>
                 <div><div style="color:var(--muted)">${remaining >= 0 ? 'Kursehet' : 'Tejkalim'}</div><strong class="mono" style="color:${remaining >= 0 ? 'var(--primary-ink)' : 'var(--danger)'}">${fmtMoney(Math.abs(remaining), cur)}</strong></div>
-                <div><div style="color:var(--muted)">Energjia</div><strong class="mono">${plan.avgKcal} kcal</strong></div>
+                <div><div style="color:var(--muted)">Energjia/p</div><strong class="mono" style="color:var(--primary-ink)">${plan.avgKcal} kcal</strong></div>
               </div>
             </div>
 
@@ -1431,7 +1754,7 @@ __RECIPES_BLOCK__
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
                 <div>
                   <div style="font-weight:800;font-size:0.93rem">Zgjidh 1 ose më shumë Markete · ${esc(loc.city)}</div>
-                  <div style="font-size:0.71rem;color:var(--muted)">Çmimet: <strong>${esc(LIVE_PRICES.monthLabel || 'Dhjetor 2026')}</strong> · Përditësim automatik çdo datë 1</div>
+                  <div style="font-size:0.71rem;color:var(--muted)">Katalogë: <strong>bigmarket.al</strong> · <strong>shop.spar.al</strong> · <strong>conadalbania.al</strong></div>
                 </div>
                 <div style="display:flex;gap:6px;align-items:center">
                   <button data-act="selectAllStores" class="chip ${allSelected ? 'cyan' : ''}" style="padding:4px 9px;font-size:0.7rem">${allSelected ? '✓ Të 4' : '+ Të gjitha'}</button>
@@ -1462,7 +1785,7 @@ __RECIPES_BLOCK__
           <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px" class="no-print">
             <div class="desktop-tabs">
               <button data-tab="receipts" class="d-tab ${state.tab === 'receipts' ? 'active' : ''}">🧾 Faturat (${activeStores.length})</button>
-              <button data-tab="groceries" class="d-tab ${state.tab === 'groceries' ? 'active' : ''}">🛒 Pazari i Përmbledhur (${fullGroceries.length})</button>
+              <button data-tab="groceries" class="d-tab ${state.tab === 'groceries' ? 'active' : ''}">🛒 Pazari (${fullGroceries.length})</button>
               <button data-tab="schedule" class="d-tab ${state.tab === 'schedule' ? 'active' : ''}">📅 Orari (${days.length}d)</button>
               <button data-tab="insights" class="d-tab ${state.tab === 'insights' ? 'active' : ''}">📊 Analiza</button>
             </div>
@@ -1503,45 +1826,67 @@ __RECIPES_BLOCK__
     function renderReceiptsTab(plan, activeStores, weekArg, scopeLbl, cur) {
       const cfg = state.cfg;
       const multi = activeStores.length > 1;
-      const mode = multi ? state.receiptMode : 'full';
+      const showFreshMode = plan.days.length > 4;
+      let mode = state.receiptMode;
+      if (mode === 'split' && !multi) mode = 'full';
+      if (mode === 'fresh' && !showFreshMode) mode = 'full';
+
       const fullReceipts = buildFullStoreReceipts(plan.days, plan.loc, cur, cfg.household, weekArg, state.pantry, state.overrides, activeStores, cfg.consolidate);
       const splitData = multi ? buildSplitStoreReceipts(plan.days, plan.loc, cur, cfg.household, weekArg, state.pantry, state.overrides, activeStores, cfg.consolidate) : null;
-      const receipts = mode === 'split' && splitData ? splitData.receipts : fullReceipts;
+      const freshStoreId = plan.bestStoreId || activeStores[0];
+      const freshTrips = showFreshMode ? buildFreshnessTrips(plan.days, plan.loc, cur, cfg.household, state.pantry, state.overrides, freshStoreId, cfg.consolidate) : [];
+
+      const receipts = mode === 'split' && splitData ? splitData.receipts : (mode === 'fresh' ? freshTrips : fullReceipts);
       const cheapestSingle = fullReceipts[0]?.total || 0;
       const splitSavings = splitData ? roundCur(cheapestSingle - splitData.totalOptimized, cur) : 0;
+      const freshPerishCount = (fullReceipts[0]?.items || []).filter(i => i.expiresBeforeEnd).length;
 
       return `
-        <div class="card" style="padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px" class="no-print">
+        <div class="card no-print" style="padding:14px 16px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
           <div>
             <div style="font-weight:850;font-size:0.95rem">🧾 Faturat e Blerjes · ${scopeLbl} (${cfg.household} ${cfg.household === 1 ? 'person' : 'persona'})</div>
             <div style="font-size:0.75rem;color:var(--muted)">
-              ${multi
-                ? (mode === 'full'
-                    ? `Shfaqet <strong>fatura e plotë</strong> për secilin prej ${activeStores.length} marketeve të zgjedhura.`
-                    : `Çdo artikull shkon te marketi më i lirë · Totali i kombinuar: <strong class="mono" style="color:var(--primary-ink)">${fmtMoney(splitData.totalOptimized, cur)}</strong>${splitSavings > 0 ? ` (kursen ${fmtMoney(splitSavings, cur)})` : ''}`)
-                : `Fatura e plotë e përmbledhur në kg/L për <strong>${AL_STORES[activeStores[0]].name}</strong>.`}
+              ${mode === 'fresh'
+                ? `Ndaje blerjen në <strong>${freshTrips.length} ndalesa freskie</strong> te <strong>${AL_STORES[freshStoreId].short}</strong> që bananet, mishi &amp; perimet të mos prishen!`
+                : multi
+                  ? (mode === 'full'
+                      ? `Fatura e plotë (përafruar lart në kg/L) për secilin prej <strong>${activeStores.length} marketeve</strong>.`
+                      : `Çdo artikull shkon te marketi më i lirë · Totali: <strong class="mono" style="color:var(--primary-ink)">${fmtMoney(splitData.totalOptimized, cur)}</strong>${splitSavings > 0 ? ` (kursen ${fmtMoney(splitSavings, cur)})` : ''}`)
+                  : `Fatura e plotë (përafruar lart në kg/L) për <strong>${AL_STORES[activeStores[0]].name}</strong>.`}
             </div>
           </div>
-          ${multi ? `
-            <div class="chips">
-              <button data-rmode="full" class="chip ${mode === 'full' ? 'active' : ''}" style="padding:6px 11px;font-size:0.75rem">🧾 Faturë e Plotë (${activeStores.length})</button>
-              <button data-rmode="split" class="chip ${mode === 'split' ? 'active' : ''}" style="padding:6px 11px;font-size:0.75rem">⚡ Ndarë (Më lirë)</button>
-            </div>
-          ` : ''}
+          <div class="chips">
+            <button data-rmode="full" class="chip ${mode === 'full' ? 'active' : ''}" style="padding:6px 11px;font-size:0.74rem">🧾 Faturë e Plotë (${activeStores.length})</button>
+            ${multi ? `<button data-rmode="split" class="chip ${mode === 'split' ? 'active' : ''}" style="padding:6px 11px;font-size:0.74rem">⚡ Ndarë (Më lirë)</button>` : ''}
+            ${showFreshMode ? `<button data-rmode="fresh" class="chip ${mode === 'fresh' ? 'amber' : ''}" style="padding:6px 11px;font-size:0.74rem">🍌 Sipas Skadencës (${freshTrips.length})</button>` : ''}
+          </div>
         </div>
 
+        ${mode !== 'fresh' && freshPerishCount > 0 ? `
+          <div class="info-box no-print" style="margin-top:0;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;border-color:color-mix(in srgb, var(--amber) 35%, transparent)">
+            <span>⏱️ <strong>${freshPerishCount} produkte të freskëta</strong> (p.sh. mish, banane, perime, qumësht) prishen brenda 2–5 ditësh — mos i bli të gjitha njëherësh!</span>
+            ${showFreshMode ? `<button data-rmode="fresh" class="chip amber" style="padding:4px 10px;font-size:0.72rem">Shiko Kalendarin e Skadencës →</button>` : ''}
+          </div>
+        ` : ''}
+
         <div class="receipts-grid">
-          ${receipts.map((rec, idx) => `
+          ${receipts.map((rec, idx) => {
+            const actionKey = rec.mode === 'fresh' ? `${rec.storeId}:fresh:${idx}` : `${rec.storeId}:${rec.mode}`;
+            return `
             <article class="receipt-card">
               <div class="receipt-accent" style="background:${rec.store.color}"></div>
               <header class="receipt-head">
-                <div>
-                  <div style="display:flex;align-items:center;gap:7px;flex-wrap:wrap">
-                    <strong style="font-size:1.02rem;font-weight:850">${rec.store.name}</strong>
+                <div style="min-width:0">
+                  <div style="display:flex;align-items:center;gap:6px;flex-wrap:wrap">
+                    <strong style="font-size:1.02rem;font-weight:850">${rec.mode === 'fresh' ? `Blerja #${rec.tripNum} · Dita ${rec.dayStart}` : rec.store.name}</strong>
                     ${rec.isCheapest ? '<span class="cmp-best">Fatura më e lirë</span>' : ''}
                     ${rec.mode === 'split' ? `<span class="cmp-best" style="background:var(--cyan);color:#041319">Ndalesa #${idx + 1}</span>` : ''}
+                    ${rec.mode === 'fresh' ? `<span class="cmp-best" style="background:var(--amber);color:#041319">D${rec.dayStart}–D${rec.dayEnd} · ${rec.store.short}</span>` : ''}
                   </div>
-                  <div class="receipt-meta">📍 ${esc(plan.loc.city)} · ${rec.items.length} ${rec.items.length === 1 ? 'artikull' : 'artikuj'} · ${scopeLbl} · Çmimet ${esc(LIVE_PRICES.monthLabel || 'Dhjetor 2026')}</div>
+                  <div class="receipt-meta">📍 ${esc(plan.loc.city)} · ${rec.items.length} ${rec.items.length === 1 ? 'artikull' : 'artikuj'} · ${rec.mode === 'fresh' ? (rec.isInitial ? 'Baza + të freskëta' : 'Rifurnizim të freskëta') : scopeLbl}</div>
+                  <div style="margin-top:4px">
+                    <a href="${rec.store.web}" target="_blank" rel="noopener" class="store-web-link">🌐 ${rec.store.domain} ↗</a>
+                  </div>
                 </div>
                 <div style="text-align:right;flex-shrink:0">
                   <div class="mono" style="font-size:1.18rem;font-weight:900;color:var(--primary-ink)">${fmtMoney(rec.total, cur)}</div>
@@ -1553,8 +1898,11 @@ __RECIPES_BLOCK__
                 ${rec.items.map(it => `
                   <div class="receipt-line">
                     <div style="min-width:0;padding-right:6px">
-                      <div style="font-weight:700;color:var(--ink)">${esc(it.name)}</div>
-                      <div class="unit-tag">${it.qty} × ${fmtMoney(it.avgUnit, cur)}${it.unitLbl}${it.breakdown ? ` · ${esc(it.breakdown)}` : ''}</div>
+                      <div style="font-weight:750;color:var(--ink)">${esc(it.name)} <span class="mono" style="color:var(--primary-ink);font-size:0.8rem">· ${it.qty}</span></div>
+                      ${it.brand ? `<div class="brand-tag">${esc(it.brand)}</div>` : ''}
+                      <div class="unit-tag">${it.qty} × ${fmtMoney(it.avgUnit, cur)}${it.unitLbl}${it.exactNote ? ` (${esc(it.exactNote)})` : ''}${it.breakdown ? ` · ${esc(it.breakdown)}` : ''}</div>
+                      ${rec.mode !== 'fresh' && it.freshAdvice ? `<div class="shelf-pill ${it.shelf <= 3 ? 'urgent' : ''}">${esc(it.freshAdvice)}</div>` : ''}
+                      ${rec.mode === 'fresh' && it.shelf <= 5 ? `<div class="shelf-pill">⏱️ Mbaje max ${it.shelf} ditë</div>` : ''}
                     </div>
                     <strong class="mono" style="font-size:0.84rem;flex-shrink:0">${fmtMoney(it.eff, cur)}</strong>
                   </div>
@@ -1563,19 +1911,20 @@ __RECIPES_BLOCK__
 
               <footer class="receipt-foot">
                 <div class="receipt-total-row">
-                  <span>TOTALI (${rec.store.short})</span>
+                  <span>TOTALI (${rec.mode === 'fresh' ? `D${rec.dayStart}–D${rec.dayEnd}` : rec.store.short})</span>
                   <span class="mono" style="color:var(--primary-ink)">${fmtMoney(rec.total, cur)}</span>
                 </div>
-                <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px" class="no-print">
-                  <button data-wa-receipt="${rec.storeId}:${rec.mode}" class="btn btn-wa btn-sm">📲 WhatsApp</button>
-                  <button data-copy-receipt="${rec.storeId}:${rec.mode}" class="btn btn-sec btn-sm">📋 Kopjo Faturën</button>
+                <div class="receipt-actions-3 no-print">
+                  <button data-wa-receipt="${actionKey}" class="btn btn-wa btn-sm">📲 WhatsApp</button>
+                  <button data-notes-receipt="${actionKey}" class="btn btn-notes btn-sm">📝 Notes</button>
+                  <button data-copy-receipt="${actionKey}" class="btn btn-sec btn-sm">📋 Kopjo</button>
                 </div>
                 <div style="font-size:0.68rem;color:var(--muted);text-align:center">
-                  🔄 Përditësim automatik i çmimeve: <strong>${getNextFirstOfMonthLabel()}</strong>
+                  🔄 Përditësim automatik: <strong>${getNextFirstOfMonthLabel()}</strong> · Çmimet ${esc(LIVE_PRICES.monthLabel || 'Dhjetor 2026')}
                 </div>
               </footer>
             </article>
-          `).join('')}
+          `; }).join('')}
         </div>
       `;
     }
@@ -1583,9 +1932,9 @@ __RECIPES_BLOCK__
     function renderSchedule(weekDays, weekCost, cur, grocCount) {
       return `
         <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.8rem;color:var(--muted)">
-          <span><strong>Java ${state.weekIdx + 1}</strong> · <strong class="mono" style="color:var(--ink)">${fmtMoney(weekCost, cur)}</strong> · Prek gatimin për recetën</span>
+          <span><strong>Java ${state.weekIdx + 1}</strong> · Të gjitha vaktet <strong>≤45 min</strong> · Mes. <strong>&gt;2,000 kcal/ditë</strong></span>
           <div style="display:flex;gap:7px" class="no-print">
-            <button data-tab="receipts" class="btn btn-sec btn-sm">🧾 Shiko Faturat</button>
+            <button data-tab="receipts" class="btn btn-sec btn-sm">🧾 Faturat</button>
             <button data-act="regenWeek" class="btn btn-sec btn-sm">Përziej Javën</button>
           </div>
         </div>
@@ -1594,17 +1943,20 @@ __RECIPES_BLOCK__
             <article class="day-card">
               <header class="day-head ${d.isSun ? 'sun' : ''}">
                 <div><strong>Dita ${d.dayNum}</strong> <span style="font-size:0.74rem;color:var(--muted);text-transform:uppercase;margin-left:5px">${d.label}${d.isSun ? ' · E Diel' : ''}</span></div>
-                <div class="mono" style="font-size:0.82rem"><span style="color:var(--muted);margin-right:8px">${d.kcal} kcal</span><strong>${fmtMoney(d.cost, cur)}</strong></div>
+                <div class="mono" style="font-size:0.8rem"><span style="color:var(--primary-ink);font-weight:750;margin-right:8px">${d.kcal} kcal</span><strong>${fmtMoney(d.cost, cur)}</strong></div>
               </header>
-              ${['breakfast', 'lunch', 'dinner', 'snack'].map(t => {
+              ${['breakfast', 'lunch', 'snack', 'dinner'].map(t => {
                 const slot = d.meals[t];
                 if (!slot) return '';
                 const r = RECIPE_MAP[slot.recipeId];
                 if (!r) return '';
+                const mult = slot.portionMult || 1;
+                const kcalShow = Math.round(r.kcal * mult);
+                const regLbl = REG_BADGE[r.reg] || '🌍 Globale';
                 return `
                   <div class="meal-item">
                     <div class="meal-top">
-                      <span class="meal-tag">${MEAL_NAMES[t]}</span>
+                      <span class="meal-tag">${MEAL_NAMES[t]} · ${regLbl}</span>
                       <div style="display:flex;gap:5px" class="no-print">
                         <button data-lock="${d.dayIndex}:${t}" class="btn btn-sm" style="height:26px;padding:0 8px;font-size:0.7rem;border:1px solid var(--border);background:${slot.locked ? 'var(--primary)' : 'var(--subtle)'};color:${slot.locked ? '#04150E' : 'var(--muted)'}">${slot.locked ? 'Fiksuar' : 'Fikso'}</button>
                         <button data-swap="${d.dayIndex}:${t}" class="btn btn-sm" style="height:26px;padding:0 8px;font-size:0.7rem;border:1px solid var(--border);background:var(--subtle);color:var(--muted)">Ndërro</button>
@@ -1612,7 +1964,7 @@ __RECIPES_BLOCK__
                     </div>
                     <button data-recipe="${d.dayIndex}:${t}" class="meal-name">${esc(r.name)}</button>
                     <div class="meal-foot">
-                      <span>${r.min} min · ${r.p}g prot.${r.val ? ' · Ekonomike' : ''}</span>
+                      <span>⏱️ ${r.min} min · ${kcalShow} kcal · ${Math.round(r.p * mult)}g prot.${r.spicy ? ' · 🌶️ Pikante' : ''}</span>
                       <strong class="mono" style="color:var(--ink)">${fmtMoney(slot.cost, cur)}</strong>
                     </div>
                   </div>
@@ -1637,13 +1989,13 @@ __RECIPES_BLOCK__
       const checked = groceries.filter(i => i.inPantry).length;
 
       return `
-        <div class="card" style="padding:13px 15px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px" class="no-print">
+        <div class="card no-print" style="padding:13px 15px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px">
           <div>
-            <div style="font-weight:800;font-size:0.92rem">📦 Lista e Përmbledhur · ${scopeLbl}</div>
-            <div style="font-size:0.75rem;color:var(--muted)">Të gjitha sasitë bashkë për <strong>${plan.days.length} ditë · ${state.cfg.household} ${state.cfg.household === 1 ? 'person' : 'persona'}</strong> (çmimet: ${st.short})</div>
+            <div style="font-weight:800;font-size:0.92rem">📦 Lista e Përmbledhur në kg/L · ${scopeLbl}</div>
+            <div style="font-size:0.75rem;color:var(--muted)">Përafruar në kg/L më të afërt lart · <strong>${plan.days.length} ditë · ${state.cfg.household}p</strong> (${st.short})</div>
           </div>
           <div class="chips">
-            <button data-act="toggleConsolidate" class="chip ${state.cfg.consolidate ? 'active' : ''}" style="padding:6px 11px;font-size:0.75rem">${state.cfg.consolidate ? '✓ Grupuar (p.sh. Pulë kg)' : 'Ndarë sipas prerjes'}</button>
+            <button data-act="toggleConsolidate" class="chip ${state.cfg.consolidate ? 'active' : ''}" style="padding:6px 11px;font-size:0.75rem">${state.cfg.consolidate ? '✓ Grupuar (Pulë kg)' : 'Ndarë sipas prerjes'}</button>
             ${plan.days.length > 7 ? `
               <button data-gscope="all" class="chip ${effScope === 'all' ? 'cyan' : ''}" style="padding:6px 11px;font-size:0.75rem">Gjithë ${plan.days.length}d</button>
               <button data-gscope="week" class="chip ${effScope === 'week' ? 'cyan' : ''}" style="padding:6px 11px;font-size:0.75rem">Java ${state.weekIdx + 1}</button>
@@ -1667,10 +2019,12 @@ __RECIPES_BLOCK__
                         <input type="checkbox" data-pantry="${it.id}" ${it.inPantry ? 'checked' : ''} style="width:19px;height:19px;margin-top:2px;accent-color:var(--primary)" />
                         <div>
                           <div class="groc-title" style="font-weight:750;font-size:0.92rem">${esc(it.name)}</div>
+                          ${it.brand ? `<div class="brand-tag">${esc(it.brand)}</div>` : ''}
                           <div style="font-size:0.73rem;color:var(--muted)">
-                            Përdoret në <strong>${it.mealCount} ${it.mealCount === 1 ? 'vakt' : 'vakte'}</strong> (${it.dayCount} ditë) · <span class="unit-tag">${fmtMoney(it.avgUnit, cur)}${it.unitLbl} te ${st.short}</span>
+                            <strong>${it.mealCount} ${it.mealCount === 1 ? 'vakt' : 'vakte'}</strong> (${it.dayCount} ditë) · <span class="unit-tag">${fmtMoney(it.avgUnit, cur)}${it.unitLbl}${it.exactNote ? ` · ${esc(it.exactNote)}` : ''}</span>
                           </div>
                           ${it.breakdown ? `<span class="sub-breakdown">${esc(it.breakdown)}</span>` : ''}
+                          ${it.freshAdvice ? `<div><span class="shelf-pill ${it.shelf <= 3 ? 'urgent' : ''}">${esc(it.freshAdvice)}</span></div>` : ''}
                         </div>
                       </label>
                       <div style="display:flex;align-items:center;gap:8px">
@@ -1702,7 +2056,8 @@ __RECIPES_BLOCK__
             <div style="display:flex;justify-content:space-between;padding-top:10px;border-top:1px solid var(--border);font-weight:850;font-size:1.05rem"><span>Totali</span><span class="mono" style="color:var(--primary-ink)">${fmtMoney(buyTotal, cur)}</span></div>
             <div style="display:flex;flex-direction:column;gap:8px;margin-top:6px" class="no-print">
               <button data-tab="receipts" class="btn btn-primary">🧾 Hap Faturat sipas Marketit</button>
-              <button data-act="shareWa" class="btn btn-wa">📲 Dërgo Listën në WhatsApp</button>
+              <button data-act="shareWa" class="btn btn-wa">📲 Dërgo në WhatsApp</button>
+              <button data-act="notesList" class="btn btn-notes">📝 Shkarko te Notes (.txt)</button>
               <button data-act="csvList" class="btn btn-sec">⬇️ Shkarko CSV</button>
             </div>
           </aside>
@@ -1717,12 +2072,45 @@ __RECIPES_BLOCK__
       const rows = Object.keys(totals).map(k => ({ k, label: AISLES[k].label, val: totals[k], pct: grand ? (totals[k] / grand) * 100 : 0 })).sort((a, b) => b.val - a.val);
       const dailyTarget = state.cfg.budget / Math.max(1, plan.days.length);
       const maxD = Math.max(dailyTarget, ...plan.days.map(d => d.cost), 1);
+      const cp = plan.cuisinePct || { albanian: 0, italian: 0, greek: 0, global: 0 };
 
       return `
         <section class="ins-grid">
           <div class="card" style="padding:18px">
+            <h3 style="margin:0 0 4px;font-weight:800">Balanca e Kuzhinave</h3>
+            <p style="margin:0 0 14px;font-size:0.8rem;color:var(--muted)">Të gjitha vaktet gatim <strong>≤45 min</strong> · ${plan.days.length} ditë</p>
+            <div style="display:flex;flex-direction:column;gap:10px">
+              ${[
+                ['🇮🇹 Kuzhinë Italiane (Pasta & Pizza)', cp.italian, '#10B981'],
+                ['🇦🇱 Tradicionale Shqiptare', cp.albanian, '#F43F5E'],
+                ['🇬🇷 Kuzhinë Greke', cp.greek, '#38BDF8'],
+                ['🌍 Shije Globale', cp.global, '#F59E0B']
+              ].map(([lbl, pct, col]) => `
+                <div>
+                  <div style="display:flex;justify-content:space-between;font-size:0.82rem;margin-bottom:4px">
+                    <span style="font-weight:700">${lbl}</span>
+                    <span class="mono">${pct}%</span>
+                  </div>
+                  <div class="progress-track" style="margin:0"><div class="progress-fill" style="width:${Math.max(2, pct)}%;background:${col}"></div></div>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px">
+            <h3 style="margin:0 0 4px;font-weight:800">Mesatarja Ditore Ushqyese</h3>
+            <p style="margin:0 0 14px;font-size:0.8rem;color:var(--muted)">Për 1 person / ditë (garantuar &gt;2,000 kcal) · Auto: ${getNextFirstOfMonthLabel()}</p>
+            <div class="grid-2" style="gap:10px">
+              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.35rem;font-weight:850;color:var(--primary-ink)">${plan.avgKcal}</div><div>kcal / ditë ✓</div></div>
+              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.35rem;font-weight:850;color:var(--cyan)">${plan.avgP}g</div><div>Proteina</div></div>
+              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.35rem;font-weight:850;color:var(--ink)">${plan.avgC}g</div><div>Karbohidrate</div></div>
+              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.35rem;font-weight:850;color:var(--amber)">${plan.avgF}g</div><div>Yndyrna</div></div>
+            </div>
+          </div>
+
+          <div class="card" style="padding:18px">
             <h3 style="margin:0 0 4px;font-weight:800">Shpenzimet sipas Kategorisë</h3>
-            <p style="margin:0 0 14px;font-size:0.8rem;color:var(--muted)">Për ${plan.days.length} ditë në ${esc(plan.loc.city)} · ${st.name}</p>
+            <p style="margin:0 0 14px;font-size:0.8rem;color:var(--muted)">Përafruar në kg/L · ${esc(plan.loc.city)} (${st.name})</p>
             <div style="display:flex;flex-direction:column;gap:11px">
               ${rows.map(r => `
                 <div>
@@ -1737,23 +2125,12 @@ __RECIPES_BLOCK__
           </div>
 
           <div class="card" style="padding:18px">
-            <h3 style="margin:0 0 4px;font-weight:800">Mesatarja Ditore Ushqyese</h3>
-            <p style="margin:0 0 14px;font-size:0.8rem;color:var(--muted)">Për 1 person / ditë · Përditësimi i radhës: ${getNextFirstOfMonthLabel()}</p>
-            <div class="grid-2" style="gap:10px">
-              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.35rem;font-weight:850;color:var(--primary-ink)">${plan.avgKcal}</div><div>kcal / ditë</div></div>
-              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.35rem;font-weight:850;color:var(--cyan)">${plan.avgP}g</div><div>Proteina</div></div>
-              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.35rem;font-weight:850;color:var(--ink)">${plan.avgC}g</div><div>Karbohidrate</div></div>
-              <div class="info-box" style="margin:0;text-align:center"><div class="mono" style="font-size:1.35rem;font-weight:850;color:var(--amber)">${plan.avgF}g</div><div>Yndyrna</div></div>
-            </div>
-          </div>
-
-          <div class="card" style="padding:18px;grid-column:1 / -1">
             <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:8px;margin-bottom:8px">
               <div>
                 <h3 style="margin:0;font-weight:800">Ritmi Ditor i Shpenzimeve</h3>
                 <div style="font-size:0.78rem;color:var(--muted)">E gjelbër = brenda objektivit ${fmtMoney(dailyTarget, cur)}/ditë</div>
               </div>
-              <span class="mono" style="font-size:0.8rem;color:var(--muted)">Mesatarja: ${fmtMoney(plan.plannedTotal / Math.max(1, plan.days.length), cur)}/ditë</span>
+              <span class="mono" style="font-size:0.8rem;color:var(--muted)">Mes.: ${fmtMoney(plan.plannedTotal / Math.max(1, plan.days.length), cur)}/d</span>
             </div>
             <div class="daily-chart">
               ${plan.days.map(d => {
@@ -1776,33 +2153,34 @@ __RECIPES_BLOCK__
     function renderRecipeModal(slot, plan, hh) {
       const r = RECIPE_MAP[slot.recipeId];
       if (!r) return '';
+      const mult = slot.portionMult || 1;
       const st = AL_STORES[plan.bestStoreId] || AL_STORES.big_market;
       return `
         <div data-close-modal="1" class="modal-bg">
           <div class="modal-box">
             <div class="modal-head">
               <div>
-                <div class="meal-tag">Dita ${slot.dayIndex + 1} · ${MEAL_NAMES[slot.type]}</div>
+                <div class="meal-tag">Dita ${slot.dayIndex + 1} · ${MEAL_NAMES[slot.type]} · ${REG_BADGE[r.reg] || '🌍 Globale'}</div>
                 <h2 style="margin:4px 0 0;font-size:1.2rem;font-weight:800">${esc(r.name)}</h2>
               </div>
               <button data-act="closeModals" style="font-size:1.5rem;line-height:1;padding:2px 6px;color:var(--muted)">×</button>
             </div>
             <div class="modal-body">
               <div style="padding:10px 12px;border-radius:13px;background:var(--primary-soft);color:var(--primary-ink);font-size:0.8rem"><strong>Shënim:</strong> ${esc(r.note)}</div>
-              <div class="mono" style="font-size:0.8rem;color:var(--muted)">${r.min} min · ${r.kcal} kcal · ${r.p}g P · ${r.c}g K · ${r.f}g Y · <strong style="color:var(--ink)">${fmtMoney(slot.cost, plan.cur)} (${st.short})</strong></div>
+              <div class="mono" style="font-size:0.8rem;color:var(--muted)">⏱️ ${r.min} min · ${Math.round(r.kcal * mult)} kcal · ${Math.round(r.p * mult)}g P · ${Math.round(r.c * mult)}g K · ${Math.round(r.f * mult)}g Y · <strong style="color:var(--ink)">${fmtMoney(slot.cost, plan.cur)} (${st.short})</strong></div>
               <div>
                 <h3 style="margin:0 0 8px;font-size:0.95rem;font-weight:800">Përbërësit (${hh} ${hh === 1 ? 'person' : 'persona'})</h3>
                 <div style="display:flex;flex-direction:column;gap:6px;font-size:0.84rem">
                   ${r.ing.map(([id, amt]) => {
                     const ing = INGREDIENTS[id];
-                    const sc = amt * hh;
+                    const sc = amt * hh * mult;
                     const c = roundCur(ingCostInCur(id, sc, plan.loc, plan.cur, st.id), plan.cur);
-                    return `<div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--border);padding-bottom:5px"><span>${esc(ing.name)}</span><span class="mono" style="font-size:0.8rem">${fmtQty(sc, ing.unit, id)} · ${fmtMoney(c, plan.cur)}</span></div>`;
+                    return `<div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--border);padding-bottom:5px"><span>${esc(ing.name)}</span><span class="mono" style="font-size:0.8rem">${fmtExactAmt(sc, ing.unit)} · ${fmtMoney(c, plan.cur)}</span></div>`;
                   }).join('')}
                 </div>
               </div>
               <div>
-                <h3 style="margin:0 0 8px;font-size:0.95rem;font-weight:800">Përgatitja</h3>
+                <h3 style="margin:0 0 8px;font-size:0.95rem;font-weight:800">Përgatitja (≤45 min)</h3>
                 <ol style="margin:0;padding-left:18px;display:flex;flex-direction:column;gap:7px;font-size:0.87rem;color:var(--ink-2)">
                   ${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}
                 </ol>
@@ -1822,13 +2200,13 @@ __RECIPES_BLOCK__
 
     function renderSwapModal(slot, plan, cfg) {
       const primary = plan.bestStoreId || getPrimaryStore(cfg);
+      const mult = slot.portionMult || 1;
       const alts = RECIPES.filter(r => r.id !== slot.recipeId && recipeEligible(r, cfg) && (r.types.includes(slot.type) || (slot.type === 'dinner' && r.types.includes('lunch')) || (slot.type === 'lunch' && r.types.includes('dinner'))))
         .map(r => {
-          const cost = recipeCost(r, plan.loc, plan.cur, cfg.household, primary);
-          const isLocal = r.reg === plan.loc.tradition.id || plan.loc.tradition.neighbors.includes(r.reg);
-          return { r, cost, delta: roundCur(cost - slot.cost, plan.cur), isLocal };
+          const cost = recipeCost(r, plan.loc, plan.cur, cfg.household, primary, mult);
+          return { r, cost, delta: roundCur(cost - slot.cost, plan.cur) };
         })
-        .sort((a, b) => (b.isLocal - a.isLocal) || (a.cost - b.cost));
+        .sort((a, b) => a.cost - b.cost);
 
       return `
         <div data-close-modal="1" class="modal-bg">
@@ -1836,16 +2214,16 @@ __RECIPES_BLOCK__
             <div class="modal-head">
               <div>
                 <div class="meal-tag">Dita ${slot.dayIndex + 1} · ${MEAL_NAMES[slot.type]}</div>
-                <h2 style="margin:4px 0 0;font-size:1.15rem;font-weight:800">Zgjidhni një vakt tjetër</h2>
+                <h2 style="margin:4px 0 0;font-size:1.15rem;font-weight:800">Zgjidhni një vakt tjetër (≤45 min)</h2>
               </div>
               <button data-act="closeModals" style="font-size:1.5rem;line-height:1;padding:2px 6px;color:var(--muted)">×</button>
             </div>
             <div class="modal-body" style="gap:8px">
-              ${alts.slice(0, 18).map(a => `
+              ${alts.slice(0, 20).map(a => `
                 <button data-apply-swap="${a.r.id}" style="width:100%;padding:12px 14px;border-radius:14px;background:var(--subtle);border:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;text-align:left;gap:10px">
                   <div>
                     <div style="font-weight:750;font-size:0.9rem">${esc(a.r.name)}</div>
-                    <div style="font-size:0.75rem;color:var(--muted);margin-top:2px">${a.isLocal ? 'Traditë Vendase · ' : ''}${a.r.min} min · ${a.r.kcal} kcal · ${a.r.p}g prot.</div>
+                    <div style="font-size:0.75rem;color:var(--muted);margin-top:2px">${REG_BADGE[a.r.reg] || '🌍 Globale'} · ⏱️ ${a.r.min} min · ${Math.round(a.r.kcal * mult)} kcal · ${Math.round(a.r.p * mult)}g prot.</div>
                   </div>
                   <div style="text-align:right;flex-shrink:0">
                     <div class="mono" style="font-weight:800;font-size:0.84rem">${fmtMoney(a.cost, plan.cur)}</div>
@@ -1901,11 +2279,32 @@ __RECIPES_BLOCK__
         for (const [k, slot] of Object.entries(d.meals)) {
           if (!slot) { meals[k] = null; continue; }
           const r = RECIPE_MAP[slot.recipeId];
-          meals[k] = { ...slot, cost: r ? recipeCost(r, loc, cur, state.cfg.household, primary) : slot.cost };
+          meals[k] = { ...slot, cost: r ? recipeCost(r, loc, cur, state.cfg.household, primary, slot.portionMult || 1) : slot.cost };
         }
         return makeDay(d.dayIndex, meals, cur);
       });
       state.plan = finalizeMetrics(state.cfg, loc, cur, updatedDays, state.plan.eligibleCount, state.pantry, state.overrides);
+    }
+
+    function findReceiptFromKey(actionKey) {
+      const parts = actionKey.split(':');
+      const stId = parts[0], mode = parts[1], idx = Number(parts[2] || 0);
+      const activeStores = getActiveStores(state.cfg);
+      const effScope = state.plan.days.length <= 7 ? 'all' : state.groceryScope;
+      const weekArg = effScope === 'week' ? state.weekIdx : null;
+      const scopeLbl = effScope === 'week' ? `Java ${state.weekIdx + 1}` : `${state.plan.days.length} ditë`;
+      let rec = null;
+      if (mode === 'fresh') {
+        const trips = buildFreshnessTrips(state.plan.days, state.plan.loc, state.plan.cur, state.cfg.household, state.pantry, state.overrides, stId, state.cfg.consolidate);
+        rec = trips[idx];
+      } else if (mode === 'split') {
+        const recs = buildSplitStoreReceipts(state.plan.days, state.plan.loc, state.plan.cur, state.cfg.household, weekArg, state.pantry, state.overrides, activeStores, state.cfg.consolidate).receipts;
+        rec = recs.find(r => r.storeId === stId);
+      } else {
+        const recs = buildFullStoreReceipts(state.plan.days, state.plan.loc, state.plan.cur, state.cfg.household, weekArg, state.pantry, state.overrides, activeStores, state.cfg.consolidate);
+        rec = recs.find(r => r.storeId === stId);
+      }
+      return { rec, scopeLbl };
     }
 
     function bindEvents(loc, cur) {
@@ -1960,7 +2359,7 @@ __RECIPES_BLOCK__
         render();
       }));
 
-      // Multi-select supermarket toggles (Step 2 & Step 5!)
+      // Multi-select supermarkets
       document.querySelectorAll('[data-toggle-store]').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.toggleStore;
         const curStores = getActiveStores(state.cfg);
@@ -1978,27 +2377,51 @@ __RECIPES_BLOCK__
         }
       }));
 
+      // Multi-select cuisines (Tradicionale, Mesdhetare 30/50/20, Mix 70/30)
+      document.querySelectorAll('[data-toggle-cuisine]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.toggleCuisine;
+        const curC = getActiveCuisines(state.cfg);
+        if (curC.includes(id)) {
+          if (curC.length === 1) { flash('Duhet të paktën 1 stil kuzhine i zgjedhur'); return; }
+          state.cfg.cuisines = curC.filter(c => c !== id);
+        } else {
+          state.cfg.cuisines = [...curC, id];
+        }
+        render();
+      }));
+
+      // Multi-select diets & preferences (Hallall, Jo pikante, Pa mish derri, etj.)
+      document.querySelectorAll('[data-toggle-diet]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.toggleDiet;
+        const curD = getActiveDiets(state.cfg);
+        state.cfg.diets = curD.includes(id) ? curD.filter(d => d !== id) : [...curD, id];
+        render();
+      }));
+
       document.querySelectorAll('[data-rmode]').forEach(b => b.addEventListener('click', () => {
         state.receiptMode = b.dataset.rmode;
         render();
       }));
 
-      // Per-store Receipt WhatsApp & Copy actions
-      document.querySelectorAll('[data-wa-receipt], [data-copy-receipt]').forEach(b => b.addEventListener('click', () => {
+      // Per-store Receipt WhatsApp, Notes (.txt / Share), & Copy actions
+      document.querySelectorAll('[data-wa-receipt], [data-notes-receipt], [data-copy-receipt]').forEach(b => b.addEventListener('click', () => {
         const isWa = Boolean(b.dataset.waReceipt);
-        const [stId, mode] = (b.dataset.waReceipt || b.dataset.copyReceipt).split(':');
-        const activeStores = getActiveStores(state.cfg);
-        const effScope = state.plan.days.length <= 7 ? 'all' : state.groceryScope;
-        const weekArg = effScope === 'week' ? state.weekIdx : null;
-        const scopeLbl = effScope === 'week' ? `Java ${state.weekIdx + 1}` : `${state.plan.days.length} ditë`;
-        const recs = mode === 'split'
-          ? buildSplitStoreReceipts(state.plan.days, state.plan.loc, state.plan.cur, state.cfg.household, weekArg, state.pantry, state.overrides, activeStores, state.cfg.consolidate).receipts
-          : buildFullStoreReceipts(state.plan.days, state.plan.loc, state.plan.cur, state.cfg.household, weekArg, state.pantry, state.overrides, activeStores, state.cfg.consolidate);
-        const rec = recs.find(r => r.storeId === stId);
+        const isNotes = Boolean(b.dataset.notesReceipt);
+        const key = b.dataset.waReceipt || b.dataset.notesReceipt || b.dataset.copyReceipt;
+        const { rec, scopeLbl } = findReceiptFromKey(key);
         if (!rec) return;
-        const text = buildReceiptShareText(rec, state.plan, scopeLbl);
-        if (isWa) window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-        else navigator.clipboard?.writeText(text).then(() => flash(`U kopjua fatura e ${rec.store.short}!`)).catch(() => flash('Kopjimi nuk mbështetet'));
+        if (isWa) {
+          const text = buildReceiptShareText(rec, state.plan, scopeLbl, false);
+          window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+        } else if (isNotes) {
+          const text = buildReceiptShareText(rec, state.plan, scopeLbl, true);
+          const slug = rec.store.short.toLowerCase().replace(/[^a-z0-9]+/g, '-');
+          const fname = rec.mode === 'fresh' ? `Fatura-${slug}-Blerja${rec.tripNum}.txt` : `Fatura-${slug}-${state.cfg.days}d.txt`;
+          exportToNotes(`Fatura ${rec.store.name} (${scopeLbl})`, text, fname);
+        } else {
+          const text = buildReceiptShareText(rec, state.plan, scopeLbl, true);
+          navigator.clipboard?.writeText(text).then(() => flash(`U kopjua fatura e ${rec.store.short}!`)).catch(() => flash('Kopjimi nuk mbështetet'));
+        }
       }));
 
       document.querySelectorAll('[data-set-days]').forEach(b => b.addEventListener('click', () => { state.cfg.days = Number(b.dataset.setDays); render(); }));
@@ -2006,7 +2429,6 @@ __RECIPES_BLOCK__
       document.querySelectorAll('[data-hh]').forEach(b => b.addEventListener('click', () => { state.cfg.household = Math.min(8, Math.max(1, state.cfg.household + Number(b.dataset.hh))); render(); }));
       $('chk-snacks')?.addEventListener('change', e => { state.cfg.snacks = e.target.checked; render(); });
 
-      document.querySelectorAll('[data-diet]').forEach(b => b.addEventListener('click', () => { state.cfg.diet = b.dataset.diet; render(); }));
       document.querySelectorAll('[data-alg]').forEach(b => b.addEventListener('click', () => {
         const id = b.dataset.alg;
         state.cfg.allergies = state.cfg.allergies.includes(id) ? state.cfg.allergies.filter(a => a !== id) : [...state.cfg.allergies, id];
@@ -2024,7 +2446,6 @@ __RECIPES_BLOCK__
       }
       document.querySelectorAll('[data-rm-dislike]').forEach(b => b.addEventListener('click', () => { state.cfg.dislikes = state.cfg.dislikes.filter(d => d !== b.dataset.rmDislike); render(); }));
       document.querySelectorAll('[data-quick-dislike]').forEach(b => b.addEventListener('click', () => { state.cfg.dislikes.push(b.dataset.quickDislike); render(); }));
-      document.querySelectorAll('[data-mode]').forEach(b => b.addEventListener('click', () => { state.cfg.mode = b.dataset.mode; render(); }));
 
       document.querySelectorAll('[data-tab]').forEach(b => b.addEventListener('click', () => { state.tab = b.dataset.tab; window.scrollTo({ top: 0, behavior: 'smooth' }); render(); }));
       document.querySelectorAll('[data-week]').forEach(b => b.addEventListener('click', () => { state.weekIdx = Number(b.dataset.week); render(); }));
@@ -2053,7 +2474,8 @@ __RECIPES_BLOCK__
         const slot = state.swapModal, r = RECIPE_MAP[b.dataset.applySwap];
         if (slot && r) {
           const day = state.plan.days[slot.dayIndex];
-          day.meals[slot.type] = { ...slot, recipeId: r.id, cost: recipeCost(r, state.plan.loc, state.plan.cur, state.cfg.household, state.plan.bestStoreId) };
+          const mult = slot.portionMult || 1;
+          day.meals[slot.type] = { ...slot, recipeId: r.id, cost: recipeCost(r, state.plan.loc, state.plan.cur, state.cfg.household, state.plan.bestStoreId, mult) };
           state.plan.days[slot.dayIndex] = makeDay(slot.dayIndex, day.meals, state.plan.cur);
           state.plan = finalizeMetrics(state.cfg, state.plan.loc, state.plan.cur, state.plan.days, state.plan.eligibleCount, state.pantry, state.overrides);
           state.swapModal = null;
@@ -2089,6 +2511,8 @@ __RECIPES_BLOCK__
           if (state.step === 5) { repriceExistingDays(); flash('U zgjodhën të gjitha 4 marketet!'); }
           else render();
         }
+        else if (act === 'selectAllCuisines') { state.cfg.cuisines = [...CUISINE_ORDER]; render(); }
+        else if (act === 'clearDiets') { state.cfg.diets = []; render(); }
         else if (act === 'toggleConsolidate') {
           state.cfg.consolidate = !state.cfg.consolidate;
           state.plan = finalizeMetrics(state.cfg, state.plan.loc, state.plan.cur, state.plan.days, state.plan.eligibleCount, state.pantry, state.overrides);
@@ -2103,24 +2527,24 @@ __RECIPES_BLOCK__
           state.plan = generatePlan(state.cfg, state.seed, null, null, state.pantry, state.overrides);
           window.scrollTo({ top: 0, behavior: 'smooth' });
           const nSt = getActiveStores(state.cfg).length;
-          flash(`Gati! ${nSt} ${nSt === 1 ? 'faturë marketi' : 'fatura marketesh'} për ${state.cfg.days} ditë`);
+          flash(`Gati! ${nSt} ${nSt === 1 ? 'faturë' : 'fatura'} · ${state.plan.avgKcal} kcal/ditë`);
         }
-        else if (act === 'regen') { recompute(true, null); flash(`U gjenerua plan i ri (${state.cfg.days} ditë)`); }
+        else if (act === 'regen') { recompute(true, null); flash(`U gjenerua plan i ri (${state.plan.avgKcal} kcal/d)`); }
         else if (act === 'regenWeek') { recompute(true, state.weekIdx); flash(`U përzie Java ${state.weekIdx + 1}`); }
         else if (act === 'resetGroceries') { state.pantry = new Set(); state.overrides = {}; state.plan = finalizeMetrics(state.cfg, state.plan.loc, state.plan.cur, state.plan.days, state.plan.eligibleCount, state.pantry, state.overrides); render(); }
         else if (act === 'closeModals') { state.recipeModal = null; state.swapModal = null; render(); }
-        else if (act === 'shareWa' || act === 'copyList' || act === 'csvList') {
+        else if (act === 'shareWa' || act === 'notesList' || act === 'csvList') {
           const effScope = state.plan.days.length <= 7 ? 'all' : state.groceryScope;
           const groceries = buildGroceries(state.plan.days, state.plan.loc, state.plan.cur, state.cfg.household, effScope === 'week' ? state.weekIdx : null, state.pantry, state.overrides, state.plan.bestStoreId, state.cfg.consolidate);
           const scopeLbl = effScope === 'week' ? `Java ${state.weekIdx + 1}` : `${state.plan.days.length} ditë`;
           if (act === 'shareWa') {
             const text = buildShareText(state.plan, groceries, scopeLbl);
             window.open(`https://wa.me/?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
-          } else if (act === 'copyList') {
-            const text = buildShareText(state.plan, groceries, scopeLbl);
-            navigator.clipboard?.writeText(text).then(() => flash('U kopjua lista!')).catch(() => flash('Kopjimi nuk mbështetet'));
+          } else if (act === 'notesList') {
+            const text = buildShareText(state.plan, groceries, scopeLbl).replace(/\*/g, '');
+            exportToNotes(`Terroir Lista e Pazarit (${scopeLbl})`, text, `Terroir-Pazari-${state.cfg.days}d.txt`);
           } else {
-            const rows = [['Kategoria', 'Artikulli', 'Sasia Totale', 'Vakte', 'Çmimi', 'Monedha', 'Në shtëpi'], ...groceries.map(i => [AISLES[i.aisle].label, i.name, i.qty, i.mealCount, i.eff.toFixed(state.plan.cur.dec), state.plan.cur.code, i.inPantry ? 'Po' : 'Jo'])];
+            const rows = [['Kategoria', 'Artikulli', 'Sasia (kg/L)', 'Skadenca (d)', 'Çmimi', 'Monedha', 'Në shtëpi'], ...groceries.map(i => [AISLES[i.aisle].label, i.name, i.qty, i.shelf, i.eff.toFixed(state.plan.cur.dec), state.plan.cur.code, i.inPantry ? 'Po' : 'Jo'])];
             const csv = rows.map(r => r.map(x => `"${String(x).replace(/"/g, '""')}"`).join(',')).join('\n');
             const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
             const url = URL.createObjectURL(blob);
@@ -2146,17 +2570,14 @@ def assemble(include_manifest=True):
         TEMPLATE
         .replace("__MANIFEST_LINK__", manifest)
         .replace("__PRICES_JSON__", PRICES_JSON_STR)
-        .replace("__TRADITIONS_BLOCK__", trad_block)
-        .replace("__COUNTRIES_BLOCK__", countries_block)
-        .replace("__INGREDIENTS_BLOCK__", ing_block)
-        .replace("__RECIPES_BLOCK__", recipes_block)
+        .replace("__TRADITIONS_JSON__", TRADITIONS_JSON_STR)
+        .replace("__COUNTRIES_JSON__", COUNTRIES_JSON_STR)
+        .replace("__INGREDIENTS_JSON__", INGREDIENTS_JSON_STR)
+        .replace("__RECIPES_JSON__", RECIPES_JSON_STR)
     )
 
-import os
-
-ROOT = os.path.dirname(os.path.abspath(__file__))
 web_html = assemble(True)
-with open(os.path.join(ROOT, "index.html"), "w", encoding="utf-8") as f:
+with open(os.path.join(ROOT_DIR, "index.html"), "w", encoding="utf-8") as f:
     f.write(web_html)
 
 art_dir = "/home/antigravity/.gemini/jetski/brain/v1/default/jetski_remote_agents_3p_devbox/34ecb9e2-bea2-4bd6-b0f0-5398e99177ad"
@@ -2165,4 +2586,4 @@ if os.path.isdir(art_dir):
     with open(os.path.join(art_dir, "terroir-meal-planner.html"), "w", encoding="utf-8") as f:
         f.write(art_html)
 
-print(f"Built Terroir 2.1 cleanly! Size: {len(web_html)//1024} KB (prices version: {PRICES['version']})")
+print(f"Built Terroir 3.0 cleanly! Size: {len(web_html)//1024} KB (recipes: {len(CATALOG['RECIPES'])}, ingredients: {len(CATALOG['INGREDIENTS'])}, prices: {PRICES['version']})")

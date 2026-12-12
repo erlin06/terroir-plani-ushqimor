@@ -1,0 +1,6599 @@
+{
+  "TRADITIONS": {
+    "balkan": {
+      "id": "balkan",
+      "name": "Kuzhina Shqiptare & Ballkanike",
+      "short": "Shqiptare & Ballkan",
+      "neighbors": [
+        "greek",
+        "turkish",
+        "italian"
+      ],
+      "rhythm": "Dreka është vakti kryesor — gjellë me fasule, tavë në furrë dhe sallatë fshati — e rrethuar nga byreku ose vezët në mëngjes dhe darka me kos e djathë.",
+      "tip": "Blini perimet e stinës, vezët e fshatit, gjizën dhe djathin e bardhë në pazarin e lagjes — kurseni 25–40%.",
+      "mult": {
+        "produce": 0.78,
+        "poultry": 0.88,
+        "red_meat": 0.92,
+        "seafood": 1.05,
+        "plant_protein": 0.76,
+        "dairy_eggs": 0.95,
+        "grains": 0.72,
+        "pantry": 0.88
+      }
+    },
+    "italian": {
+      "id": "italian",
+      "name": "Kuzhina Tradicionale Italiane",
+      "short": "Italiane",
+      "neighbors": [
+        "greek",
+        "iberian",
+        "french",
+        "balkan"
+      ],
+      "rhythm": "Mëngjese të shpejta, dreka me makarona, fasule ose rizoto dhe darka të lehta me supë perimesh ose fritatë.",
+      "tip": "Pazaret lokale rione ofrojnë zarzavate të freskëta me çmim shumë më të ulët se supermarketet.",
+      "mult": {
+        "produce": 0.86,
+        "poultry": 0.94,
+        "red_meat": 1.05,
+        "seafood": 1.02,
+        "plant_protein": 0.82,
+        "dairy_eggs": 0.96,
+        "grains": 0.78,
+        "pantry": 0.86
+      }
+    },
+    "greek": {
+      "id": "greek",
+      "name": "Kuzhina Greke & Mesdhetare",
+      "short": "Greke & Egje",
+      "neighbors": [
+        "balkan",
+        "turkish",
+        "italian",
+        "middle_eastern"
+      ],
+      "rhythm": "Perime me vaj ulliri, gjellë me thjerrëza e qiqra gjatë javës, mish pule në fundjavë dhe kos me mjaltë.",
+      "tip": "Tregu javor i rrugës (laiki agora) ka çmimet më të mira për domate, limona dhe barëra të freskëta.",
+      "mult": {
+        "produce": 0.76,
+        "poultry": 0.9,
+        "red_meat": 1.02,
+        "seafood": 0.98,
+        "plant_protein": 0.78,
+        "dairy_eggs": 0.94,
+        "grains": 0.78,
+        "pantry": 0.82
+      }
+    },
+    "turkish": {
+      "id": "turkish",
+      "name": "Kuzhina Turke & Anadollake",
+      "short": "Turke",
+      "neighbors": [
+        "balkan",
+        "greek",
+        "middle_eastern"
+      ],
+      "rhythm": "Mëngjese të bollshme me vezë, domate e bukë të ngrohtë, të shoqëruara nga supa me thjerrëza, pilaf dhe fasule.",
+      "tip": "Pazari javor (semt pazarı) ofron barëra, speca dhe bishtajore me çmime shumë ekonomike.",
+      "mult": {
+        "produce": 0.7,
+        "poultry": 0.82,
+        "red_meat": 1.18,
+        "seafood": 0.98,
+        "plant_protein": 0.68,
+        "dairy_eggs": 0.9,
+        "grains": 0.65,
+        "pantry": 0.82
+      }
+    },
+    "iberian": {
+      "id": "iberian",
+      "name": "Kuzhina Spanjolle & Portugeze",
+      "short": "Iberike",
+      "neighbors": [
+        "italian",
+        "french",
+        "north_african",
+        "latin_american"
+      ],
+      "rhythm": "Drekë e ngrohtë me thjerrëza ose oriz me pulë, ndërsa darkat mbeten të lehta me tortilla patatesh.",
+      "tip": "Tregjet bashkiake (mercados) janë më ekonomike për bishtajore, perime dhe peshk të freskët.",
+      "mult": {
+        "produce": 0.8,
+        "poultry": 0.86,
+        "red_meat": 0.95,
+        "seafood": 0.9,
+        "plant_protein": 0.78,
+        "dairy_eggs": 0.92,
+        "grains": 0.78,
+        "pantry": 0.84
+      }
+    },
+    "french": {
+      "id": "french",
+      "name": "Kuzhina Franceze & Alpine",
+      "short": "Franceze & Alpine",
+      "neighbors": [
+        "italian",
+        "iberian",
+        "central_east_europe",
+        "nordic_british"
+      ],
+      "rhythm": "Omëletë me erëza ose bukë e thekur në mëngjes dhe darka bistroje me thjerrëza jeshile, presh e mustardë.",
+      "tip": "Blini perimet rrënjore, preshin dhe mollët në tregjet e hapura; thjerrëzat dhe tërshëra ulin kostot.",
+      "mult": {
+        "produce": 0.95,
+        "poultry": 1.02,
+        "red_meat": 1.08,
+        "seafood": 1.05,
+        "plant_protein": 0.88,
+        "dairy_eggs": 0.92,
+        "grains": 0.86,
+        "pantry": 0.95
+      }
+    },
+    "central_east_europe": {
+      "id": "central_east_europe",
+      "name": "Evropa Qendrore & Lindore",
+      "short": "Evropa Qendrore",
+      "neighbors": [
+        "balkan",
+        "nordic_british",
+        "french"
+      ],
+      "rhythm": "Supa të ngrohta në drekë (patate, borsht), pulë me spec të kuq dhe bukë integrale me gjizë në mëngjes.",
+      "tip": "Supermarketet discount dhe tregjet lokale ofrojnë vlerë të shkëlqyer për patate, lakër dhe bulmet.",
+      "mult": {
+        "produce": 0.82,
+        "poultry": 0.84,
+        "red_meat": 0.92,
+        "seafood": 1.08,
+        "plant_protein": 0.8,
+        "dairy_eggs": 0.82,
+        "grains": 0.76,
+        "pantry": 0.88
+      }
+    },
+    "nordic_british": {
+      "id": "nordic_british",
+      "name": "Kuzhina Britanike & Nordike",
+      "short": "Britanike & Nordike",
+      "neighbors": [
+        "central_east_europe",
+        "french",
+        "north_american"
+      ],
+      "rhythm": "Tërshërë e ngrohtë në mëngjes, dreka praktike dhe darka me salmon me kopër ose tavë thjerrëzash.",
+      "tip": "Tërshëra, bishtajoret dhe perimet rrënjore ulin faturën javore ndjeshëm.",
+      "mult": {
+        "produce": 0.98,
+        "poultry": 0.92,
+        "red_meat": 1.04,
+        "seafood": 0.94,
+        "plant_protein": 0.86,
+        "dairy_eggs": 0.88,
+        "grains": 0.82,
+        "pantry": 0.94
+      }
+    },
+    "north_american": {
+      "id": "north_american",
+      "name": "Kuzhina e Amerikës së Veriut",
+      "short": "Amerikane",
+      "neighbors": [
+        "latin_american",
+        "nordic_british",
+        "italian"
+      ],
+      "rhythm": "Mëngjese të shpejta me proteina, tasa me drithëra në drekë dhe tava furre ose chili në darkë.",
+      "tip": "Kofshët e pulës, fasulet e thata dhe tërshëra kursejnë 25–35% në supermarket.",
+      "mult": {
+        "produce": 1,
+        "poultry": 0.96,
+        "red_meat": 1.02,
+        "seafood": 1.06,
+        "plant_protein": 0.88,
+        "dairy_eggs": 0.94,
+        "grains": 0.9,
+        "pantry": 0.94
+      }
+    },
+    "latin_american": {
+      "id": "latin_american",
+      "name": "Kuzhina Latine & Meksikane",
+      "short": "Latine",
+      "neighbors": [
+        "iberian",
+        "north_american"
+      ],
+      "rhythm": "Vezë me tortilla misri në mëngjes, drekë me fasule të zeza e oriz dhe darka me tako.",
+      "tip": "Tregjet lokale ofrojnë tortilla të freskëta dhe fasule me çmim minimal.",
+      "mult": {
+        "produce": 0.72,
+        "poultry": 0.78,
+        "red_meat": 0.92,
+        "seafood": 0.98,
+        "plant_protein": 0.65,
+        "dairy_eggs": 0.9,
+        "grains": 0.68,
+        "pantry": 0.82
+      }
+    },
+    "middle_eastern": {
+      "id": "middle_eastern",
+      "name": "Kuzhina e Lindjes së Mesme",
+      "short": "Lindja e Mesme",
+      "neighbors": [
+        "turkish",
+        "north_african",
+        "greek",
+        "south_asian"
+      ],
+      "rhythm": "Mëngjese me shakshuka dhe dreka me mujadara (thjerrëza e oriz) dhe qiqra.",
+      "tip": "Buka pite e freskët dhe bishtajoret e hapura janë baza më ekonomike.",
+      "mult": {
+        "produce": 0.76,
+        "poultry": 0.8,
+        "red_meat": 1.02,
+        "seafood": 1.05,
+        "plant_protein": 0.68,
+        "dairy_eggs": 0.92,
+        "grains": 0.7,
+        "pantry": 0.84
+      }
+    },
+    "north_african": {
+      "id": "north_african",
+      "name": "Kuzhina e Afrikës së Veriut",
+      "short": "Afrikë e Veriut",
+      "neighbors": [
+        "middle_eastern",
+        "iberian"
+      ],
+      "rhythm": "Kuskus tradicional me perime e qiqra dhe supa aromatike me erëza të ngrohta.",
+      "tip": "Pazaret lokale ofrojnë karrota, kungulleshka dhe kuskus me çmime tejet të ulëta.",
+      "mult": {
+        "produce": 0.68,
+        "poultry": 0.78,
+        "red_meat": 1.04,
+        "seafood": 0.92,
+        "plant_protein": 0.66,
+        "dairy_eggs": 0.94,
+        "grains": 0.64,
+        "pantry": 0.8
+      }
+    },
+    "south_asian": {
+      "id": "south_asian",
+      "name": "Kuzhina e Azisë Jugore",
+      "short": "Indiane",
+      "neighbors": [
+        "southeast_asian",
+        "middle_eastern",
+        "east_asian"
+      ],
+      "rhythm": "Dal me thjerrëza, qiqra me erëza dhe oriz basmati — proteina bimore të plota me kosto minimale.",
+      "tip": "Tregjet lokale të perimeve dhe drithërave kanë çmime fantastike për dal, oriz dhe erëza.",
+      "mult": {
+        "produce": 0.62,
+        "poultry": 0.72,
+        "red_meat": 0.98,
+        "seafood": 0.94,
+        "plant_protein": 0.58,
+        "dairy_eggs": 0.82,
+        "grains": 0.56,
+        "pantry": 0.72
+      }
+    },
+    "east_asian": {
+      "id": "east_asian",
+      "name": "Kuzhina e Azisë Lindore",
+      "short": "Japoni / Kore",
+      "neighbors": [
+        "southeast_asian",
+        "south_asian"
+      ],
+      "rhythm": "Oriz në avull, supë e ngrohtë miso ose kimchi, tofu, vezë dhe perime në tigan.",
+      "tip": "Tofu, lakra, vezët dhe orizi janë baza më ekonomike në çdo qytet aziatik.",
+      "mult": {
+        "produce": 0.92,
+        "poultry": 0.78,
+        "red_meat": 1.16,
+        "seafood": 0.88,
+        "plant_protein": 0.62,
+        "dairy_eggs": 1.18,
+        "grains": 0.72,
+        "pantry": 0.78
+      }
+    },
+    "southeast_asian": {
+      "id": "southeast_asian",
+      "name": "Kuzhina e Azisë Juglindore",
+      "short": "Azi Juglindore",
+      "neighbors": [
+        "east_asian",
+        "south_asian"
+      ],
+      "rhythm": "Kerri aromatik me kokos, supa me makarona orizi dhe fërgesa të shpejta me erëza të freskëta.",
+      "tip": "Tregjet e mëngjesit ofrojnë oriz, tofu dhe pulë me gjysmën e çmimit të supermarketeve.",
+      "mult": {
+        "produce": 0.66,
+        "poultry": 0.68,
+        "red_meat": 1.08,
+        "seafood": 0.82,
+        "plant_protein": 0.56,
+        "dairy_eggs": 1.24,
+        "grains": 0.58,
+        "pantry": 0.72
+      }
+    }
+  },
+  "COUNTRIES": [
+    {
+      "code": "AL",
+      "name": "Shqipëri",
+      "alt": "albania shqiperia",
+      "flag": "🇦🇱",
+      "idx": 46.6,
+      "cur": "ALL",
+      "tr": "balkan"
+    },
+    {
+      "code": "XK",
+      "name": "Kosovë",
+      "alt": "kosovo kosova",
+      "flag": "🇽🇰",
+      "idx": 35.1,
+      "cur": "EUR",
+      "tr": "balkan"
+    },
+    {
+      "code": "MK",
+      "name": "Maqedoni e Veriut",
+      "alt": "north macedonia maqedonia",
+      "flag": "🇲🇰",
+      "idx": 34.6,
+      "cur": "MKD",
+      "tr": "balkan"
+    },
+    {
+      "code": "ME",
+      "name": "Mali i Zi",
+      "alt": "montenegro",
+      "flag": "🇲🇪",
+      "idx": 40.7,
+      "cur": "EUR",
+      "tr": "balkan"
+    },
+    {
+      "code": "IT",
+      "name": "Itali",
+      "alt": "italy italia",
+      "flag": "🇮🇹",
+      "idx": 63.8,
+      "cur": "EUR",
+      "tr": "italian"
+    },
+    {
+      "code": "GR",
+      "name": "Greqi",
+      "alt": "greece greqia",
+      "flag": "🇬🇷",
+      "idx": 51.7,
+      "cur": "EUR",
+      "tr": "greek"
+    },
+    {
+      "code": "DE",
+      "name": "Gjermani",
+      "alt": "germany deutschland",
+      "flag": "🇩🇪",
+      "idx": 64.6,
+      "cur": "EUR",
+      "tr": "central_east_europe"
+    },
+    {
+      "code": "CH",
+      "name": "Zvicër",
+      "alt": "switzerland zvicra",
+      "flag": "🇨🇭",
+      "idx": 109.5,
+      "cur": "CHF",
+      "tr": "french"
+    },
+    {
+      "code": "GB",
+      "name": "Mbretëria e Bashkuar",
+      "alt": "uk united kingdom anglia england",
+      "flag": "🇬🇧",
+      "idx": 64.8,
+      "cur": "GBP",
+      "tr": "nordic_british"
+    },
+    {
+      "code": "FR",
+      "name": "Francë",
+      "alt": "france franca",
+      "flag": "🇫🇷",
+      "idx": 73.8,
+      "cur": "EUR",
+      "tr": "french"
+    },
+    {
+      "code": "ES",
+      "name": "Spanjë",
+      "alt": "spain spanja",
+      "flag": "🇪🇸",
+      "idx": 51.9,
+      "cur": "EUR",
+      "tr": "iberian"
+    },
+    {
+      "code": "PT",
+      "name": "Portugali",
+      "alt": "portugal",
+      "flag": "🇵🇹",
+      "idx": 47.5,
+      "cur": "EUR",
+      "tr": "iberian"
+    },
+    {
+      "code": "TR",
+      "name": "Turqi",
+      "alt": "turkey turqia",
+      "flag": "🇹🇷",
+      "idx": 40,
+      "cur": "TRY",
+      "tr": "turkish"
+    },
+    {
+      "code": "AT",
+      "name": "Austri",
+      "alt": "austria",
+      "flag": "🇦🇹",
+      "idx": 72.1,
+      "cur": "EUR",
+      "tr": "central_east_europe"
+    },
+    {
+      "code": "NL",
+      "name": "Holandë",
+      "alt": "netherlands holland",
+      "flag": "🇳🇱",
+      "idx": 67.4,
+      "cur": "EUR",
+      "tr": "nordic_british"
+    },
+    {
+      "code": "BE",
+      "name": "Belgjikë",
+      "alt": "belgium",
+      "flag": "🇧🇪",
+      "idx": 68.1,
+      "cur": "EUR",
+      "tr": "french"
+    },
+    {
+      "code": "HR",
+      "name": "Kroaci",
+      "alt": "croatia",
+      "flag": "🇭🇷",
+      "idx": 49.7,
+      "cur": "EUR",
+      "tr": "balkan"
+    },
+    {
+      "code": "RS",
+      "name": "Serbi",
+      "alt": "serbia",
+      "flag": "🇷🇸",
+      "idx": 39.8,
+      "cur": "RSD",
+      "tr": "balkan"
+    },
+    {
+      "code": "BA",
+      "name": "Bosnjë",
+      "alt": "bosnia",
+      "flag": "🇧🇦",
+      "idx": 39.3,
+      "cur": "BAM",
+      "tr": "balkan"
+    },
+    {
+      "code": "RO",
+      "name": "Rumani",
+      "alt": "romania",
+      "flag": "🇷🇴",
+      "idx": 38.6,
+      "cur": "RON",
+      "tr": "central_east_europe"
+    },
+    {
+      "code": "PL",
+      "name": "Poloni",
+      "alt": "poland",
+      "flag": "🇵🇱",
+      "idx": 41,
+      "cur": "PLN",
+      "tr": "central_east_europe"
+    },
+    {
+      "code": "CZ",
+      "name": "Çeki",
+      "alt": "czech republic czechia",
+      "flag": "🇨🇿",
+      "idx": 50.7,
+      "cur": "CZK",
+      "tr": "central_east_europe"
+    },
+    {
+      "code": "HU",
+      "name": "Hungari",
+      "alt": "hungary",
+      "flag": "🇭🇺",
+      "idx": 49.7,
+      "cur": "HUF",
+      "tr": "central_east_europe"
+    },
+    {
+      "code": "SE",
+      "name": "Suedi",
+      "alt": "sweden",
+      "flag": "🇸🇪",
+      "idx": 67.5,
+      "cur": "SEK",
+      "tr": "nordic_british"
+    },
+    {
+      "code": "NO",
+      "name": "Norvegji",
+      "alt": "norway",
+      "flag": "🇳🇴",
+      "idx": 89.4,
+      "cur": "NOK",
+      "tr": "nordic_british"
+    },
+    {
+      "code": "US",
+      "name": "SHBA",
+      "alt": "usa united states america amerike",
+      "flag": "🇺🇸",
+      "idx": 76.4,
+      "cur": "USD",
+      "tr": "north_american"
+    },
+    {
+      "code": "CA",
+      "name": "Kanada",
+      "alt": "canada",
+      "flag": "🇨🇦",
+      "idx": 69.2,
+      "cur": "CAD",
+      "tr": "north_american"
+    },
+    {
+      "code": "AU",
+      "name": "Australi",
+      "alt": "australia",
+      "flag": "🇦🇺",
+      "idx": 82.2,
+      "cur": "AUD",
+      "tr": "north_american"
+    },
+    {
+      "code": "MX",
+      "name": "Meksikë",
+      "alt": "mexico",
+      "flag": "🇲🇽",
+      "idx": 49.6,
+      "cur": "MXN",
+      "tr": "latin_american"
+    },
+    {
+      "code": "BR",
+      "name": "Brazil",
+      "alt": "brazil",
+      "flag": "🇧🇷",
+      "idx": 33,
+      "cur": "BRL",
+      "tr": "latin_american"
+    },
+    {
+      "code": "AE",
+      "name": "Emiratet",
+      "alt": "uae dubai",
+      "flag": "🇦🇪",
+      "idx": 45.4,
+      "cur": "AED",
+      "tr": "middle_eastern"
+    },
+    {
+      "code": "EG",
+      "name": "Egjipt",
+      "alt": "egypt",
+      "flag": "🇪🇬",
+      "idx": 22.5,
+      "cur": "EGP",
+      "tr": "middle_eastern"
+    },
+    {
+      "code": "MA",
+      "name": "Marok",
+      "alt": "morocco",
+      "flag": "🇲🇦",
+      "idx": 33.6,
+      "cur": "MAD",
+      "tr": "north_african"
+    },
+    {
+      "code": "IN",
+      "name": "Indi",
+      "alt": "india",
+      "flag": "🇮🇳",
+      "idx": 21.4,
+      "cur": "INR",
+      "tr": "south_asian"
+    },
+    {
+      "code": "JP",
+      "name": "Japoni",
+      "alt": "japan",
+      "flag": "🇯🇵",
+      "idx": 58.2,
+      "cur": "JPY",
+      "tr": "east_asian"
+    },
+    {
+      "code": "KR",
+      "name": "Kore e Jugut",
+      "alt": "south korea",
+      "flag": "🇰🇷",
+      "idx": 72.2,
+      "cur": "KRW",
+      "tr": "east_asian"
+    },
+    {
+      "code": "TH",
+      "name": "Tajlandë",
+      "alt": "thailand",
+      "flag": "🇹🇭",
+      "idx": 43.5,
+      "cur": "THB",
+      "tr": "southeast_asian"
+    }
+  ],
+  "INGREDIENTS": {
+    "tomato": {
+      "name": "Domate të freskëta",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 5.4,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "domate",
+        "tomato",
+        "tomatoes"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "onion": {
+      "name": "Qepë e thatë",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 2.8,
+      "alg": [
+        "allium"
+      ],
+      "perish": false,
+      "syn": [
+        "qepe",
+        "qepë",
+        "onion",
+        "onions"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "scallion": {
+      "name": "Qepë të njoma",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 6.5,
+      "alg": [
+        "allium"
+      ],
+      "perish": true,
+      "syn": [
+        "qepe",
+        "qepë të njoma",
+        "scallion"
+      ],
+      "shelf": 3,
+      "packMode": "kg"
+    },
+    "garlic": {
+      "name": "Hudhër",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 8.5,
+      "alg": [
+        "allium"
+      ],
+      "perish": false,
+      "syn": [
+        "hudher",
+        "hudhër",
+        "hudhra",
+        "garlic"
+      ],
+      "shelf": 14,
+      "packMode": "pack",
+      "packSize": 150,
+      "packLbl": "rrjetë"
+    },
+    "potato": {
+      "name": "Patate",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 2.9,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "patate",
+        "potato",
+        "potatoes"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "sweet_potato": {
+      "name": "Patate e ëmbël",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 3.8,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "patate e embel",
+        "sweet potato"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "carrot": {
+      "name": "Karrota",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 2.9,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "karrote",
+        "karrota",
+        "carrot"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "bell_pepper": {
+      "name": "Speca të freskët",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 6.2,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "spec",
+        "speca",
+        "pepper",
+        "peppers"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "chili": {
+      "name": "Spec djegës",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 8,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "djeges",
+        "chili",
+        "spicy"
+      ],
+      "shelf": 5,
+      "packMode": "pack",
+      "packSize": 100,
+      "packLbl": "pako",
+      "spicy": true
+    },
+    "spinach": {
+      "name": "Spinaq i freskët",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 8.2,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "spinaq",
+        "spinach"
+      ],
+      "shelf": 3,
+      "packMode": "kg"
+    },
+    "kale": {
+      "name": "Lakër jeshile / Pazie",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 6.8,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "pazie",
+        "laker",
+        "kale"
+      ],
+      "shelf": 3,
+      "packMode": "kg"
+    },
+    "cabbage": {
+      "name": "Lakër e bardhë",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 2.6,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "laker",
+        "lakër",
+        "cabbage"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "bok_choy": {
+      "name": "Lakër aziatike (Bok Choy)",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 5.5,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "laker",
+        "bok choy"
+      ],
+      "shelf": 3,
+      "packMode": "kg"
+    },
+    "broccoli": {
+      "name": "Brokoli",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 5.2,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "brokoli",
+        "broccoli"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "zucchini": {
+      "name": "Kungulleshka",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 4.6,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "kungulleshka",
+        "kungull",
+        "zucchini"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "eggplant": {
+      "name": "Patëllxhanë",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 5,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "patellxhan",
+        "patëllxhan",
+        "eggplant"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "cucumber": {
+      "name": "Kastravec",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 3.8,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "kastravec",
+        "cucumber"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "lettuce": {
+      "name": "Sallatë jeshile",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 6.2,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "sallate",
+        "lettuce"
+      ],
+      "shelf": 3,
+      "packMode": "kg"
+    },
+    "leek": {
+      "name": "Presh",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 5.8,
+      "alg": [
+        "allium"
+      ],
+      "perish": true,
+      "syn": [
+        "presh",
+        "leek",
+        "qepe"
+      ],
+      "shelf": 7,
+      "packMode": "kg"
+    },
+    "celery": {
+      "name": "Selino",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 4.2,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "selino",
+        "celery"
+      ],
+      "shelf": 7,
+      "packMode": "kg"
+    },
+    "mushroom": {
+      "name": "Kërpudha",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 8.8,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "kerpudha",
+        "kërpudha",
+        "mushroom",
+        "mushrooms"
+      ],
+      "shelf": 4,
+      "packMode": "kg"
+    },
+    "peas": {
+      "name": "Bizele",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 4.5,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "bizele",
+        "peas"
+      ],
+      "shelf": 90,
+      "packMode": "kg"
+    },
+    "green_beans": {
+      "name": "Mashurka",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 5.4,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "mashurka",
+        "green beans"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "corn": {
+      "name": "Misër i ëmbël",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 4.4,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "miser",
+        "corn"
+      ],
+      "shelf": 90,
+      "packMode": "kg"
+    },
+    "beetroot": {
+      "name": "Panxhar i kuq",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 4,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "panxhar",
+        "beet"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "ginger": {
+      "name": "Xhenxhefil i freskët",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 9,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "xhenxhefil",
+        "ginger"
+      ],
+      "shelf": 14,
+      "packMode": "pack",
+      "packSize": 150,
+      "packLbl": "copë"
+    },
+    "lemon": {
+      "name": "Limon",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "pcs",
+      "usd": 0.72,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "limon",
+        "lemon"
+      ],
+      "shelf": 10,
+      "packMode": "pcs"
+    },
+    "lime": {
+      "name": "Lime",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "pcs",
+      "usd": 0.58,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "lime",
+        "limon"
+      ],
+      "shelf": 10,
+      "packMode": "pcs"
+    },
+    "apple": {
+      "name": "Mollë",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 1.9,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "molle",
+        "mollë",
+        "apple"
+      ],
+      "shelf": 10,
+      "packMode": "kg"
+    },
+    "banana": {
+      "name": "Banane",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 2.4,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "banane",
+        "banana"
+      ],
+      "shelf": 4,
+      "packMode": "kg"
+    },
+    "orange": {
+      "name": "Portokalle",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 1.8,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "portokall",
+        "orange"
+      ],
+      "shelf": 10,
+      "packMode": "kg"
+    },
+    "berries": {
+      "name": "Fruta pylli",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 11.5,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "fruta pylli",
+        "berries"
+      ],
+      "shelf": 3,
+      "packMode": "kg"
+    },
+    "parsley": {
+      "name": "Majdanoz i freskët",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 12,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "majdanoz",
+        "parsley"
+      ],
+      "shelf": 3,
+      "packMode": "pack",
+      "packSize": 50,
+      "packLbl": "tufë"
+    },
+    "cilantro": {
+      "name": "Koriandër e freskët",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 12,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "koriander",
+        "koriandër",
+        "cilantro",
+        "coriander"
+      ],
+      "shelf": 3,
+      "packMode": "pack",
+      "packSize": 50,
+      "packLbl": "tufë"
+    },
+    "herbs": {
+      "name": "Kopër / Nenexhik / Borzilok",
+      "aisle": "produce",
+      "bucket": "produce",
+      "unit": "g",
+      "usd": 14,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "koper",
+        "nenexhik",
+        "borzilok",
+        "basil",
+        "dill",
+        "mint"
+      ],
+      "shelf": 3,
+      "packMode": "pack",
+      "packSize": 40,
+      "packLbl": "tufë"
+    },
+    "chicken_breast": {
+      "name": "Fileto Pule",
+      "aisle": "protein",
+      "bucket": "poultry",
+      "unit": "g",
+      "usd": 13.5,
+      "alg": [],
+      "animal": true,
+      "meat": true,
+      "perish": true,
+      "syn": [
+        "pule",
+        "pulë",
+        "chicken",
+        "mish"
+      ],
+      "shelf": 2,
+      "packMode": "kg"
+    },
+    "chicken_thigh": {
+      "name": "Kofshë Pule",
+      "aisle": "protein",
+      "bucket": "poultry",
+      "unit": "g",
+      "usd": 9.8,
+      "alg": [],
+      "animal": true,
+      "meat": true,
+      "perish": true,
+      "syn": [
+        "pule",
+        "pulë",
+        "chicken",
+        "mish"
+      ],
+      "shelf": 2,
+      "packMode": "kg"
+    },
+    "ground_beef": {
+      "name": "Mish Viçi i grirë",
+      "aisle": "protein",
+      "bucket": "red_meat",
+      "unit": "g",
+      "usd": 18.5,
+      "alg": [
+        "red_meat"
+      ],
+      "animal": true,
+      "meat": true,
+      "perish": true,
+      "syn": [
+        "vic",
+        "viç",
+        "mish i kuq",
+        "beef",
+        "mish"
+      ],
+      "shelf": 2,
+      "packMode": "kg"
+    },
+    "lamb": {
+      "name": "Mish Qingji",
+      "aisle": "protein",
+      "bucket": "red_meat",
+      "unit": "g",
+      "usd": 24.5,
+      "alg": [
+        "red_meat"
+      ],
+      "animal": true,
+      "meat": true,
+      "perish": true,
+      "syn": [
+        "qingj",
+        "mish i kuq",
+        "lamb",
+        "mish"
+      ],
+      "shelf": 2,
+      "packMode": "kg"
+    },
+    "white_fish": {
+      "name": "Fileto Peshku i bardhë",
+      "aisle": "protein",
+      "bucket": "seafood",
+      "unit": "g",
+      "usd": 19,
+      "alg": [
+        "fish"
+      ],
+      "animal": true,
+      "seafood": true,
+      "perish": true,
+      "syn": [
+        "peshk",
+        "fish"
+      ],
+      "shelf": 2,
+      "packMode": "kg"
+    },
+    "salmon": {
+      "name": "Fileto Salmoni",
+      "aisle": "protein",
+      "bucket": "seafood",
+      "unit": "g",
+      "usd": 24,
+      "alg": [
+        "fish"
+      ],
+      "animal": true,
+      "seafood": true,
+      "perish": true,
+      "syn": [
+        "salmon",
+        "peshk",
+        "fish"
+      ],
+      "shelf": 2,
+      "packMode": "kg"
+    },
+    "tuna": {
+      "name": "Ton / Sardele konservë",
+      "aisle": "protein",
+      "bucket": "seafood",
+      "unit": "g",
+      "usd": 12.5,
+      "alg": [
+        "fish"
+      ],
+      "animal": true,
+      "seafood": true,
+      "perish": false,
+      "syn": [
+        "ton",
+        "peshk",
+        "tuna",
+        "fish"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "tofu": {
+      "name": "Tofu",
+      "aisle": "protein",
+      "bucket": "plant_protein",
+      "unit": "g",
+      "usd": 6.4,
+      "alg": [
+        "soy"
+      ],
+      "perish": true,
+      "syn": [
+        "tofu",
+        "soje",
+        "soy"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "white_beans": {
+      "name": "Fasule të bardha",
+      "aisle": "grains_legumes",
+      "bucket": "plant_protein",
+      "unit": "g",
+      "usd": 4,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "fasule",
+        "grosh",
+        "beans"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "black_beans": {
+      "name": "Fasule të zeza",
+      "aisle": "grains_legumes",
+      "bucket": "plant_protein",
+      "unit": "g",
+      "usd": 3.9,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "fasule",
+        "beans"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "chickpeas": {
+      "name": "Qiqra",
+      "aisle": "grains_legumes",
+      "bucket": "plant_protein",
+      "unit": "g",
+      "usd": 4.2,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "qiqra",
+        "humus",
+        "chickpeas"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "red_lentils": {
+      "name": "Thjerrëza të kuqe",
+      "aisle": "grains_legumes",
+      "bucket": "plant_protein",
+      "unit": "g",
+      "usd": 4.5,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "thjerreza",
+        "thjerrëza",
+        "lentils"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "brown_lentils": {
+      "name": "Thjerrëza jeshile / kafe",
+      "aisle": "grains_legumes",
+      "bucket": "plant_protein",
+      "unit": "g",
+      "usd": 4.4,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "thjerreza",
+        "thjerrëza",
+        "lentils"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "eggs": {
+      "name": "Vezë fshati",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "pcs",
+      "usd": 0.44,
+      "alg": [
+        "eggs"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "veze",
+        "vezë",
+        "egg",
+        "eggs"
+      ],
+      "shelf": 14,
+      "packMode": "eggs10"
+    },
+    "yogurt": {
+      "name": "Kos natyral",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "g",
+      "usd": 6.2,
+      "alg": [
+        "dairy"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "kos",
+        "bulmet",
+        "yogurt"
+      ],
+      "shelf": 7,
+      "packMode": "kg"
+    },
+    "feta": {
+      "name": "Djathë i bardhë",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "g",
+      "usd": 18,
+      "alg": [
+        "dairy"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "djathe",
+        "djathë",
+        "bulmet",
+        "cheese",
+        "feta"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "curd_cheese": {
+      "name": "Gjizë e freskët / Ricotta",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "g",
+      "usd": 9.8,
+      "alg": [
+        "dairy"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "gjize",
+        "gjizë",
+        "djathe",
+        "bulmet"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "hard_cheese": {
+      "name": "Djathë kaçkavall / Parmigiano",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "g",
+      "usd": 21,
+      "alg": [
+        "dairy"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "kackavall",
+        "djathe",
+        "bulmet",
+        "cheese"
+      ],
+      "shelf": 21,
+      "packMode": "kg"
+    },
+    "butter": {
+      "name": "Gjalpë",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "g",
+      "usd": 13.5,
+      "alg": [
+        "dairy"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "gjalpe",
+        "gjalpë",
+        "bulmet",
+        "butter"
+      ],
+      "shelf": 21,
+      "packMode": "kg"
+    },
+    "rice": {
+      "name": "Oriz kokërrgjatë",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 4.2,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "oriz",
+        "rice"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "short_rice": {
+      "name": "Oriz për tavë / rizoto",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 5.2,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "oriz",
+        "rice"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "oats": {
+      "name": "Tërshërë",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 4,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "tershere",
+        "tërshërë",
+        "oats"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "bread": {
+      "name": "Bukë furre / integrale",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 6.4,
+      "alg": [
+        "gluten"
+      ],
+      "perish": true,
+      "syn": [
+        "buke",
+        "bukë",
+        "gluten",
+        "bread"
+      ],
+      "shelf": 3,
+      "packMode": "kg"
+    },
+    "flatbread": {
+      "name": "Bukë pite / Roti",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 6,
+      "alg": [
+        "gluten"
+      ],
+      "perish": true,
+      "syn": [
+        "buke",
+        "pite",
+        "gluten"
+      ],
+      "shelf": 3,
+      "packMode": "kg"
+    },
+    "tortilla": {
+      "name": "Tortilla misri",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 5.2,
+      "alg": [],
+      "perish": true,
+      "syn": [
+        "tortilla",
+        "miser"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "pasta": {
+      "name": "Makarona",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 4,
+      "alg": [
+        "gluten"
+      ],
+      "perish": false,
+      "syn": [
+        "makarona",
+        "pasta",
+        "gluten"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "rice_noodles": {
+      "name": "Makarona orizi",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 6.5,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "makarona orizi",
+        "noodles"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "phyllo": {
+      "name": "Petë byreku",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 8.5,
+      "alg": [
+        "gluten"
+      ],
+      "perish": true,
+      "syn": [
+        "pete",
+        "byrek",
+        "gluten"
+      ],
+      "shelf": 14,
+      "packMode": "kg"
+    },
+    "bulgur": {
+      "name": "Bullgur / Kuskus",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 5,
+      "alg": [
+        "gluten"
+      ],
+      "perish": false,
+      "syn": [
+        "bullgur",
+        "kuskus",
+        "gluten"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "cornmeal": {
+      "name": "Miell misri (Kaçamak)",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 3.6,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "miell misri",
+        "kacamak"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "quinoa": {
+      "name": "Kuinoa",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 8.5,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "kuinoa",
+        "quinoa"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "olive_oil": {
+      "name": "Vaj ulliri ekstra i virgjër",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "ml",
+      "usd": 15.5,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "vaj ulliri",
+        "vaj"
+      ],
+      "shelf": 180,
+      "packMode": "L"
+    },
+    "oil": {
+      "name": "Vaj gatimi",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "ml",
+      "usd": 5.8,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "vaj"
+      ],
+      "shelf": 180,
+      "packMode": "L"
+    },
+    "canned_tomato": {
+      "name": "Salcë domatesh e grirë",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 4.2,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "domate",
+        "salce"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "tomato_paste": {
+      "name": "Salcë e koncentruar domateje",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 8,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "domate",
+        "salce"
+      ],
+      "shelf": 90,
+      "packMode": "pack",
+      "packSize": 200,
+      "packLbl": "kavanoz"
+    },
+    "coconut_milk": {
+      "name": "Qumësht kokosi",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "ml",
+      "usd": 6.8,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "kokos",
+        "coconut"
+      ],
+      "shelf": 180,
+      "packMode": "pack",
+      "packSize": 400,
+      "packLbl": "kuti"
+    },
+    "soy_sauce": {
+      "name": "Salcë soje",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "ml",
+      "usd": 9.5,
+      "alg": [
+        "soy",
+        "gluten"
+      ],
+      "perish": false,
+      "syn": [
+        "soje",
+        "soy"
+      ],
+      "shelf": 180,
+      "packMode": "pack",
+      "packSize": 250,
+      "packLbl": "shishe"
+    },
+    "miso": {
+      "name": "Pastë miso",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 16,
+      "alg": [
+        "soy"
+      ],
+      "perish": false,
+      "syn": [
+        "miso",
+        "soje"
+      ],
+      "shelf": 90,
+      "packMode": "pack",
+      "packSize": 200,
+      "packLbl": "kavanoz"
+    },
+    "sesame_oil": {
+      "name": "Vaj / Fara susami",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "ml",
+      "usd": 22,
+      "alg": [
+        "sesame"
+      ],
+      "perish": false,
+      "syn": [
+        "susam",
+        "sesame"
+      ],
+      "shelf": 180,
+      "packMode": "pack",
+      "packSize": 250,
+      "packLbl": "shishe"
+    },
+    "peanut_butter": {
+      "name": "Gjalpë kikiriku",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 9.5,
+      "alg": [
+        "peanuts"
+      ],
+      "perish": false,
+      "syn": [
+        "kikirike",
+        "kikirikë",
+        "peanut"
+      ],
+      "shelf": 120,
+      "packMode": "kg"
+    },
+    "nuts": {
+      "name": "Arra / Bajame",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 19.5,
+      "alg": [
+        "tree_nuts"
+      ],
+      "perish": false,
+      "syn": [
+        "arra",
+        "bajame",
+        "nuts"
+      ],
+      "shelf": 90,
+      "packMode": "kg"
+    },
+    "olives": {
+      "name": "Ullinj tryeze",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 12.5,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "ullinj",
+        "ulli",
+        "olives"
+      ],
+      "shelf": 60,
+      "packMode": "kg"
+    },
+    "honey": {
+      "name": "Mjaltë natyral",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 14,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "mjalte",
+        "mjaltë",
+        "honey"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "vinegar": {
+      "name": "Uthull rrushi / molle",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "ml",
+      "usd": 6,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "uthull",
+        "vinegar"
+      ],
+      "shelf": 180,
+      "packMode": "pack",
+      "packSize": 500,
+      "packLbl": "shishe"
+    },
+    "mustard": {
+      "name": "Mustardë",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 11,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "mustarde",
+        "mustard"
+      ],
+      "shelf": 120,
+      "packMode": "pack",
+      "packSize": 250,
+      "packLbl": "shishe"
+    },
+    "kimchi": {
+      "name": "Kimchi",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 12.5,
+      "alg": [
+        "allium"
+      ],
+      "perish": true,
+      "syn": [
+        "kimchi",
+        "laker",
+        "djeges"
+      ],
+      "shelf": 21,
+      "packMode": "kg",
+      "spicy": true
+    },
+    "curry_paste": {
+      "name": "Pastë kerri",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 18,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "kerri",
+        "curry",
+        "djeges"
+      ],
+      "shelf": 90,
+      "packMode": "pack",
+      "packSize": 200,
+      "packLbl": "kavanoz",
+      "spicy": true
+    },
+    "spices_med": {
+      "name": "Rigon, Spec i kuq & Dafinë",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 26,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "rigon",
+        "ereza"
+      ],
+      "shelf": 180,
+      "packMode": "pack",
+      "packSize": 50,
+      "packLbl": "pako"
+    },
+    "spices_warm": {
+      "name": "Qimnon, Shafran Indie & Kanellë",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 28,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "qimnon",
+        "kanelle",
+        "ereza"
+      ],
+      "shelf": 180,
+      "packMode": "pack",
+      "packSize": 50,
+      "packLbl": "pako"
+    },
+    "broth": {
+      "name": "Lëng perimesh / pule",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "ml",
+      "usd": 2.2,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "leng"
+      ],
+      "shelf": 180,
+      "packMode": "L"
+    },
+    "seeds": {
+      "name": "Fara luledielli / kungulli",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 12,
+      "alg": [],
+      "perish": false,
+      "syn": [
+        "fara",
+        "seeds"
+      ],
+      "shelf": 90,
+      "packMode": "kg"
+    },
+    "mozzarella": {
+      "name": "Djathë Mozzarella",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "g",
+      "usd": 11.5,
+      "alg": [
+        "dairy"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "mozzarella",
+        "mocarela",
+        "djathe",
+        "cheese"
+      ],
+      "shelf": 6,
+      "packMode": "kg"
+    },
+    "pizza_dough": {
+      "name": "Brumë Pice i Gatshëm",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 2.8,
+      "alg": [
+        "gluten"
+      ],
+      "perish": true,
+      "syn": [
+        "brume pice",
+        "pizza",
+        "brume",
+        "dough"
+      ],
+      "shelf": 5,
+      "packMode": "kg"
+    },
+    "pesto": {
+      "name": "Pesto Genovese",
+      "aisle": "pantry",
+      "bucket": "pantry",
+      "unit": "g",
+      "usd": 14,
+      "alg": [
+        "dairy",
+        "tree_nuts"
+      ],
+      "animal": true,
+      "perish": false,
+      "syn": [
+        "pesto",
+        "borzilok",
+        "basil"
+      ],
+      "shelf": 60,
+      "packMode": "pack",
+      "packSize": 190,
+      "packLbl": "kavanoz"
+    },
+    "cream": {
+      "name": "Pana Kuzhine",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "ml",
+      "usd": 7.4,
+      "alg": [
+        "dairy"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "pana",
+        "krem",
+        "cream"
+      ],
+      "shelf": 14,
+      "packMode": "pack",
+      "packSize": 200,
+      "packLbl": "pako 200ml"
+    },
+    "milk": {
+      "name": "Qumësht i Freskët",
+      "aisle": "dairy_eggs",
+      "bucket": "dairy_eggs",
+      "unit": "ml",
+      "usd": 1.9,
+      "alg": [
+        "dairy"
+      ],
+      "animal": true,
+      "perish": true,
+      "syn": [
+        "qumesht",
+        "qumësht",
+        "milk"
+      ],
+      "shelf": 5,
+      "packMode": "L"
+    },
+    "flour": {
+      "name": "Miell Gruri Tip 00",
+      "aisle": "grains_legumes",
+      "bucket": "grains",
+      "unit": "g",
+      "usd": 1.1,
+      "alg": [
+        "gluten"
+      ],
+      "perish": false,
+      "syn": [
+        "miell",
+        "flour"
+      ],
+      "shelf": 180,
+      "packMode": "kg"
+    },
+    "prosciutto": {
+      "name": "Proshutë / Pançetë Derri",
+      "aisle": "protein",
+      "bucket": "poultry",
+      "unit": "g",
+      "usd": 15.5,
+      "alg": [
+        "red_meat"
+      ],
+      "animal": true,
+      "meat": true,
+      "pork": true,
+      "perish": true,
+      "syn": [
+        "proshute",
+        "proshutë",
+        "derri",
+        "pork",
+        "bacon",
+        "pancetta"
+      ],
+      "shelf": 7,
+      "packMode": "kg"
+    }
+  },
+  "RECIPES": [
+    {
+      "id": "bk_fileto_zgare",
+      "name": "Fileto Pule në Zgarë me Oriz & Sallatë",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 22,
+      "kcal": 690,
+      "p": 56,
+      "c": 72,
+      "f": 18,
+      "val": true,
+      "note": "Vakti më i preferuar në Tiranë e Vlorë — fileto pule e freskët me oriz, limon dhe sallatë jeshile.",
+      "ing": [
+        [
+          "chicken_breast",
+          225
+        ],
+        [
+          "rice",
+          94
+        ],
+        [
+          "cucumber",
+          100
+        ],
+        [
+          "tomato",
+          100
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "spices_med",
+          3
+        ]
+      ],
+      "steps": [
+        "Marinoni fileton e pulës me vaj ulliri, limon e rigon dhe piqeni në zgarë 5 min nga secila anë.",
+        "Zieni orizin dhe shërbejeni me sallatë të freskët domate-kastravec."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_pule_perime",
+      "name": "Fileto Pule me Perime në Tigan & Patate",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 28,
+      "kcal": 690,
+      "p": 52,
+      "c": 67,
+      "f": 22,
+      "val": true,
+      "note": "Gatim i shpejtë ditor me fileto pule, speca, kungulleshka dhe patate të pjekura.",
+      "ing": [
+        [
+          "chicken_breast",
+          216
+        ],
+        [
+          "potato",
+          222
+        ],
+        [
+          "bell_pepper",
+          111
+        ],
+        [
+          "zucchini",
+          111
+        ],
+        [
+          "onion",
+          49
+        ],
+        [
+          "olive_oil",
+          17
+        ],
+        [
+          "garlic",
+          6
+        ]
+      ],
+      "steps": [
+        "Pritini fileton në kubikë dhe kaurdiseni me vaj ulliri, qepë e hudhër.",
+        "Shtoni specat dhe kungulleshkat për 8 minuta; shërbejeni me patate të pjekura në furrë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_supe_pule",
+      "name": "Supë Tradicionale me Pulë, Karrota & Limon",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 50,
+      "c": 67,
+      "f": 23,
+      "val": true,
+      "note": "Supë e ngrohtë shtëpie me mish pule, oriz, karrota dhe aromë limoni.",
+      "ing": [
+        [
+          "chicken_breast",
+          163
+        ],
+        [
+          "carrot",
+          94
+        ],
+        [
+          "potato",
+          113
+        ],
+        [
+          "rice",
+          44
+        ],
+        [
+          "onion",
+          50
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "olive_oil",
+          10
+        ],
+        [
+          "parsley",
+          8
+        ]
+      ],
+      "steps": [
+        "Zieni fileton e pulës me karrota, patate e qepë për 20 minuta.",
+        "Shtoni orizin për 12 minuta të tjera; hidhni lëng limoni dhe majdanoz të freskët."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_byrek",
+      "name": "Byrek me Spinaq dhe Gjizë",
+      "reg": "balkan",
+      "types": [
+        "breakfast",
+        "lunch"
+      ],
+      "min": 40,
+      "kcal": 690,
+      "p": 26,
+      "c": 73,
+      "f": 31,
+      "val": true,
+      "note": "Mëngjesi më i dashur shqiptar nga Tirana në Prishtinë — ideal me kos ose dhallë.",
+      "ing": [
+        [
+          "phyllo",
+          106
+        ],
+        [
+          "spinach",
+          138
+        ],
+        [
+          "curd_cheese",
+          94
+        ],
+        [
+          "eggs",
+          1
+        ],
+        [
+          "olive_oil",
+          19
+        ],
+        [
+          "onion",
+          38
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën dhe spinaqin e grirë me vaj ulliri për 4 minuta.",
+        "Përzieni spinaqin me gjizën, vezën dhe pak kripë.",
+        "Shtroni petët me vaj ulliri në tepsi, vendosni mbushjen dhe piqeni në 190°C për 28–30 minuta."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_eggs",
+      "name": "Vezë në Tigan me Speca, Domate & Djathë",
+      "reg": "balkan",
+      "types": [
+        "breakfast"
+      ],
+      "min": 16,
+      "kcal": 560,
+      "p": 29,
+      "c": 38,
+      "f": 31,
+      "val": true,
+      "note": "Mëngjes tradicional shtëpie që përgatitet për 15 minuta me perime pazari.",
+      "ing": [
+        [
+          "eggs",
+          2
+        ],
+        [
+          "bell_pepper",
+          125
+        ],
+        [
+          "tomato",
+          113
+        ],
+        [
+          "feta",
+          50
+        ],
+        [
+          "bread",
+          69
+        ],
+        [
+          "olive_oil",
+          15
+        ]
+      ],
+      "steps": [
+        "Skuqni specat e prerë në vaj ulliri për 5 minuta derisa të zbuten.",
+        "Shtoni domatet e grira dhe ziejini 3 minuta.",
+        "Thyeni vezët sipër, thërrmoni djathin e bardhë, mbulojeni 4 minuta dhe shërbejeni me bukë të ngrohtë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_kacamak",
+      "name": "Kaçamak (Përshesh) me Djathë të Bardhë & Gjalpë",
+      "reg": "balkan",
+      "types": [
+        "breakfast",
+        "dinner"
+      ],
+      "min": 18,
+      "kcal": 690,
+      "p": 29,
+      "c": 74,
+      "f": 30,
+      "val": true,
+      "note": "Ushqim klasik tradicional pa gluten, tepër ekonomik dhe ngopës.",
+      "ing": [
+        [
+          "cornmeal",
+          94
+        ],
+        [
+          "eggs",
+          2
+        ],
+        [
+          "feta",
+          56
+        ],
+        [
+          "yogurt",
+          69
+        ],
+        [
+          "butter",
+          13
+        ]
+      ],
+      "steps": [
+        "Hidhni miellin e misrit ngadalë në ujë të vluar me kripë dhe përziejeni 12 minuta derisa të trashet.",
+        "Skuqni vezët me pak gjalpë dhe shërbejeni kaçamakun me djathë të thërrmuar e kos."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_tave_kosi",
+      "name": "Tavë Kosi me Mish Qingji dhe Oriz",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 45,
+      "kcal": 690,
+      "p": 40,
+      "c": 40,
+      "f": 39,
+      "sun": true,
+      "note": "Pjata kombëtare e Elbasanit e përshtatur për 45 min me copa të vogla mishi — traditë e pazëvendësueshme.",
+      "ing": [
+        [
+          "lamb",
+          156
+        ],
+        [
+          "yogurt",
+          178
+        ],
+        [
+          "eggs",
+          1
+        ],
+        [
+          "short_rice",
+          39
+        ],
+        [
+          "butter",
+          17
+        ],
+        [
+          "garlic",
+          9
+        ],
+        [
+          "spices_med",
+          3
+        ]
+      ],
+      "steps": [
+        "Skuqni mishin e qingjit me gjalpë, hudhër e rigon; ziejini pak me orizin derisa të zbuten.",
+        "Rrihni kosin me vezën dhe pak gjalpë të shkrirë e hidheni mbi mishin në tavë dheu.",
+        "Piqeni në 190°C për 30–35 minuta derisa të marrë kore të artë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_fasule",
+      "name": "Jahni me Fasule të Bardha & Bukë Furre",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 45,
+      "kcal": 690,
+      "p": 30,
+      "c": 103,
+      "f": 16,
+      "val": true,
+      "note": "Shtylla ekonomike e çdo shtëpie shqiptare — plot proteina bimore dhe shije tradicionale.",
+      "ing": [
+        [
+          "white_beans",
+          138
+        ],
+        [
+          "onion",
+          88
+        ],
+        [
+          "carrot",
+          81
+        ],
+        [
+          "tomato_paste",
+          23
+        ],
+        [
+          "olive_oil",
+          19
+        ],
+        [
+          "spices_med",
+          5
+        ],
+        [
+          "bread",
+          81
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën dhe karrotën në vaj ulliri, shtoni salcën e domates dhe specin e kuq.",
+        "Shtoni fasulet e ziera dhe lëngun; ziejini ngadalë 20 minuta derisa lëngu të lidhet bukur.",
+        "Shërbejeni të ngrohtë me bukë furre."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_fergese",
+      "name": "Fërgesë e Tiranës me Speca, Domate & Gjizë",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 29,
+      "c": 65,
+      "f": 35,
+      "val": true,
+      "note": "Specialiteti legjendar i Tiranës — gatuhet në tavë dheu dhe shijohet me bukë të ngrohtë.",
+      "ing": [
+        [
+          "bell_pepper",
+          188
+        ],
+        [
+          "tomato",
+          175
+        ],
+        [
+          "curd_cheese",
+          125
+        ],
+        [
+          "feta",
+          44
+        ],
+        [
+          "olive_oil",
+          23
+        ],
+        [
+          "garlic",
+          10
+        ],
+        [
+          "bread",
+          94
+        ]
+      ],
+      "steps": [
+        "Kaurdisni specat dhe hudhrën në vaj ulliri për 8 minuta, pastaj shtoni domatet e qëruara.",
+        "Përzieni gjizën dhe djathin e bardhë, kalojeni në tavë dhe piqeni 12 minuta në 200°C."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_speca",
+      "name": "Speca të Mbushura me Oriz & Mish Viçi",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 45,
+      "kcal": 690,
+      "p": 35,
+      "c": 67,
+      "f": 30,
+      "note": "Klasike e ngrohtë e drekës familjare, e shoqëruar me një lugë kos të ftohtë.",
+      "ing": [
+        [
+          "bell_pepper",
+          209
+        ],
+        [
+          "ground_beef",
+          123
+        ],
+        [
+          "rice",
+          68
+        ],
+        [
+          "onion",
+          62
+        ],
+        [
+          "canned_tomato",
+          123
+        ],
+        [
+          "yogurt",
+          74
+        ],
+        [
+          "parsley",
+          12
+        ],
+        [
+          "olive_oil",
+          15
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën me mishin e grirë, orizin dhe majdanozin.",
+        "Mbushni specat, vendosini në tenxhere me salcë domateje dhe ujë e ziejini 35 minuta me kapak.",
+        "Shërbejini me kos natyral."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_pilaf",
+      "name": "Pulë me Pilaf në Furrë & Sallatë Fshati",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 45,
+      "kcal": 690,
+      "p": 40,
+      "c": 73,
+      "f": 25,
+      "val": true,
+      "note": "Vakt i dashur familjar, pa gluten dhe shumë ekonomik me kofshë pule.",
+      "ing": [
+        [
+          "chicken_thigh",
+          187
+        ],
+        [
+          "rice",
+          88
+        ],
+        [
+          "broth",
+          257
+        ],
+        [
+          "butter",
+          12
+        ],
+        [
+          "cucumber",
+          94
+        ],
+        [
+          "tomato",
+          94
+        ],
+        [
+          "olive_oil",
+          12
+        ]
+      ],
+      "steps": [
+        "Skuqni kofshët e pulës pak në gjalpë, pastaj vendosini mbi orizin me lëng të ngrohtë në tepsi.",
+        "Piqini 32 minuta në 190°C; shoqërojini me sallatë domate-kastravec me vaj ulliri."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_qofte",
+      "name": "Qofte Shtëpie me Nenexhik & Patate Furre",
+      "reg": "balkan",
+      "types": [
+        "dinner"
+      ],
+      "min": 32,
+      "kcal": 690,
+      "p": 37,
+      "c": 58,
+      "f": 34,
+      "note": "Qofte të lëngshme tradicionale me aromë nenexhiku dhe patate krokante.",
+      "ing": [
+        [
+          "ground_beef",
+          156
+        ],
+        [
+          "potato",
+          216
+        ],
+        [
+          "tomato",
+          108
+        ],
+        [
+          "cucumber",
+          90
+        ],
+        [
+          "onion",
+          36
+        ],
+        [
+          "herbs",
+          10
+        ],
+        [
+          "olive_oil",
+          18
+        ]
+      ],
+      "steps": [
+        "Piqni patatet e prera me vaj ulliri e rigon 25 minuta në 210°C.",
+        "Punoni mishin e grirë me qepë, nenexhik, kripë e piper; skuqini qoftet 4 min nga secila anë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_peshk",
+      "name": "Peshk në Furrë me Limon, Patate & Spinaq",
+      "reg": "balkan",
+      "types": [
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 50,
+      "c": 62,
+      "f": 26,
+      "fri": true,
+      "note": "Frymëzuar nga bregdeti i Durrësit e Vlorës — darkë ideale për të premten.",
+      "ing": [
+        [
+          "white_fish",
+          200
+        ],
+        [
+          "potato",
+          225
+        ],
+        [
+          "spinach",
+          106
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "garlic",
+          8
+        ],
+        [
+          "olive_oil",
+          20
+        ],
+        [
+          "spices_med",
+          3
+        ]
+      ],
+      "steps": [
+        "Piqni fillimisht patatet e prera hollë 12 minuta me vaj ulliri e rigon.",
+        "Vendosni peshkun sipër me hudhër e limon për 12 minuta të tjera; hidhni spinaqin në fund."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "bk_tarator",
+      "name": "Tarator i Ftohtë me Kastravec, Kos & Arra",
+      "reg": "balkan",
+      "types": [
+        "snack"
+      ],
+      "min": 5,
+      "kcal": 330,
+      "p": 14,
+      "c": 18,
+      "f": 23,
+      "val": true,
+      "note": "Meze freskuese tradicionale me kopër, vaj ulliri dhe arra të grira.",
+      "ing": [
+        [
+          "yogurt",
+          203
+        ],
+        [
+          "cucumber",
+          122
+        ],
+        [
+          "nuts",
+          20
+        ],
+        [
+          "herbs",
+          7
+        ],
+        [
+          "olive_oil",
+          7
+        ]
+      ],
+      "steps": [
+        "Rrihni kosin me pak ujë të ftohtë e kripë; shtoni kastravecin e grirë, koprën, vajin e ullirit dhe arrat."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "it_frittata",
+      "name": "Fritatë Italiane me Kungulleshka & Djathë",
+      "reg": "italian",
+      "types": [
+        "breakfast",
+        "dinner"
+      ],
+      "min": 20,
+      "kcal": 690,
+      "p": 41,
+      "c": 39,
+      "f": 41,
+      "val": true,
+      "note": "Omëletë e trashë në tigan, po aq e shijshme e ngrohtë sa edhe e ftohtë.",
+      "ing": [
+        [
+          "eggs",
+          3
+        ],
+        [
+          "zucchini",
+          175
+        ],
+        [
+          "hard_cheese",
+          31
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "herbs",
+          8
+        ],
+        [
+          "bread",
+          56
+        ]
+      ],
+      "steps": [
+        "Kaurdisni kungulleshkat e prera hollë për 6 minuta në vaj ulliri.",
+        "Hidhni vezët e rrahura me djathë e borzilok; gatuajeni ngadalë me kapak 6 minuta."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "it_fagioli",
+      "name": "Pasta e Fagioli (Makarona me Fasule)",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 27,
+      "c": 107,
+      "f": 16,
+      "val": true,
+      "note": "Klasikja ekonomike italiane — plot fibra dhe 100% bimore.",
+      "ing": [
+        [
+          "white_beans",
+          113
+        ],
+        [
+          "pasta",
+          94
+        ],
+        [
+          "carrot",
+          69
+        ],
+        [
+          "celery",
+          56
+        ],
+        [
+          "onion",
+          63
+        ],
+        [
+          "canned_tomato",
+          125
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "garlic",
+          8
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën, karrotën, selinon dhe hudhrën në vaj ulliri.",
+        "Shtoni domatet, fasulet dhe ujë; zieni makaronat brenda 10 minuta."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "it_pomodoro",
+      "name": "Spageti me Salcë Domatesh & Thjerrëza",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 25,
+      "kcal": 690,
+      "p": 28,
+      "c": 111,
+      "f": 14,
+      "val": true,
+      "note": "Makarona klasike të pasuruara me thjerrëza për më shumë proteina.",
+      "ing": [
+        [
+          "pasta",
+          119
+        ],
+        [
+          "canned_tomato",
+          200
+        ],
+        [
+          "brown_lentils",
+          69
+        ],
+        [
+          "garlic",
+          10
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "herbs",
+          8
+        ]
+      ],
+      "steps": [
+        "Zieni makaronat al dente; kaurdisni hudhrën me domate e thjerrëza për 10 minuta dhe përzijini bashkë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "it_risotto",
+      "name": "Rizoto Kremoze me Kërpudha & Parmigiano",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 22,
+      "c": 97,
+      "f": 23,
+      "note": "Rizoto e ngrohtë italiane me kërpudha të skuqura.",
+      "ing": [
+        [
+          "short_rice",
+          106
+        ],
+        [
+          "mushroom",
+          144
+        ],
+        [
+          "broth",
+          375
+        ],
+        [
+          "onion",
+          56
+        ],
+        [
+          "butter",
+          15
+        ],
+        [
+          "hard_cheese",
+          31
+        ],
+        [
+          "olive_oil",
+          10
+        ]
+      ],
+      "steps": [
+        "Skuqni kërpudhat; kaurdisni qepën e orizin dhe shtoni lëngun pak nga pak 18 min, në fund djathin."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "it_cacciatora",
+      "name": "Pulë alla Cacciatora me Ullinj & Kaçamak",
+      "reg": "italian",
+      "types": [
+        "dinner"
+      ],
+      "min": 45,
+      "kcal": 690,
+      "p": 40,
+      "c": 56,
+      "f": 33,
+      "sun": true,
+      "note": "Gjellë e dielësh me pulë, speca, ullinj e salcë domateje mbi polenta.",
+      "ing": [
+        [
+          "chicken_thigh",
+          185
+        ],
+        [
+          "canned_tomato",
+          157
+        ],
+        [
+          "bell_pepper",
+          95
+        ],
+        [
+          "olives",
+          28
+        ],
+        [
+          "cornmeal",
+          73
+        ],
+        [
+          "garlic",
+          9
+        ],
+        [
+          "olive_oil",
+          16
+        ],
+        [
+          "spices_med",
+          3
+        ]
+      ],
+      "steps": [
+        "Skuqni kofshët e pulës; ziejini me speca, ullinj, hudhër e domate 30 min mbi kaçamak të butë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "gr_yogurt",
+      "name": "Kos i Kulluar me Mjaltë, Arra & Portokall",
+      "reg": "greek",
+      "types": [
+        "breakfast",
+        "snack"
+      ],
+      "min": 4,
+      "kcal": 560,
+      "p": 27,
+      "c": 59,
+      "f": 25,
+      "val": true,
+      "note": "Mëngjes mesdhetar pa gatim, plot proteina.",
+      "ing": [
+        [
+          "yogurt",
+          275
+        ],
+        [
+          "nuts",
+          31
+        ],
+        [
+          "honey",
+          25
+        ],
+        [
+          "orange",
+          160
+        ]
+      ],
+      "steps": [
+        "Vendosni kosin në tas, shtoni feta portokalli, arra dhe mjaltë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "gr_fakes",
+      "name": "Supë Mesdhetare me Thjerrëza, Uthull & Ullinj",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 32,
+      "c": 99,
+      "f": 18,
+      "val": true,
+      "fri": true,
+      "note": "Pjata javore mesdhetare — vegane dhe shumë ekonomike.",
+      "ing": [
+        [
+          "brown_lentils",
+          125
+        ],
+        [
+          "carrot",
+          81
+        ],
+        [
+          "onion",
+          69
+        ],
+        [
+          "garlic",
+          10
+        ],
+        [
+          "tomato_paste",
+          19
+        ],
+        [
+          "olive_oil",
+          18
+        ],
+        [
+          "vinegar",
+          13
+        ],
+        [
+          "olives",
+          25
+        ],
+        [
+          "bread",
+          69
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën, karrotën, hudhrën dhe salcën; zieni thjerrëzat 28 min dhe shtoni uthull."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "gr_chicken",
+      "name": "Pulë me Patate, Limon & Rigon në Furrë",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 40,
+      "kcal": 690,
+      "p": 39,
+      "c": 54,
+      "f": 35,
+      "sun": true,
+      "note": "Tava klasike e së dielës — krokante dhe aromatike.",
+      "ing": [
+        [
+          "chicken_thigh",
+          191
+        ],
+        [
+          "potato",
+          247
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "garlic",
+          9
+        ],
+        [
+          "olive_oil",
+          20
+        ],
+        [
+          "spices_med",
+          4
+        ],
+        [
+          "cucumber",
+          84
+        ]
+      ],
+      "steps": [
+        "Lyeni pulën dhe patatet me vaj ulliri, limon, hudhër e rigon dhe piqini 45 min në 200°C."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "gr_briam",
+      "name": "Turlì (Briam) me Perime Furre & Djathë të Bardhë",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 42,
+      "kcal": 690,
+      "p": 21,
+      "c": 75,
+      "f": 35,
+      "note": "Tavë perimesh me vaj ulliri, patëllxhanë, kungulleshka dhe djathë.",
+      "ing": [
+        [
+          "potato",
+          175
+        ],
+        [
+          "zucchini",
+          138
+        ],
+        [
+          "eggplant",
+          125
+        ],
+        [
+          "tomato",
+          150
+        ],
+        [
+          "onion",
+          63
+        ],
+        [
+          "feta",
+          56
+        ],
+        [
+          "olive_oil",
+          23
+        ],
+        [
+          "parsley",
+          10
+        ]
+      ],
+      "steps": [
+        "Pritini perimet në feta, përzijini me vaj ulliri e rigon dhe piqini 40 min; thërrmoni djathin sipër."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "tr_menemen",
+      "name": "Menemen (Vezë me Domate & Speca)",
+      "reg": "turkish",
+      "types": [
+        "breakfast",
+        "lunch"
+      ],
+      "min": 15,
+      "kcal": 690,
+      "p": 30,
+      "c": 63,
+      "f": 33,
+      "val": true,
+      "note": "Mëngjes i shpejtë anadollak në një tigan.",
+      "ing": [
+        [
+          "eggs",
+          2
+        ],
+        [
+          "tomato",
+          163
+        ],
+        [
+          "bell_pepper",
+          113
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "spices_med",
+          4
+        ],
+        [
+          "flatbread",
+          81
+        ]
+      ],
+      "steps": [
+        "Kaurdisni specat dhe domatet; hidhni vezët e rrahura lehtë dhe përziejini butë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "tr_mercimek",
+      "name": "Supë Kremoze me Thjerrëza të Kuqe & Limon",
+      "reg": "turkish",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 28,
+      "kcal": 690,
+      "p": 31,
+      "c": 103,
+      "f": 16,
+      "val": true,
+      "note": "Supa më e njohur anadollake — vegane dhe super ekonomike.",
+      "ing": [
+        [
+          "red_lentils",
+          119
+        ],
+        [
+          "potato",
+          94
+        ],
+        [
+          "carrot",
+          69
+        ],
+        [
+          "onion",
+          69
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "spices_warm",
+          4
+        ],
+        [
+          "flatbread",
+          69
+        ]
+      ],
+      "steps": [
+        "Zieni qepën, karrotën, pataten dhe thjerrëzat 18 min; kalojeni në mikser dhe shtoni limon."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "tr_tavuk",
+      "name": "Tavuk Sote (Pulë me Speca) & Bullgur",
+      "reg": "turkish",
+      "types": [
+        "dinner"
+      ],
+      "min": 28,
+      "kcal": 690,
+      "p": 46,
+      "c": 69,
+      "f": 23,
+      "note": "Darkë e shpejtë me shumë proteina mbi pilaf bullguri.",
+      "ing": [
+        [
+          "chicken_breast",
+          179
+        ],
+        [
+          "bulgur",
+          86
+        ],
+        [
+          "bell_pepper",
+          111
+        ],
+        [
+          "tomato",
+          123
+        ],
+        [
+          "onion",
+          55
+        ],
+        [
+          "olive_oil",
+          17
+        ],
+        [
+          "spices_med",
+          4
+        ]
+      ],
+      "steps": [
+        "Zieni bullgurin 14 min; kaurdisni kubat e pulës me speca, qepë e domate."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "ib_tortilla",
+      "name": "Tortilla Spanjolle me Patate & Sallatë",
+      "reg": "iberian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 30,
+      "kcal": 690,
+      "p": 28,
+      "c": 65,
+      "f": 34,
+      "val": true,
+      "note": "Darkë klasike pa gluten dhe pa bulmet.",
+      "ing": [
+        [
+          "potato",
+          263
+        ],
+        [
+          "eggs",
+          3
+        ],
+        [
+          "onion",
+          81
+        ],
+        [
+          "olive_oil",
+          23
+        ],
+        [
+          "lettuce",
+          88
+        ],
+        [
+          "tomato",
+          94
+        ]
+      ],
+      "steps": [
+        "Zbutni patatet e prera hollë me qepë në vaj ulliri; përziejini me vezë dhe piqeni 4 min nga çdo anë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "ib_lentejas",
+      "name": "Gjellë Spanjolle me Thjerrëza & Spec të Tymosur",
+      "reg": "iberian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 38,
+      "kcal": 690,
+      "p": 31,
+      "c": 107,
+      "f": 14,
+      "val": true,
+      "note": "Vakt vegan dhe pa gluten.",
+      "ing": [
+        [
+          "brown_lentils",
+          125
+        ],
+        [
+          "potato",
+          150
+        ],
+        [
+          "carrot",
+          81
+        ],
+        [
+          "bell_pepper",
+          75
+        ],
+        [
+          "onion",
+          63
+        ],
+        [
+          "garlic",
+          8
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "spices_med",
+          5
+        ]
+      ],
+      "steps": [
+        "Kaurdisni perimet me spec të kuq; shtoni thjerrëzat dhe patatet e ziejini 28 minuta."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "fr_omelette",
+      "name": "Omëletë Franceze me Erëza & Bukë e Thekur",
+      "reg": "french",
+      "types": [
+        "breakfast",
+        "lunch"
+      ],
+      "min": 11,
+      "kcal": 690,
+      "p": 35,
+      "c": 57,
+      "f": 35,
+      "val": true,
+      "note": "E shpejtë dhe plot proteina.",
+      "ing": [
+        [
+          "eggs",
+          3
+        ],
+        [
+          "butter",
+          13
+        ],
+        [
+          "herbs",
+          10
+        ],
+        [
+          "bread",
+          75
+        ],
+        [
+          "lettuce",
+          69
+        ],
+        [
+          "olive_oil",
+          6
+        ]
+      ],
+      "steps": [
+        "Rrihni vezët me erëza të freskëta; gatuajini butë në gjalpë me bukë e sallatë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "fr_lentilles",
+      "name": "Thjerrëza Jeshile me Presh & Mustardë",
+      "reg": "french",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 33,
+      "c": 95,
+      "f": 20,
+      "val": true,
+      "note": "Klasike bistroje me çmim të ulët.",
+      "ing": [
+        [
+          "brown_lentils",
+          125
+        ],
+        [
+          "leek",
+          119
+        ],
+        [
+          "carrot",
+          94
+        ],
+        [
+          "mustard",
+          19
+        ],
+        [
+          "vinegar",
+          13
+        ],
+        [
+          "olive_oil",
+          18
+        ],
+        [
+          "bread",
+          63
+        ]
+      ],
+      "steps": [
+        "Zieni thjerrëzat me karrota 25 min; shtoni preshin e kaurdisur dhe salcën me mustardë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "fr_nicoise",
+      "name": "Sallatë Nisë me Ton, Patate, Vezë & Mashurka",
+      "reg": "french",
+      "types": [
+        "lunch"
+      ],
+      "min": 24,
+      "kcal": 690,
+      "p": 47,
+      "c": 59,
+      "f": 28,
+      "fri": true,
+      "note": "Pa gluten dhe e pasur me proteina.",
+      "ing": [
+        [
+          "tuna",
+          119
+        ],
+        [
+          "potato",
+          188
+        ],
+        [
+          "green_beans",
+          106
+        ],
+        [
+          "eggs",
+          1
+        ],
+        [
+          "tomato",
+          100
+        ],
+        [
+          "olives",
+          25
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "mustard",
+          10
+        ]
+      ],
+      "steps": [
+        "Zieni patatet, mashurkat dhe vezën; shërbejini me ton, domate, ullinj dhe salcë mustarde."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "cee_kartoffel",
+      "name": "Supë Gjermane me Patate, Presh & Thjerrëza",
+      "reg": "central_east_europe",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 32,
+      "kcal": 690,
+      "p": 24,
+      "c": 115,
+      "f": 13,
+      "val": true,
+      "note": "E ngrohtë, kremoze dhe tepër ekonomike.",
+      "ing": [
+        [
+          "potato",
+          300
+        ],
+        [
+          "leek",
+          106
+        ],
+        [
+          "carrot",
+          94
+        ],
+        [
+          "red_lentils",
+          56
+        ],
+        [
+          "broth",
+          500
+        ],
+        [
+          "oil",
+          10
+        ],
+        [
+          "bread",
+          81
+        ],
+        [
+          "parsley",
+          8
+        ]
+      ],
+      "steps": [
+        "Kaurdisni preshin e karrotën; zieni patatet e thjerrëzat 20 min dhe shtypini lehtë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "cee_paprikash",
+      "name": "Pulë Hungareze me Spec të Kuq & Makarona",
+      "reg": "central_east_europe",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 38,
+      "kcal": 690,
+      "p": 42,
+      "c": 66,
+      "f": 27,
+      "sun": true,
+      "note": "Drekë klasike e së dielës.",
+      "ing": [
+        [
+          "chicken_thigh",
+          187
+        ],
+        [
+          "pasta",
+          85
+        ],
+        [
+          "onion",
+          79
+        ],
+        [
+          "bell_pepper",
+          68
+        ],
+        [
+          "yogurt",
+          62
+        ],
+        [
+          "spices_med",
+          7
+        ],
+        [
+          "oil",
+          14
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën, specin dhe specin e kuq pluhur; zieni pulën 25 min, shtoni kosin mbi makarona."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "cee_borscht",
+      "name": "Borsht me Panxhar, Lakër & Fasule të Bardha",
+      "reg": "central_east_europe",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 40,
+      "kcal": 690,
+      "p": 27,
+      "c": 115,
+      "f": 14,
+      "val": true,
+      "note": "Supë plot vitamina dhe 100% bimore.",
+      "ing": [
+        [
+          "beetroot",
+          163
+        ],
+        [
+          "cabbage",
+          125
+        ],
+        [
+          "potato",
+          163
+        ],
+        [
+          "white_beans",
+          94
+        ],
+        [
+          "carrot",
+          69
+        ],
+        [
+          "onion",
+          56
+        ],
+        [
+          "tomato_paste",
+          19
+        ],
+        [
+          "vinegar",
+          13
+        ],
+        [
+          "oil",
+          10
+        ],
+        [
+          "herbs",
+          8
+        ]
+      ],
+      "steps": [
+        "Kaurdisni panxharin e grirë me karrotë e qepë; ziejini me lakër, patate dhe fasule 25 min."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "nb_porridge",
+      "name": "Tërshërë e Ngrohtë me Mollë, Kanellë & Fara",
+      "reg": "nordic_british",
+      "types": [
+        "breakfast"
+      ],
+      "min": 10,
+      "kcal": 560,
+      "p": 18,
+      "c": 88,
+      "f": 16,
+      "val": true,
+      "note": "Mëngjes i ngrohtë, vegan dhe pa gluten.",
+      "ing": [
+        [
+          "oats",
+          88
+        ],
+        [
+          "apple",
+          160
+        ],
+        [
+          "seeds",
+          25
+        ],
+        [
+          "honey",
+          15
+        ],
+        [
+          "spices_warm",
+          3
+        ]
+      ],
+      "steps": [
+        "Zieni tërshërën me mollë dhe kanellë 7 min; shtoni farat dhe mjaltin."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "nb_salmon",
+      "name": "Salmon në Furrë me Patate, Kopër & Bizele",
+      "reg": "nordic_british",
+      "types": [
+        "dinner"
+      ],
+      "min": 28,
+      "kcal": 690,
+      "p": 43,
+      "c": 56,
+      "f": 32,
+      "fri": true,
+      "note": "Darkë e pasur me omega-3 për të premten.",
+      "ing": [
+        [
+          "salmon",
+          177
+        ],
+        [
+          "potato",
+          232
+        ],
+        [
+          "peas",
+          104
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "mustard",
+          12
+        ],
+        [
+          "herbs",
+          7
+        ],
+        [
+          "olive_oil",
+          12
+        ]
+      ],
+      "steps": [
+        "Zieni patatet dhe bizelet; piqni salmonin me mustardë e limon 13 min në 200°C."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "na_pb_oats",
+      "name": "Tërshërë me Gjalpë Kikiriku & Banane",
+      "reg": "north_american",
+      "types": [
+        "breakfast"
+      ],
+      "min": 9,
+      "kcal": 560,
+      "p": 18,
+      "c": 79,
+      "f": 20,
+      "val": true,
+      "note": "Energji e qëndrueshme për paradite.",
+      "ing": [
+        [
+          "oats",
+          86
+        ],
+        [
+          "banana",
+          130
+        ],
+        [
+          "peanut_butter",
+          30
+        ],
+        [
+          "spices_warm",
+          2
+        ]
+      ],
+      "steps": [
+        "Zieni tërshërën 6 min; përzieni gjalpin e kikirikut, bananen dhe kanellën."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "na_chili",
+      "name": "Chili me Fasule të Zeza & Patate të Ëmbël",
+      "reg": "north_american",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 28,
+      "c": 117,
+      "f": 12,
+      "val": true,
+      "note": "Gjellë vegane dhe pa gluten.",
+      "ing": [
+        [
+          "black_beans",
+          138
+        ],
+        [
+          "sweet_potato",
+          175
+        ],
+        [
+          "canned_tomato",
+          175
+        ],
+        [
+          "corn",
+          63
+        ],
+        [
+          "onion",
+          63
+        ],
+        [
+          "spices_warm",
+          5
+        ],
+        [
+          "oil",
+          10
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën me erëza; zieni fasulet, pataten e ëmbël, misrin dhe domatet 24 min."
+      ],
+      "spicy": true
+    },
+    {
+      "id": "na_sheetpan",
+      "name": "Tavë e Shpejtë me Pulë, Patate të Ëmbël & Brokoli",
+      "reg": "north_american",
+      "types": [
+        "dinner"
+      ],
+      "min": 36,
+      "kcal": 690,
+      "p": 43,
+      "c": 53,
+      "f": 34,
+      "sun": true,
+      "note": "Një tepsi, pak enë dhe shumë proteina.",
+      "ing": [
+        [
+          "chicken_thigh",
+          198
+        ],
+        [
+          "sweet_potato",
+          204
+        ],
+        [
+          "broccoli",
+          156
+        ],
+        [
+          "olive_oil",
+          17
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "garlic",
+          7
+        ],
+        [
+          "spices_med",
+          4
+        ]
+      ],
+      "steps": [
+        "Piqni pulën dhe pataten e ëmbël 18 min në 210°C; shtoni brokolin për 12 min të tjera."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "la_huevos",
+      "name": "Huevos Rancheros me Fasule të Zeza & Tortilla",
+      "reg": "latin_american",
+      "types": [
+        "breakfast",
+        "lunch"
+      ],
+      "min": 18,
+      "kcal": 690,
+      "p": 32,
+      "c": 81,
+      "f": 25,
+      "val": true,
+      "note": "Mëngjes meksikan pa gluten dhe pa bulmet.",
+      "ing": [
+        [
+          "eggs",
+          2
+        ],
+        [
+          "tortilla",
+          94
+        ],
+        [
+          "black_beans",
+          88
+        ],
+        [
+          "tomato",
+          125
+        ],
+        [
+          "chili",
+          10
+        ],
+        [
+          "lime",
+          1
+        ],
+        [
+          "cilantro",
+          10
+        ],
+        [
+          "oil",
+          13
+        ]
+      ],
+      "steps": [
+        "Shtroni tortillat me fasule, vezë sy, salcë domatesh e lime."
+      ],
+      "spicy": true
+    },
+    {
+      "id": "la_tinga",
+      "name": "Tako me Pulë në Salcë Domatesh & Lakër",
+      "reg": "latin_american",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 28,
+      "kcal": 690,
+      "p": 45,
+      "c": 72,
+      "f": 24,
+      "note": "Tako misri me pulë dhe lakër krokante.",
+      "ing": [
+        [
+          "chicken_breast",
+          169
+        ],
+        [
+          "tortilla",
+          106
+        ],
+        [
+          "canned_tomato",
+          138
+        ],
+        [
+          "onion",
+          75
+        ],
+        [
+          "cabbage",
+          94
+        ],
+        [
+          "lime",
+          1
+        ],
+        [
+          "spices_med",
+          4
+        ],
+        [
+          "oil",
+          13
+        ]
+      ],
+      "steps": [
+        "Zieni pulën në salcë domate-qepë; shërbejeni në tortilla me lakër e lime."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "me_shakshuka",
+      "name": "Shakshuka me Vezë, Domate, Speca & Pite",
+      "reg": "middle_eastern",
+      "types": [
+        "breakfast",
+        "dinner"
+      ],
+      "min": 22,
+      "kcal": 690,
+      "p": 31,
+      "c": 69,
+      "f": 31,
+      "val": true,
+      "note": "Tigan aromatik me qimnon dhe domate.",
+      "ing": [
+        [
+          "eggs",
+          2
+        ],
+        [
+          "canned_tomato",
+          188
+        ],
+        [
+          "bell_pepper",
+          100
+        ],
+        [
+          "onion",
+          63
+        ],
+        [
+          "garlic",
+          8
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "spices_warm",
+          4
+        ],
+        [
+          "flatbread",
+          81
+        ],
+        [
+          "parsley",
+          8
+        ]
+      ],
+      "steps": [
+        "Zieni salcën me qepë, speca e domate; thyeni vezët brenda dhe mbulojeni 4 min."
+      ],
+      "spicy": true
+    },
+    {
+      "id": "me_mujadara",
+      "name": "Mujadara (Thjerrëza, Oriz & Qepë Krokante)",
+      "reg": "middle_eastern",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 25,
+      "c": 111,
+      "f": 16,
+      "val": true,
+      "note": "Vegane, pa gluten dhe super ekonomike.",
+      "ing": [
+        [
+          "brown_lentils",
+          105
+        ],
+        [
+          "rice",
+          92
+        ],
+        [
+          "onion",
+          136
+        ],
+        [
+          "olive_oil",
+          17
+        ],
+        [
+          "spices_warm",
+          5
+        ],
+        [
+          "cucumber",
+          92
+        ],
+        [
+          "tomato",
+          92
+        ]
+      ],
+      "steps": [
+        "Skuqni qepët krokante; zieni thjerrëzat dhe orizin me qimnon e kanellë."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "nafr_couscous",
+      "name": "Kuskus Maroken me Perime & Qiqra",
+      "reg": "north_african",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 690,
+      "p": 23,
+      "c": 114,
+      "f": 15,
+      "fri": true,
+      "val": true,
+      "note": "Traditë plot ngjyra dhe erëza.",
+      "ing": [
+        [
+          "bulgur",
+          100
+        ],
+        [
+          "chickpeas",
+          100
+        ],
+        [
+          "carrot",
+          100
+        ],
+        [
+          "zucchini",
+          113
+        ],
+        [
+          "cabbage",
+          94
+        ],
+        [
+          "onion",
+          63
+        ],
+        [
+          "spices_warm",
+          5
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "cilantro",
+          10
+        ]
+      ],
+      "steps": [
+        "Zieni perimet dhe qiqrat në lëng me erëza; hidhini mbi kuskus."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "sa_dal",
+      "name": "Dal Tadka (Thjerrëza të Kuqe) & Oriz",
+      "reg": "south_asian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 28,
+      "kcal": 690,
+      "p": 28,
+      "c": 116,
+      "f": 12,
+      "val": true,
+      "note": "Proteina bimore të plota me kosto minimale.",
+      "ing": [
+        [
+          "red_lentils",
+          119
+        ],
+        [
+          "rice",
+          94
+        ],
+        [
+          "tomato",
+          106
+        ],
+        [
+          "onion",
+          56
+        ],
+        [
+          "garlic",
+          10
+        ],
+        [
+          "ginger",
+          10
+        ],
+        [
+          "spices_warm",
+          5
+        ],
+        [
+          "oil",
+          11
+        ],
+        [
+          "cilantro",
+          10
+        ]
+      ],
+      "steps": [
+        "Zieni thjerrëzat me shafran Indie 16 min; hidhni sipër qepë-hudhër-domate të kaurdisura me qimnon."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "sa_chana",
+      "name": "Qiqra me Erëza (Chana Masala) & Pite",
+      "reg": "south_asian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 30,
+      "kcal": 690,
+      "p": 26,
+      "c": 110,
+      "f": 17,
+      "val": true,
+      "note": "Plot shije me pak shpenzim.",
+      "ing": [
+        [
+          "chickpeas",
+          138
+        ],
+        [
+          "flatbread",
+          100
+        ],
+        [
+          "canned_tomato",
+          150
+        ],
+        [
+          "onion",
+          69
+        ],
+        [
+          "ginger",
+          10
+        ],
+        [
+          "garlic",
+          8
+        ],
+        [
+          "spices_warm",
+          6
+        ],
+        [
+          "oil",
+          13
+        ],
+        [
+          "lemon",
+          0.5
+        ],
+        [
+          "cilantro",
+          10
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën, xhenxhefilin, hudhrën e domatet; zieni qiqrat 12 min dhe shtoni limon."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "ea_miso",
+      "name": "Supë Japoneze Miso me Tofu, Spinaq, Vezë & Oriz",
+      "reg": "east_asian",
+      "types": [
+        "breakfast",
+        "lunch"
+      ],
+      "min": 18,
+      "kcal": 690,
+      "p": 31,
+      "c": 102,
+      "f": 16,
+      "val": true,
+      "note": "I lehtë, pa bulmet dhe pa gluten.",
+      "ing": [
+        [
+          "short_rice",
+          94
+        ],
+        [
+          "tofu",
+          106
+        ],
+        [
+          "miso",
+          23
+        ],
+        [
+          "spinach",
+          81
+        ],
+        [
+          "eggs",
+          1
+        ],
+        [
+          "scallion",
+          19
+        ]
+      ],
+      "steps": [
+        "Zieni orizin dhe vezën; zieni tofun me spinaq dhe tresni mison pasi të fikni zjarrin."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "ea_tomato_egg",
+      "name": "Vezë me Domate në Tigan mbi Oriz",
+      "reg": "east_asian",
+      "types": [
+        "breakfast",
+        "lunch",
+        "dinner"
+      ],
+      "min": 13,
+      "kcal": 690,
+      "p": 26,
+      "c": 96,
+      "f": 22,
+      "val": true,
+      "note": "Gati në 10 minuta.",
+      "ing": [
+        [
+          "eggs",
+          2
+        ],
+        [
+          "tomato",
+          206
+        ],
+        [
+          "rice",
+          94
+        ],
+        [
+          "scallion",
+          25
+        ],
+        [
+          "oil",
+          13
+        ],
+        [
+          "sesame_oil",
+          4
+        ]
+      ],
+      "steps": [
+        "Skuqni lehtë vezët; kaurdisni domatet dhe bashkojini me vezët mbi oriz."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "ea_oyakodon",
+      "name": "Tas Japonez me Pulë, Vezë & Oriz (Oyakodon)",
+      "reg": "east_asian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 20,
+      "kcal": 690,
+      "p": 44,
+      "c": 82,
+      "f": 19,
+      "note": "E ngrohtë dhe me shumë proteina.",
+      "ing": [
+        [
+          "chicken_thigh",
+          145
+        ],
+        [
+          "eggs",
+          2
+        ],
+        [
+          "short_rice",
+          97
+        ],
+        [
+          "onion",
+          79
+        ],
+        [
+          "soy_sauce",
+          22
+        ],
+        [
+          "scallion",
+          18
+        ],
+        [
+          "broth",
+          121
+        ]
+      ],
+      "steps": [
+        "Zieni qepën dhe pulën në lëng me salcë soje 8 min; hidhni vezët sipër, mbulojeni 90 sekonda."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "ea_kimchi",
+      "name": "Supë Koreane Kimchi me Tofu & Oriz",
+      "reg": "east_asian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 24,
+      "kcal": 690,
+      "p": 29,
+      "c": 101,
+      "f": 17,
+      "val": true,
+      "note": "Vegane dhe pa gluten.",
+      "ing": [
+        [
+          "kimchi",
+          150
+        ],
+        [
+          "tofu",
+          163
+        ],
+        [
+          "short_rice",
+          94
+        ],
+        [
+          "mushroom",
+          81
+        ],
+        [
+          "scallion",
+          25
+        ],
+        [
+          "sesame_oil",
+          8
+        ],
+        [
+          "broth",
+          325
+        ]
+      ],
+      "steps": [
+        "Kaurdisni kimchin në vaj susami; zieni me lëng, tofu e kërpudha 15 min."
+      ],
+      "spicy": true
+    },
+    {
+      "id": "sea_curry",
+      "name": "Kerri Tajlandez me Kokos, Tofu & Kungulleshka",
+      "reg": "southeast_asian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 24,
+      "kcal": 690,
+      "p": 24,
+      "c": 85,
+      "f": 29,
+      "note": "Vegan dhe pa gluten.",
+      "ing": [
+        [
+          "tofu",
+          142
+        ],
+        [
+          "coconut_milk",
+          153
+        ],
+        [
+          "curry_paste",
+          21
+        ],
+        [
+          "rice",
+          88
+        ],
+        [
+          "zucchini",
+          106
+        ],
+        [
+          "bell_pepper",
+          83
+        ],
+        [
+          "lime",
+          1
+        ],
+        [
+          "herbs",
+          7
+        ]
+      ],
+      "steps": [
+        "Zieni pastën kerri me qumësht kokosi, tofu, kungulleshka dhe speca 12 min mbi oriz."
+      ],
+      "spicy": true
+    },
+    {
+      "id": "sea_pho",
+      "name": "Supë Vietnameze Phở Gà me Pulë & Makarona Orizi",
+      "reg": "southeast_asian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 28,
+      "kcal": 690,
+      "p": 47,
+      "c": 92,
+      "f": 14,
+      "note": "Pa gluten dhe pa bulmet.",
+      "ing": [
+        [
+          "rice_noodles",
+          100
+        ],
+        [
+          "chicken_breast",
+          163
+        ],
+        [
+          "bok_choy",
+          113
+        ],
+        [
+          "ginger",
+          13
+        ],
+        [
+          "onion",
+          56
+        ],
+        [
+          "cilantro",
+          13
+        ],
+        [
+          "lime",
+          1
+        ],
+        [
+          "broth",
+          563
+        ],
+        [
+          "spices_warm",
+          4
+        ]
+      ],
+      "steps": [
+        "Zieni lëngun me xhenxhefil, qepë e pulë 14 min; hidheni mbi makaronat e orizit me lime."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "u_oats",
+      "name": "Tërshërë me Fruta Pylli, Portokall & Fara",
+      "reg": "nordic_british",
+      "types": [
+        "breakfast"
+      ],
+      "min": 10,
+      "kcal": 560,
+      "p": 18,
+      "c": 87,
+      "f": 16,
+      "val": true,
+      "note": "Pa gluten, pa bulmet, pa vezë, pa arra, pa sojë.",
+      "ing": [
+        [
+          "oats",
+          81
+        ],
+        [
+          "berries",
+          94
+        ],
+        [
+          "seeds",
+          25
+        ],
+        [
+          "orange",
+          160
+        ]
+      ],
+      "steps": [
+        "Zieni tërshërën në ujë 6 min; shtoni fruta pylli, fara dhe portokall."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "u_rice_bf",
+      "name": "Qull Orizi me Kokos, Banane & Kanellë",
+      "reg": "southeast_asian",
+      "types": [
+        "breakfast"
+      ],
+      "min": 18,
+      "kcal": 560,
+      "p": 13,
+      "c": 89,
+      "f": 18,
+      "val": true,
+      "note": "Mëngjes i ngrohtë pa alergjenë kryesorë.",
+      "ing": [
+        [
+          "rice",
+          81
+        ],
+        [
+          "coconut_milk",
+          88
+        ],
+        [
+          "banana",
+          130
+        ],
+        [
+          "seeds",
+          23
+        ],
+        [
+          "spices_warm",
+          3
+        ]
+      ],
+      "steps": [
+        "Zieni orizin me qumësht kokosi e ujë 15 min; shtoni banane, kanellë dhe fara."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "u_quinoa",
+      "name": "Tas Mesdhetar me Kuinoa, Qiqra & Perime Furre",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 25,
+      "kcal": 690,
+      "p": 25,
+      "c": 98,
+      "f": 22,
+      "val": true,
+      "note": "Plot proteina bimore dhe pa alergjenë kryesorë.",
+      "ing": [
+        [
+          "quinoa",
+          81
+        ],
+        [
+          "chickpeas",
+          119
+        ],
+        [
+          "zucchini",
+          119
+        ],
+        [
+          "carrot",
+          94
+        ],
+        [
+          "cucumber",
+          81
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "olive_oil",
+          18
+        ],
+        [
+          "parsley",
+          10
+        ]
+      ],
+      "steps": [
+        "Zieni kuinoan dhe piqni kungulleshkat me karrota; përzijini me qiqra, kastravec, limon e vaj ulliri."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "u_lentil",
+      "name": "Gjellë me Thjerrëza të Kuqe, Xhenxhefil & Spinaq",
+      "reg": "south_asian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 26,
+      "kcal": 690,
+      "p": 26,
+      "c": 118,
+      "f": 12,
+      "val": true,
+      "note": "Pa qepë e hudhër, pa gluten, 100% vegane.",
+      "ing": [
+        [
+          "red_lentils",
+          106
+        ],
+        [
+          "sweet_potato",
+          163
+        ],
+        [
+          "rice",
+          75
+        ],
+        [
+          "spinach",
+          94
+        ],
+        [
+          "ginger",
+          13
+        ],
+        [
+          "spices_warm",
+          5
+        ],
+        [
+          "olive_oil",
+          13
+        ],
+        [
+          "lemon",
+          0.5
+        ]
+      ],
+      "steps": [
+        "Zieni xhenxhefilin, shafranin, pataten e ëmbël dhe thjerrëzat 18 min; shtoni spinaqin në fund me oriz."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "u_chicken",
+      "name": "Pulë me Karrota, Kungulleshka & Oriz me Limon",
+      "reg": "balkan",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 32,
+      "kcal": 690,
+      "p": 42,
+      "c": 70,
+      "f": 26,
+      "note": "Vakt familjar pa gluten, pa bulmet, pa arra dhe pa hudhër/qepë.",
+      "ing": [
+        [
+          "chicken_thigh",
+          192
+        ],
+        [
+          "rice",
+          84
+        ],
+        [
+          "carrot",
+          102
+        ],
+        [
+          "zucchini",
+          102
+        ],
+        [
+          "lemon",
+          1
+        ],
+        [
+          "olive_oil",
+          14
+        ],
+        [
+          "spices_med",
+          4
+        ]
+      ],
+      "steps": [
+        "Skuqni pulën në vaj ulliri me rigon; zieni me karrota dhe oriz 22 min, shtoni kungulleshkat e limonin."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "sn_fruit",
+      "name": "Mollë, Banane & Fara të Pjekura",
+      "reg": "italian",
+      "types": [
+        "snack"
+      ],
+      "min": 2,
+      "kcal": 330,
+      "p": 9,
+      "c": 46,
+      "f": 13,
+      "val": true,
+      "note": "Meze e menjëhershme pa alergjenë.",
+      "ing": [
+        [
+          "apple",
+          160
+        ],
+        [
+          "banana",
+          130
+        ],
+        [
+          "seeds",
+          27
+        ]
+      ],
+      "steps": [
+        "Lani e prisni frutat dhe shijojini me fara."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "sn_hummus",
+      "name": "Karrota, Kastravec & Pure Qiqrash me Limon",
+      "reg": "middle_eastern",
+      "types": [
+        "snack"
+      ],
+      "min": 5,
+      "kcal": 330,
+      "p": 13,
+      "c": 41,
+      "f": 13,
+      "val": true,
+      "note": "Meze krokante me fibra.",
+      "ing": [
+        [
+          "chickpeas",
+          88
+        ],
+        [
+          "carrot",
+          122
+        ],
+        [
+          "cucumber",
+          108
+        ],
+        [
+          "olive_oil",
+          8
+        ],
+        [
+          "lemon",
+          0.5
+        ]
+      ],
+      "steps": [
+        "Shtypni qiqrat me vaj ulliri, limon e kripë; shoqërojini me karrota e kastravec."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "sn_eggs",
+      "name": "Vezë të Ziera me Kastravec, Domate & Rigon",
+      "reg": "balkan",
+      "types": [
+        "snack"
+      ],
+      "min": 8,
+      "kcal": 330,
+      "p": 24,
+      "c": 12,
+      "f": 20,
+      "val": true,
+      "note": "Meze e kripur me proteina.",
+      "ing": [
+        [
+          "eggs",
+          3
+        ],
+        [
+          "cucumber",
+          122
+        ],
+        [
+          "tomato",
+          88
+        ],
+        [
+          "spices_med",
+          1
+        ]
+      ],
+      "steps": [
+        "Zieni vezët 7 min, pritini me kastravec e domate dhe spërkatini me rigon."
+      ],
+      "spicy": false
+    },
+    {
+      "id": "it_spaghetti_pomodoro",
+      "name": "Spaghetti al Pomodoro & Borzilok i Freskët",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 20,
+      "kcal": 680,
+      "p": 22,
+      "c": 104,
+      "f": 18,
+      "val": true,
+      "spicy": false,
+      "note": "Klasikja e përditshme italiane me makarona Barilla/Conad, salcë domatesh dhe vaj ulliri ekstra virgjër.",
+      "ing": [
+        [
+          "pasta",
+          120
+        ],
+        [
+          "canned_tomato",
+          200
+        ],
+        [
+          "olive_oil",
+          20
+        ],
+        [
+          "garlic",
+          8
+        ],
+        [
+          "herbs",
+          6
+        ],
+        [
+          "hard_cheese",
+          25
+        ]
+      ],
+      "steps": [
+        "Zieni makaronat al dente në ujë me kripë për 9–10 minuta.",
+        "Kaurdisni hudhrën në vaj ulliri 1 minutë, shtoni passatën e domates dhe ziejini 10 minuta.",
+        "Përzieni makaronat me salcën, borzilokun dhe parmigianon e grirë."
+      ]
+    },
+    {
+      "id": "it_aglio_olio",
+      "name": "Spaghetti Aglio, Olio e Peperoncino (Pikante)",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 15,
+      "kcal": 660,
+      "p": 18,
+      "c": 96,
+      "f": 22,
+      "val": true,
+      "spicy": true,
+      "note": "E shpejtë, ekonomike dhe me aromë pikante specash — gati në 15 minuta.",
+      "ing": [
+        [
+          "pasta",
+          125
+        ],
+        [
+          "olive_oil",
+          25
+        ],
+        [
+          "garlic",
+          10
+        ],
+        [
+          "chili",
+          8
+        ],
+        [
+          "parsley",
+          8
+        ],
+        [
+          "hard_cheese",
+          20
+        ]
+      ],
+      "steps": [
+        "Zieni spagetit al dente dhe ruani gjysmë gote nga uji i zierjes.",
+        "Ngrohni vajin e ullirit me hudhrën e prerë hollë dhe specin djegës për 2 minuta.",
+        "Përzieni makaronat me salcën, pak ujë zierjeje dhe majdanoz të freskët."
+      ]
+    },
+    {
+      "id": "it_arrabbiata",
+      "name": "Penne all'Arrabbiata (Pikante)",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 22,
+      "kcal": 675,
+      "p": 21,
+      "c": 102,
+      "f": 18,
+      "val": true,
+      "spicy": true,
+      "note": "Recetë tradicionale romane me salcë domatesh dhe spec djegës — përjashtohet automatikisht me \"Jo pikante\".",
+      "ing": [
+        [
+          "pasta",
+          120
+        ],
+        [
+          "canned_tomato",
+          210
+        ],
+        [
+          "olive_oil",
+          20
+        ],
+        [
+          "garlic",
+          8
+        ],
+        [
+          "chili",
+          10
+        ],
+        [
+          "parsley",
+          6
+        ]
+      ],
+      "steps": [
+        "Skuqni hudhrën dhe specin djegës në vaj ulliri për 2 minuta.",
+        "Shtoni salcën e domates dhe ziejini 12 minuta derisa të trashet.",
+        "Përzieni penet al dente me salcën dhe majdanoz."
+      ]
+    },
+    {
+      "id": "it_pesto",
+      "name": "Penne al Pesto Genovese & Parmigiano",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 18,
+      "kcal": 740,
+      "p": 24,
+      "c": 94,
+      "f": 29,
+      "val": true,
+      "spicy": false,
+      "note": "Makarona italiane me Pesto Barilla/Conad, djathë të fortë dhe domate të freskëta.",
+      "ing": [
+        [
+          "pasta",
+          120
+        ],
+        [
+          "pesto",
+          55
+        ],
+        [
+          "hard_cheese",
+          30
+        ],
+        [
+          "tomato",
+          80
+        ],
+        [
+          "olive_oil",
+          10
+        ]
+      ],
+      "steps": [
+        "Zieni makaronat al dente dhe ruani 3 lugë ujë zierjeje.",
+        "Përzieni makaronat e nxehta me peston, pak ujë zierjeje, parmigiano dhe domate të prera."
+      ]
+    },
+    {
+      "id": "it_bolognese",
+      "name": "Spaghetti alla Bolognese me Mish Viçi (35 min)",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 790,
+      "p": 42,
+      "c": 92,
+      "f": 27,
+      "val": false,
+      "spicy": false,
+      "note": "Ragù i shpejtë me mish viçi të grirë, karrotë, qepë dhe passata — 100% hallall dhe i shijshëm.",
+      "ing": [
+        [
+          "pasta",
+          115
+        ],
+        [
+          "ground_beef",
+          145
+        ],
+        [
+          "canned_tomato",
+          190
+        ],
+        [
+          "onion",
+          50
+        ],
+        [
+          "carrot",
+          50
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "hard_cheese",
+          25
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën dhe karrotën e grirë imët në vaj ulliri për 5 minuta.",
+        "Shtoni mishin e viçit dhe skuqeni derisa të marrë ngjyrë; hidhni passatën e domates dhe ziejini 18 minuta.",
+        "Shërbejeni mbi spageti al dente me djathë të grirë."
+      ]
+    },
+    {
+      "id": "it_carbonara",
+      "name": "Spaghetti alla Carbonara Klasike",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 20,
+      "kcal": 810,
+      "p": 36,
+      "c": 90,
+      "f": 33,
+      "val": false,
+      "spicy": false,
+      "note": "Receta autentike romane me vezë, djathë të grirë dhe pançetë — gati për 20 min.",
+      "ing": [
+        [
+          "pasta",
+          120
+        ],
+        [
+          "eggs",
+          2
+        ],
+        [
+          "prosciutto",
+          75
+        ],
+        [
+          "hard_cheese",
+          40
+        ],
+        [
+          "olive_oil",
+          8
+        ]
+      ],
+      "steps": [
+        "Skuqni pançetën derisa të bëhet krokante dhe zieni spagetit al dente.",
+        "Rrihni vezët me djathin e grirë dhe piper të zi.",
+        "Hiqeni tiganin nga zjarri, përzieni makaronat me kremin e vezës dhe pak ujë zierjeje."
+      ]
+    },
+    {
+      "id": "it_pule_pana",
+      "name": "Penne me Fileto Pule, Kërpudha & Pana",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 25,
+      "kcal": 785,
+      "p": 46,
+      "c": 84,
+      "f": 28,
+      "val": false,
+      "spicy": false,
+      "note": "Kremoz, i pasur me proteina dhe gati në 25 minuta me Pana DESPAR/Conad.",
+      "ing": [
+        [
+          "pasta",
+          110
+        ],
+        [
+          "chicken_breast",
+          150
+        ],
+        [
+          "mushroom",
+          100
+        ],
+        [
+          "cream",
+          90
+        ],
+        [
+          "olive_oil",
+          12
+        ],
+        [
+          "garlic",
+          6
+        ],
+        [
+          "hard_cheese",
+          20
+        ]
+      ],
+      "steps": [
+        "Skuqni copat e pulës dhe kërpudhat në vaj ulliri me hudhër për 8 minuta.",
+        "Hidhni panën e kuzhinës dhe ziejini 4 minuta derisa të lidhet salca.",
+        "Përzieni makaronat al dente dhe spërkateni me djathë të grirë."
+      ]
+    },
+    {
+      "id": "it_tonno_pasta",
+      "name": "Penne al Tonno, Domate & Ullinj",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 20,
+      "kcal": 730,
+      "p": 38,
+      "c": 92,
+      "f": 22,
+      "val": true,
+      "spicy": false,
+      "note": "E pasur me Omega-3, hallall dhe gati për 20 minuta me ton në vaj ulliri.",
+      "ing": [
+        [
+          "pasta",
+          115
+        ],
+        [
+          "tuna",
+          120
+        ],
+        [
+          "canned_tomato",
+          160
+        ],
+        [
+          "olives",
+          30
+        ],
+        [
+          "garlic",
+          6
+        ],
+        [
+          "olive_oil",
+          12
+        ],
+        [
+          "parsley",
+          6
+        ]
+      ],
+      "steps": [
+        "Kaurdisni hudhrën, shtoni domatet dhe ullinjtë e prerë për 8 minuta.",
+        "Shtoni tonin e kulluar dhe përzieni me makaronat al dente e majdanoz."
+      ]
+    },
+    {
+      "id": "it_norma",
+      "name": "Rigatoni alla Norma (Patëllxhan & Mozzarella)",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 32,
+      "kcal": 720,
+      "p": 27,
+      "c": 94,
+      "f": 26,
+      "val": true,
+      "spicy": false,
+      "note": "Specialitet sicilian vegjetarian me patëllxhanë të pjekur, salcë domatesh dhe mozzarella.",
+      "ing": [
+        [
+          "pasta",
+          115
+        ],
+        [
+          "eggplant",
+          160
+        ],
+        [
+          "canned_tomato",
+          180
+        ],
+        [
+          "mozzarella",
+          70
+        ],
+        [
+          "olive_oil",
+          18
+        ],
+        [
+          "garlic",
+          6
+        ],
+        [
+          "herbs",
+          6
+        ]
+      ],
+      "steps": [
+        "Skuqni kubat e patëllxhanit në vaj ulliri për 10 minuta derisa të zbuten.",
+        "Shtoni hudhrën dhe passatën e domates e ziejini 10 minuta.",
+        "Përzieni makaronat me salcën dhe kubat e mozzarellës së freskët."
+      ]
+    },
+    {
+      "id": "it_skillet_lasagna",
+      "name": "Lasagna e Shpejtë në Tigan me Viç & Mozzarella",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 820,
+      "p": 45,
+      "c": 82,
+      "f": 34,
+      "val": false,
+      "spicy": false,
+      "note": "E gjithë shija e lazanjës tradicionale në një tigan të vetëm për vetëm 35 minuta!",
+      "ing": [
+        [
+          "pasta",
+          105
+        ],
+        [
+          "ground_beef",
+          140
+        ],
+        [
+          "canned_tomato",
+          200
+        ],
+        [
+          "mozzarella",
+          85
+        ],
+        [
+          "curd_cheese",
+          50
+        ],
+        [
+          "onion",
+          45
+        ],
+        [
+          "olive_oil",
+          12
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën dhe mishin e grirë në tigan të thellë për 7 minuta.",
+        "Shtoni passatën, 250 ml ujë dhe makaronat e thyera; ziejini me kapak 15 minuta.",
+        "Vendosni gjizën dhe mozzarellën sipër e mbulojeni 5 minuta derisa të shkrijë."
+      ]
+    },
+    {
+      "id": "it_pizza_margherita",
+      "name": "Pizza Margherita Shtëpie (25 min)",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 25,
+      "kcal": 780,
+      "p": 31,
+      "c": 98,
+      "f": 28,
+      "val": true,
+      "spicy": false,
+      "note": "Me brumë pice të gatshëm nga supermarketi, salcë domateje, mozzarella dhe borzilok — gati në 25 min!",
+      "ing": [
+        [
+          "pizza_dough",
+          210
+        ],
+        [
+          "canned_tomato",
+          110
+        ],
+        [
+          "mozzarella",
+          110
+        ],
+        [
+          "olive_oil",
+          14
+        ],
+        [
+          "herbs",
+          6
+        ],
+        [
+          "spices_med",
+          2
+        ]
+      ],
+      "steps": [
+        "Hapni brumin e picës në tepsi me letër furre dhe lyejeni me salcë domateje e rigon.",
+        "Vendosni fetat e mozzarellës dhe pak vaj ulliri.",
+        "Piqeni në furrë të nxehtë 230°C për 14–16 minuta derisa bordet të skuqen."
+      ]
+    },
+    {
+      "id": "it_pizza_pule",
+      "name": "Pizza me Fileto Pule, Speca & Mozzarella",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 30,
+      "kcal": 840,
+      "p": 51,
+      "c": 96,
+      "f": 27,
+      "val": false,
+      "spicy": false,
+      "note": "Pizza plot proteina, 100% hallall dhe e shpejtë — perfekte për darkë ose drekë.",
+      "ing": [
+        [
+          "pizza_dough",
+          200
+        ],
+        [
+          "chicken_breast",
+          120
+        ],
+        [
+          "canned_tomato",
+          100
+        ],
+        [
+          "mozzarella",
+          100
+        ],
+        [
+          "bell_pepper",
+          70
+        ],
+        [
+          "olive_oil",
+          12
+        ],
+        [
+          "spices_med",
+          2
+        ]
+      ],
+      "steps": [
+        "Skuqni shkurt copat e holla të pulës me rigon për 5 minuta.",
+        "Hapni brumin, shtroni salcën, mozzarellën, pulën dhe specat e prerë.",
+        "Piqeni në 230°C për 15 minuta."
+      ]
+    },
+    {
+      "id": "it_pizza_ton",
+      "name": "Pizza al Tonno, Qepë & Ullinj",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 25,
+      "kcal": 800,
+      "p": 42,
+      "c": 96,
+      "f": 26,
+      "val": true,
+      "spicy": false,
+      "note": "Klasike italiane e pëlqyer në gjithë Shqipërinë — e pasur me proteina dhe pa mish të kuq.",
+      "ing": [
+        [
+          "pizza_dough",
+          200
+        ],
+        [
+          "tuna",
+          100
+        ],
+        [
+          "canned_tomato",
+          100
+        ],
+        [
+          "mozzarella",
+          90
+        ],
+        [
+          "onion",
+          40
+        ],
+        [
+          "olives",
+          25
+        ],
+        [
+          "olive_oil",
+          10
+        ]
+      ],
+      "steps": [
+        "Shtroni salcën dhe mozzarellën mbi brumin e picës.",
+        "Shpërndani tonin e kulluar, unazat e holla të qepës dhe ullinjtë.",
+        "Piqeni në 230°C për 15 minuta."
+      ]
+    },
+    {
+      "id": "it_pizza_quattro",
+      "name": "Pizza Quattro Formaggi (Djathëra Italianë)",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 25,
+      "kcal": 830,
+      "p": 37,
+      "c": 94,
+      "f": 34,
+      "val": false,
+      "spicy": false,
+      "note": "Për adhuruesit e djathit — mozzarella, kaçkavall/parmigiano, djathë i bardhë dhe gjizë.",
+      "ing": [
+        [
+          "pizza_dough",
+          200
+        ],
+        [
+          "mozzarella",
+          95
+        ],
+        [
+          "hard_cheese",
+          35
+        ],
+        [
+          "feta",
+          35
+        ],
+        [
+          "curd_cheese",
+          40
+        ],
+        [
+          "olive_oil",
+          10
+        ],
+        [
+          "spices_med",
+          2
+        ]
+      ],
+      "steps": [
+        "Hapni brumin e picës dhe lyejeni lehtë me vaj ulliri.",
+        "Shpërndani të katër llojet e djathërave me pak rigon dhe piqeni 15 min në 230°C."
+      ]
+    },
+    {
+      "id": "it_pizza_prosciutto",
+      "name": "Pizza Prosciutto e Funghi",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 25,
+      "kcal": 820,
+      "p": 40,
+      "c": 96,
+      "f": 30,
+      "val": false,
+      "spicy": false,
+      "note": "Pizza tradicionale italiane me proshutë, kërpudha të freskëta dhe mozzarella.",
+      "ing": [
+        [
+          "pizza_dough",
+          200
+        ],
+        [
+          "prosciutto",
+          70
+        ],
+        [
+          "mushroom",
+          80
+        ],
+        [
+          "canned_tomato",
+          100
+        ],
+        [
+          "mozzarella",
+          100
+        ],
+        [
+          "olive_oil",
+          10
+        ]
+      ],
+      "steps": [
+        "Shtroni salcën, mozzarellën dhe kërpudhat e prera hollë mbi brumë.",
+        "Piqeni 14 minuta në 230°C dhe shtoni proshutën në minutat e fundit."
+      ]
+    },
+    {
+      "id": "it_pizza_diavola",
+      "name": "Pizza Diavola Pikante",
+      "reg": "italian",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 25,
+      "kcal": 835,
+      "p": 39,
+      "c": 96,
+      "f": 32,
+      "val": false,
+      "spicy": true,
+      "note": "Pizza pikante me salcë domateje, mozzarella, proshutë dhe spec djegës.",
+      "ing": [
+        [
+          "pizza_dough",
+          200
+        ],
+        [
+          "prosciutto",
+          75
+        ],
+        [
+          "canned_tomato",
+          100
+        ],
+        [
+          "mozzarella",
+          100
+        ],
+        [
+          "chili",
+          10
+        ],
+        [
+          "olive_oil",
+          12
+        ]
+      ],
+      "steps": [
+        "Hapni brumin e picës, shtroni salcën, mozzarellën, proshutën dhe specin djegës.",
+        "Piqeni 15 minuta në 230°C."
+      ]
+    },
+    {
+      "id": "it_caprese_toast",
+      "name": "Bruschetta Caprese me Mozzarella, Vezë & Domate",
+      "reg": "italian",
+      "types": [
+        "breakfast"
+      ],
+      "min": 15,
+      "kcal": 580,
+      "p": 28,
+      "c": 54,
+      "f": 28,
+      "val": true,
+      "spicy": false,
+      "note": "Mëngjes i shijshëm italian me bukë të thekur, mozzarella, domate, vezë dhe vaj ulliri.",
+      "ing": [
+        [
+          "bread",
+          100
+        ],
+        [
+          "mozzarella",
+          75
+        ],
+        [
+          "eggs",
+          2
+        ],
+        [
+          "tomato",
+          100
+        ],
+        [
+          "olive_oil",
+          15
+        ],
+        [
+          "herbs",
+          5
+        ]
+      ],
+      "steps": [
+        "Thëkni fetat e bukës dhe skuqni ose zieni 2 vezë.",
+        "Vendosni domatet e prera, mozzarellën, vajin e ullirit dhe borzilokun sipër."
+      ]
+    },
+    {
+      "id": "it_tost_banane",
+      "name": "Tost Italian me Gjizë, Banane, Mjaltë & Arra",
+      "reg": "italian",
+      "types": [
+        "breakfast",
+        "snack"
+      ],
+      "min": 8,
+      "kcal": 555,
+      "p": 21,
+      "c": 76,
+      "f": 19,
+      "val": true,
+      "spicy": false,
+      "note": "Mëngjes i shpejtë dhe plot energji me banane të freskët, gjizë/ricotta dhe mjaltë.",
+      "ing": [
+        [
+          "bread",
+          95
+        ],
+        [
+          "curd_cheese",
+          85
+        ],
+        [
+          "banana",
+          130
+        ],
+        [
+          "honey",
+          22
+        ],
+        [
+          "nuts",
+          25
+        ]
+      ],
+      "steps": [
+        "Thëkni bukën, lyejeni me gjizë të freskët dhe vendosni feta bananeje.",
+        "Spërkateni me mjaltë dhe arra të thërrmuara."
+      ]
+    },
+    {
+      "id": "gr_souvlaki",
+      "name": "Souvlaki Pule me Tzatziki & Patate Furre",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 780,
+      "p": 48,
+      "c": 78,
+      "f": 29,
+      "val": false,
+      "spicy": false,
+      "note": "Klasikja greke me kubikë pule të marinuar me limon e rigon, salcë kosi dhe patate.",
+      "ing": [
+        [
+          "chicken_breast",
+          175
+        ],
+        [
+          "potato",
+          240
+        ],
+        [
+          "yogurt",
+          110
+        ],
+        [
+          "cucumber",
+          85
+        ],
+        [
+          "lemon",
+          0.5
+        ],
+        [
+          "olive_oil",
+          18
+        ],
+        [
+          "spices_med",
+          3
+        ]
+      ],
+      "steps": [
+        "Piqni patatet me vaj ulliri e rigon 28 minuta në 210°C.",
+        "Skuqni kubikët e pulës me limon e rigon 8 minuta në tigan zgare.",
+        "Përzieni kosin me kastravecin e grirë dhe shërbejini bashkë."
+      ]
+    },
+    {
+      "id": "gr_gyros_pan",
+      "name": "Gyros Pule në Tigan me Pita & Sallatë Greke",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 28,
+      "kcal": 755,
+      "p": 44,
+      "c": 82,
+      "f": 27,
+      "val": true,
+      "spicy": false,
+      "note": "Shije autentike gyros në shtëpi për më pak se 30 minuta, pa vaj të tepërt.",
+      "ing": [
+        [
+          "chicken_thigh",
+          170
+        ],
+        [
+          "flatbread",
+          110
+        ],
+        [
+          "tomato",
+          100
+        ],
+        [
+          "cucumber",
+          80
+        ],
+        [
+          "yogurt",
+          90
+        ],
+        [
+          "onion",
+          35
+        ],
+        [
+          "olive_oil",
+          12
+        ],
+        [
+          "spices_med",
+          3
+        ]
+      ],
+      "steps": [
+        "Prisni mishin e pulës në rripa të hollë dhe skuqeni me rigon e hudhër 10 minuta.",
+        "Ngrohni pitën dhe mbusheni me pulë, domate, kastravec, qepë dhe kos."
+      ]
+    },
+    {
+      "id": "gr_horiatiki_pita",
+      "name": "Sallatë Greke Horiatiki me Feta, Ullinj & Pita",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 15,
+      "kcal": 680,
+      "p": 24,
+      "c": 68,
+      "f": 35,
+      "val": true,
+      "spicy": false,
+      "note": "E freskët, vegjetariane dhe ngopëse — gati për 15 minuta.",
+      "ing": [
+        [
+          "tomato",
+          190
+        ],
+        [
+          "cucumber",
+          140
+        ],
+        [
+          "feta",
+          105
+        ],
+        [
+          "olives",
+          45
+        ],
+        [
+          "bell_pepper",
+          70
+        ],
+        [
+          "flatbread",
+          110
+        ],
+        [
+          "olive_oil",
+          22
+        ],
+        [
+          "spices_med",
+          2
+        ]
+      ],
+      "steps": [
+        "Prisni perimet në copa të mëdha dhe vendosni fetën e djathit sipër me ullinj, rigon dhe vaj ulliri.",
+        "Shërbejeni me pita të ngrohta të thekura."
+      ]
+    },
+    {
+      "id": "gr_spanakorizo",
+      "name": "Spanakorizo Grek (Oriz me Spinaq, Limon & Feta)",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 30,
+      "kcal": 690,
+      "p": 24,
+      "c": 90,
+      "f": 25,
+      "val": true,
+      "spicy": false,
+      "note": "Recetë tradicionale greke pa gluten, plot hekur dhe shumë ekonomike.",
+      "ing": [
+        [
+          "rice",
+          105
+        ],
+        [
+          "spinach",
+          180
+        ],
+        [
+          "feta",
+          75
+        ],
+        [
+          "onion",
+          60
+        ],
+        [
+          "lemon",
+          0.5
+        ],
+        [
+          "olive_oil",
+          20
+        ],
+        [
+          "herbs",
+          8
+        ]
+      ],
+      "steps": [
+        "Kaurdisni qepën dhe spinaqin 5 minuta në vaj ulliri.",
+        "Shtoni orizin dhe ujë të nxehtë; ziejini 18 minuta dhe shërbejeni me limon e djathë feta."
+      ]
+    },
+    {
+      "id": "gr_bifteki",
+      "name": "Bifteki Grek me Djathë Feta & Patate",
+      "reg": "greek",
+      "types": [
+        "lunch",
+        "dinner"
+      ],
+      "min": 35,
+      "kcal": 805,
+      "p": 46,
+      "c": 72,
+      "f": 36,
+      "val": false,
+      "spicy": false,
+      "note": "Qofte e madhe greke e mbushur me djathë të bardhë, e shoqëruar me patate furre.",
+      "ing": [
+        [
+          "ground_beef",
+          165
+        ],
+        [
+          "feta",
+          55
+        ],
+        [
+          "potato",
+          230
+        ],
+        [
+          "tomato",
+          90
+        ],
+        [
+          "onion",
+          40
+        ],
+        [
+          "olive_oil",
+          16
+        ],
+        [
+          "spices_med",
+          3
+        ]
+      ],
+      "steps": [
+        "Formoni biftekët me mish viçi e rigon duke futur djathë feta në mes.",
+        "Piqni patatet 25 min në 210°C dhe gatuani biftekët në tigan ose furrë 12 minuta."
+      ]
+    },
+    {
+      "id": "bk_tershe_banane",
+      "name": "Tërshërë e Ngrohtë me Qumësht, Banane & Arra",
+      "reg": "balkan",
+      "types": [
+        "breakfast"
+      ],
+      "min": 10,
+      "kcal": 605,
+      "p": 22,
+      "c": 88,
+      "f": 19,
+      "val": true,
+      "spicy": false,
+      "note": "Mëngjes i plotë me qumësht të freskët, banane, mjaltë dhe arra — energji për gjithë paraditen.",
+      "ing": [
+        [
+          "oats",
+          85
+        ],
+        [
+          "milk",
+          260
+        ],
+        [
+          "banana",
+          130
+        ],
+        [
+          "nuts",
+          25
+        ],
+        [
+          "honey",
+          18
+        ]
+      ],
+      "steps": [
+        "Zieni tërshërën me qumësht 5 minuta duke e përzier.",
+        "Shtoni fetat e bananes, arrat e copëtuara dhe mjaltin sipër."
+      ]
+    },
+    {
+      "id": "bk_veze_qumesht",
+      "name": "Omëletë Fshati me Djathë, Bukë Furre & Qumësht",
+      "reg": "balkan",
+      "types": [
+        "breakfast"
+      ],
+      "min": 14,
+      "kcal": 615,
+      "p": 32,
+      "c": 56,
+      "f": 29,
+      "val": true,
+      "spicy": false,
+      "note": "Mëngjes klasik shqiptar me 3 vezë, djathë të bardhë, bukë të thekur dhe një gotë qumësht.",
+      "ing": [
+        [
+          "eggs",
+          3
+        ],
+        [
+          "feta",
+          55
+        ],
+        [
+          "bread",
+          95
+        ],
+        [
+          "milk",
+          220
+        ],
+        [
+          "tomato",
+          80
+        ],
+        [
+          "olive_oil",
+          10
+        ]
+      ],
+      "steps": [
+        "Rrihni vezët me djathin e thërrmuar dhe skuqini në tigan me pak vaj ulliri.",
+        "Shërbejini me bukë të ngrohtë, domate dhe qumësht."
+      ]
+    },
+    {
+      "id": "sn_banana_nuts",
+      "name": "Banane e Freskët me Gjalpë Kikiriku & Arra",
+      "reg": "balkan",
+      "types": [
+        "snack"
+      ],
+      "min": 3,
+      "kcal": 365,
+      "p": 11,
+      "c": 42,
+      "f": 19,
+      "val": true,
+      "spicy": false,
+      "note": "Mesvakt i shpejtë energjik (100% bimor & pa gluten) — mban kaloritë mbi 2,000 kcal/ditë.",
+      "ing": [
+        [
+          "banana",
+          150
+        ],
+        [
+          "peanut_butter",
+          25
+        ],
+        [
+          "nuts",
+          20
+        ]
+      ],
+      "steps": [
+        "Prisni bananen në feta dhe shërbejeni me gjalpë kikiriku dhe arra."
+      ]
+    },
+    {
+      "id": "sn_greek_banana",
+      "name": "Kos Grek me Banane, Mjaltë & Bajame",
+      "reg": "greek",
+      "types": [
+        "snack",
+        "breakfast"
+      ],
+      "min": 4,
+      "kcal": 385,
+      "p": 18,
+      "c": 48,
+      "f": 14,
+      "val": true,
+      "spicy": false,
+      "note": "Mesvakt i freskët dhe i pasur me proteina — gati në 4 minuta.",
+      "ing": [
+        [
+          "yogurt",
+          200
+        ],
+        [
+          "banana",
+          120
+        ],
+        [
+          "honey",
+          20
+        ],
+        [
+          "nuts",
+          20
+        ]
+      ],
+      "steps": [
+        "Vendosni kosin në tas, shtoni fetat e bananes, mjaltin dhe arrat/bajamet."
+      ]
+    },
+    {
+      "id": "sn_caprese_bite",
+      "name": "Bruschetta Italiane me Mozzarella & Domate",
+      "reg": "italian",
+      "types": [
+        "snack"
+      ],
+      "min": 8,
+      "kcal": 350,
+      "p": 15,
+      "c": 36,
+      "f": 16,
+      "val": true,
+      "spicy": false,
+      "note": "Mesvakt i shijshëm italian me bukë të thekur, mozzarella, domate dhe vaj ulliri.",
+      "ing": [
+        [
+          "bread",
+          65
+        ],
+        [
+          "mozzarella",
+          55
+        ],
+        [
+          "tomato",
+          90
+        ],
+        [
+          "olive_oil",
+          12
+        ],
+        [
+          "herbs",
+          4
+        ]
+      ],
+      "steps": [
+        "Thëkni bukën, vendosni domatet e prera dhe mozzarellën me pak vaj ulliri e borzilok."
+      ]
+    }
+  ]
+}
