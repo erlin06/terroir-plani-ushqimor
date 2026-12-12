@@ -1,0 +1,33 @@
+name: Përditësimi Mujor i Çmimeve (Çdo Datë 1)
+
+on:
+  schedule:
+    # Çdo datë 1 të çdo muaji në 07:00 UTC (08:00 / 09:00 ora e Tiranës)
+    - cron: '0 7 1 * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  update-prices:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Update Albanian Supermarket Prices (prices.json & index.html)
+        run: python3 scripts/update_monthly_prices.py
+
+      - name: Commit & Push Updated Prices
+        run: |
+          git config user.name "Terroir Auto-Updater"
+          git config user.email "actions@users.noreply.github.com"
+          git add prices.json index.html
+          git diff --cached --quiet || git commit -m "chore: përditësim automatik mujor i çmimeve ($(date +'%Y-%m-01'))"
+          git push
