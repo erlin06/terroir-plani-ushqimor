@@ -322,13 +322,13 @@
       background: color-mix(in srgb, var(--surface-solid) 95%, transparent);
       backdrop-filter: blur(18px); -webkit-backdrop-filter: blur(18px);
       border-top: 1px solid var(--border);
-      display: grid; grid-template-columns: repeat(4, 1fr);
-      padding: 6px 6px calc(6px + var(--safe-bottom));
+      display: grid; grid-template-columns: repeat(5, 1fr);
+      padding: 6px 4px calc(6px + var(--safe-bottom));
     }
     @media (min-width: 640px) { .mobile-nav { display: none; } }
-    .m-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 4px; border-radius: 12px; font-size: 0.67rem; font-weight: 750; color: var(--muted); }
+    .m-nav-btn { display: flex; flex-direction: column; align-items: center; gap: 2px; padding: 6px 2px; border-radius: 12px; font-size: 0.63rem; font-weight: 750; color: var(--muted); white-space: nowrap; }
     .m-nav-btn.active { color: var(--primary-ink); background: var(--primary-soft); }
-    .m-nav-ico { font-size: 1.1rem; line-height: 1; }
+    .m-nav-ico { font-size: 1.08rem; line-height: 1; }
 
     .days-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
     @media (min-width: 700px) { .days-grid { grid-template-columns: repeat(2, 1fr); } }
@@ -394,6 +394,98 @@
     }
     .cooked-btn.done { background: var(--primary); border-color: var(--primary); color: #04150E; }
     [data-theme="light"] .cooked-btn.done { color: #FFFFFF; }
+    .heart-btn {
+      width: 32px; height: 32px; border-radius: 10px; display: grid; place-items: center;
+      border: 1px solid var(--border); background: var(--subtle); font-size: 0.9rem; flex-shrink: 0;
+    }
+    .heart-btn.on { background: var(--danger-soft); border-color: var(--danger); }
+    .star-row { display: inline-flex; align-items: center; gap: 3px; }
+    .star-btn { font-size: 1.05rem; padding: 2px; line-height: 1; opacity: 0.35; transition: transform 120ms; }
+    .star-btn.on { opacity: 1; }
+    .star-btn:active { transform: scale(1.2); }
+
+    /* YouCook Frigoriferi ("Çfarë ke në Frigorifer?") */
+    .fridge-hero {
+      background: linear-gradient(150deg, color-mix(in srgb, var(--cyan) 14%, var(--surface-solid)) 0%, var(--surface) 65%);
+      border: 1px solid color-mix(in srgb, var(--cyan) 34%, var(--border));
+      border-radius: 22px; padding: 16px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .fridge-grid { display: flex; flex-wrap: wrap; gap: 7px; }
+    .fridge-pill {
+      padding: 6px 11px; border-radius: 999px; font-size: 0.77rem; font-weight: 700;
+      border: 1px solid var(--border); background: var(--surface-solid); color: var(--ink-2);
+      display: inline-flex; align-items: center; gap: 5px; transition: all 140ms;
+    }
+    .fridge-pill.picked { background: var(--primary); border-color: var(--primary); color: #04150E; box-shadow: 0 4px 12px rgba(16, 185, 129, 0.25); }
+    [data-theme="light"] .fridge-pill.picked { color: #FFFFFF; }
+    .mic-btn {
+      height: 44px; padding: 0 13px; border-radius: 13px; font-weight: 800; font-size: 0.8rem;
+      background: var(--cyan-soft); border: 1px solid var(--cyan); color: var(--cyan);
+      display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; flex-shrink: 0;
+    }
+    .mic-btn.listening { background: var(--danger); border-color: var(--danger); color: #FFFFFF; animation: pulseLive 1.2s infinite; }
+    .match-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
+    @media (min-width: 720px) { .match-grid { grid-template-columns: repeat(2, 1fr); } }
+    .match-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: 20px; padding: 15px;
+      display: flex; flex-direction: column; gap: 9px; box-shadow: var(--shadow-sm);
+    }
+    .match-pct {
+      font-family: var(--font-mono); font-size: 0.72rem; font-weight: 850;
+      padding: 3px 9px; border-radius: 99px; white-space: nowrap;
+    }
+    .match-pct.ready { background: var(--primary); color: #04150E; }
+    [data-theme="light"] .match-pct.ready { color: #FFFFFF; }
+    .match-pct.near { background: var(--amber-soft); color: var(--amber); border: 1px solid color-mix(in srgb, var(--amber) 35%, transparent); }
+
+    /* YouCook Full-Screen Cook Mode (Hapi pas Hapi + Timer Live) */
+    .cook-overlay {
+      position: fixed; inset: 0; z-index: 95; background: var(--bg); background-image: var(--bg-glow);
+      display: flex; flex-direction: column; overflow: hidden;
+      animation: fadeStep 200ms ease-out;
+    }
+    .cook-top {
+      padding: 12px 16px; border-bottom: 1px solid var(--border);
+      background: color-mix(in srgb, var(--surface-solid) 92%, transparent);
+      backdrop-filter: blur(18px);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .cook-body {
+      flex: 1; overflow-y: auto; padding: 18px 16px 24px;
+      max-width: 660px; width: 100%; margin: 0 auto;
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .cook-step-card {
+      background: var(--surface); border: 1px solid color-mix(in srgb, var(--primary) 35%, var(--border));
+      border-radius: 24px; padding: 22px 18px; box-shadow: var(--shadow-sm);
+      display: flex; flex-direction: column; gap: 14px;
+    }
+    .cook-step-text { font-size: clamp(1.08rem, 4vw, 1.32rem); font-weight: 700; line-height: 1.48; color: var(--ink); }
+    .cook-timer-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
+      padding: 12px 14px; border-radius: 16px;
+      background: var(--subtle); border: 1px solid var(--border-strong);
+    }
+    .cook-timer-bar.running { background: var(--primary-soft); border-color: var(--primary); }
+    .cook-timer-bar.done { background: var(--amber-soft); border-color: var(--amber); }
+    .cook-clock { font-family: var(--font-mono); font-size: 1.45rem; font-weight: 900; color: var(--primary-ink); }
+    .cook-foot {
+      padding: 12px 16px calc(12px + var(--safe-bottom));
+      border-top: 1px solid var(--border); background: var(--surface-solid);
+      display: flex; justify-content: center;
+    }
+    .cook-foot-inner { max-width: 660px; width: 100%; display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+
+    /* YouCook "Pyet Shefin" (Chef Q&A & Ingredient Swap) */
+    .chef-box {
+      background: var(--subtle); border: 1px solid color-mix(in srgb, var(--cyan) 30%, var(--border));
+      border-radius: 16px; padding: 12px 13px; display: flex; flex-direction: column; gap: 9px;
+    }
+    .chef-bubble {
+      background: var(--surface-solid); border: 1px solid var(--border); border-radius: 13px;
+      padding: 9px 12px; font-size: 0.81rem; line-height: 1.45; color: var(--ink-2);
+    }
+    .chef-bubble strong { color: var(--primary-ink); }
 
     /* Qilari im (E kam në shtëpi) */
     .pantry-card {
@@ -419,9 +511,14 @@
     .modal-body { padding: 16px 18px; overflow-y: auto; display: flex; flex-direction: column; gap: 14px; }
     .modal-foot { padding: 12px 18px calc(12px + var(--safe-bottom)); border-top: 1px solid var(--border); background: var(--subtle); display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; }
 
-    .toast { position: fixed; bottom: calc(78px + var(--safe-bottom)); left: 50%; transform: translateX(-50%); z-index: 90; background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 99px; font-size: 0.8rem; font-weight: 750; box-shadow: var(--shadow-lg); white-space: nowrap; }
+    .toast { position: fixed; bottom: calc(78px + var(--safe-bottom)); left: 50%; transform: translateX(-50%); z-index: 100; background: var(--ink); color: var(--bg); padding: 10px 18px; border-radius: 99px; font-size: 0.8rem; font-weight: 750; box-shadow: var(--shadow-lg); white-space: nowrap; }
     @media (min-width: 640px) { .toast { bottom: 24px; } }
-    @media print { .no-print { display: none !important; } }
+    @media print {
+      .no-print { display: none !important; }
+      body.printing-recipe .top-bar, body.printing-recipe .plan-main, body.printing-recipe .mobile-nav { display: none !important; }
+      body.printing-recipe .modal-bg { position: static; background: #fff; padding: 0; }
+      body.printing-recipe .modal-box { max-height: none; box-shadow: none; border: none; color: #000; background: #fff; }
+    }
   </style>
 </head>
 <body>
@@ -1353,6 +1450,221 @@
       return finalizeMetrics(cfg, loc, cur, newDays, eligible.length, pantrySet, overrides);
     }
 
+    // ==================== 5B. MOTORI "YOUCOOK" (FRIGORIFERI, COOK MODE + TIMER, PYET SHEFIN, KUJTUES) ====================
+    const FRIDGE_PICKER_ITEMS = [
+      ['chicken_breast', '🍗 Fileto pule'], ['chicken_thigh', '🍗 Kofshë pule'], ['eggs', '🥚 Vezë'],
+      ['pasta', '🍝 Makarona'], ['pizza_dough', '🍕 Brumë pice'], ['rice', '🍚 Oriz'],
+      ['mozzarella', '🧀 Mozzarella'], ['feta', '🧀 Djathë i bardhë'], ['hard_cheese', '🧀 Kaçkavall/Parm.'],
+      ['curd_cheese', '🥣 Gjizë'], ['milk', '🥛 Qumësht'], ['yogurt', '🥣 Kos'],
+      ['tomato', '🍅 Domate'], ['canned_tomato', '🥫 Salcë domatesh'], ['potato', '🥔 Patate'],
+      ['bell_pepper', '🫑 Speca'], ['spinach', '🥬 Spinaq'], ['onion', '🧅 Qepë'],
+      ['garlic', '🧄 Hudhër'], ['mushroom', '🍄 Kërpudha'], ['ground_beef', '🥩 Mish viçi'],
+      ['tuna', '🐟 Ton'], ['white_fish', '🐟 Peshk'], ['banana', '🍌 Banane'],
+      ['cucumber', '🥒 Kastravec'], ['eggplant', '🍆 Patëllxhan'], ['white_beans', '🫘 Fasule'],
+      ['bread', '🍞 Bukë'], ['olive_oil', '🫒 Vaj ulliri'], ['pesto', '🌿 Pesto']
+    ];
+
+    const BASIC_ALWAYS_HOME = new Set(['olive_oil', 'oil', 'spices_med', 'spices_warm', 'vinegar', 'garlic', 'onion', 'herbs', 'parsley']);
+
+    function scoreFridgeRecipes(fridgeSet, pantrySet, cfg, filterMode, queryText) {
+      const owned = new Set([...fridgeSet, ...pantrySet]);
+      const q = norm(queryText || '');
+      const favs = state.favorites;
+      const list = [];
+      for (const r of RECIPES) {
+        if (r.min > 45) continue;
+        if (filterMode === 'favorites' && !favs.has(r.id)) continue;
+        if (filterMode === 'quick20' && r.min > 20) continue;
+
+        // Respekto filtrat e alergjive / dietës së përdoruesit (Hallall, Jo pikante, etj.)
+        const diets = getActiveDiets(cfg);
+        if (diets.includes('no_spicy') && r.spicy) continue;
+        let blocked = false;
+        for (const [id] of r.ing) {
+          const ing = INGREDIENTS[id];
+          if (!ing) continue;
+          if ((diets.includes('halal') || diets.includes('no_pork')) && ing.pork) { blocked = true; break; }
+          if (diets.includes('no_spicy') && ing.spicy) { blocked = true; break; }
+          if (diets.includes('vegan') && ing.animal) { blocked = true; break; }
+          if (diets.includes('vegetarian') && (ing.meat || ing.seafood)) { blocked = true; break; }
+          if (diets.includes('pescatarian') && ing.meat) { blocked = true; break; }
+          if (diets.includes('gluten_free') && ing.alg.includes('gluten')) { blocked = true; break; }
+          if (diets.includes('dairy_free') && ing.alg.includes('dairy')) { blocked = true; break; }
+          if (cfg.allergies.some(a => ing.alg.includes(a))) { blocked = true; break; }
+        }
+        if (blocked) continue;
+
+        if (q) {
+          const inName = norm(r.name).includes(q);
+          const inIng = r.ing.some(([id]) => {
+            const ing = INGREDIENTS[id];
+            return ing && (norm(ing.name).includes(q) || ing.syn.some(s => norm(s).includes(q)));
+          });
+          if (!inName && !inIng) continue;
+        }
+
+        const keyIngs = r.ing.filter(([id]) => !BASIC_ALWAYS_HOME.has(id));
+        const pool = keyIngs.length ? keyIngs : r.ing;
+        const have = [];
+        const missing = [];
+        for (const [id] of pool) {
+          if (owned.has(id)) have.push(id);
+          else missing.push(id);
+        }
+        const pct = Math.round((have.length / Math.max(1, pool.length)) * 100);
+        list.push({ r, have, missing, pct, isFav: favs.has(r.id) });
+      }
+      return list.sort((a, b) => {
+        if (fridgeSet.size > 0) {
+          if (b.pct !== a.pct) return b.pct - a.pct;
+          if (a.missing.length !== b.missing.length) return a.missing.length - b.missing.length;
+        }
+        if (b.isFav !== a.isFav) return (b.isFav ? 1 : 0) - (a.isFav ? 1 : 0);
+        return a.r.min - b.r.min;
+      });
+    }
+
+    function matchFridgeTextToIds(text) {
+      const toks = norm(text).split(/[\s,;.]+/).filter(t => t.length >= 3);
+      const found = [];
+      for (const [id, ing] of Object.entries(INGREDIENTS)) {
+        const hay = [norm(id.replace(/_/g, ' ')), norm(ing.name), ...(ing.syn || []).map(norm)];
+        if (toks.some(t => hay.some(h => h.includes(t) || t.includes(h)))) found.push(id);
+      }
+      return found;
+    }
+
+    // Zbulon automatikisht kohën (minuta/sekonda) brenda çdo hapi gatimi për Timer-in Live të Cook Mode!
+    function extractStepSeconds(stepText) {
+      const mMin = stepText.match(/(\d+)\s*(?:[–-]\s*(\d+))?\s*(?:minuta|minutë|min\b)/i);
+      if (mMin) {
+        const val = mMin[2] ? Math.round((Number(mMin[1]) + Number(mMin[2])) / 2) : Number(mMin[1]);
+        return Math.max(30, val * 60);
+      }
+      const mSec = stepText.match(/(\d+)\s*(?:sekonda|sek\b)/i);
+      if (mSec) return Math.max(10, Number(mSec[1]));
+      return 0;
+    }
+
+    function fmtClock(sec) {
+      const s = Math.max(0, Math.floor(sec));
+      const mm = Math.floor(s / 60);
+      const ss = s % 60;
+      return `${String(mm).padStart(2, '0')}:${String(ss).padStart(2, '0')}`;
+    }
+
+    function playTimerChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [880, 1174, 1318].forEach((freq, idx) => {
+          const osc = ctx.createOscillator();
+          const gain = ctx.createGain();
+          osc.type = 'sine';
+          osc.frequency.value = freq;
+          gain.gain.setValueAtTime(0.001, ctx.currentTime + idx * 0.16);
+          gain.gain.exponentialRampToValueAtTime(0.18, ctx.currentTime + idx * 0.16 + 0.03);
+          gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + idx * 0.16 + 0.35);
+          osc.connect(gain); gain.connect(ctx.destination);
+          osc.start(ctx.currentTime + idx * 0.16);
+          osc.stop(ctx.currentTime + idx * 0.16 + 0.38);
+        });
+      } catch {}
+    }
+
+    function getChefQuickQuestions(r) {
+      const ids = new Set(r.ing.map(([id]) => id));
+      const qs = [];
+      if (ids.has('eggs')) qs.push("S'kam vezë, çfarë të përdor?");
+      if (ids.has('mozzarella')) qs.push("S'kam mozzarella");
+      else if (ids.has('feta') || ids.has('curd_cheese') || ids.has('hard_cheese') || ids.has('cream')) qs.push("Si ta bëj pa bulmet?");
+      if (ids.has('chicken_breast') || ids.has('chicken_thigh')) qs.push("Zëvendëso pulën");
+      else if (ids.has('ground_beef') || ids.has('lamb')) qs.push("Zëvendëso mishin e kuq");
+      if (ids.has('pesto')) qs.push("S'kam pesto të gatshme");
+      qs.push("Këshillë nga shefi");
+      qs.push("Si ta bëj më shpejt?");
+      return qs.slice(0, 5);
+    }
+
+    function askChefAnswer(r, rawQ) {
+      const q = norm(rawQ);
+      const ids = new Set(r.ing.map(([id]) => id));
+      if (q.includes('veze') || q.includes('vez')) {
+        return "🥚 <strong>Zëvendësim për vezën:</strong> Për brumëra/petulla/omëleta të ëmbla përdor <strong>½ banane të shtypur</strong> ose <strong>3 lugë kos</strong> për çdo vezë. Për lidhje qoftesh ose mbushjesh përdor 2 lugë gjizë ose 1 lugë miell + 2 lugë ujë.";
+      }
+      if (q.includes('mozzarella') || q.includes('mocarela')) {
+        return "🧀 <strong>Pa Mozzarella:</strong> Përdor <strong>djathë kaçkavall</strong> të grirë (shkrin bukur te pizza/makaronat) ose një përzierje <strong>djathë i bardhë + gjizë</strong> me pak vaj ulliri.";
+      }
+      if (q.includes('bulmet') || q.includes('laktoz') || q.includes('djath') || q.includes('pana') || q.includes('kos') || q.includes('qumesht')) {
+        return "🥛 <strong>Opsioni pa bulmet / pana:</strong> Zëvendëso panën me <strong>qumësht kokosi / ujë zierjeje makaronash + 1 lugë vaj ulliri</strong>. Për djathë të grirë përdor arra të thërrmuara me pak kripë ose maja ushqyese.";
+      }
+      if (q.includes('pule') || q.includes('pul')) {
+        return "🍗 <strong>Zëvendësim për pulën:</strong> Mund të përdorësh <strong>fileto gjeli deti</strong>, <strong>ton konservë</strong> (në 5 min!), ose për opsion bimor <strong>qiqra / thjerrëza / tofu</strong> të skuqura me rigon.";
+      }
+      if (q.includes('mish') || q.includes('vic') || q.includes('qingj')) {
+        return "🥩 <strong>Zëvendësim për mishin e kuq:</strong> Zëvendësoje 1:1 me <strong>mish pule të grirë/prerë imët</strong> (gatuhet edhe 8 min më shpejt!) ose me <strong>thjerrëza kafe + kërpudha</strong> për Bolognese/Lazanja ekonomike.";
+      }
+      if (q.includes('pesto')) {
+        return "🌿 <strong>Pesto shtëpie në 2 min:</strong> Përziej në blender (ose grirë imët) borzilok/spinaq të freskët, 3 lugë vaj ulliri, ½ thelp hudhër, 2 lugë arra ose bajame dhe pak djathë të fortë.";
+      }
+      if (q.includes('shpejt') || q.includes('kohe') || q.includes('minuta')) {
+        return `⚡ <strong>Më shpejt se ${r.min} min:</strong> Ngroh ujin në kazan elektrik para se ta hedhësh në tenxhere, priji perimet në copa më të holla (piqen 35% më shpejt) dhe mbaj tiganin me kapak për të ruajtur nxehtësinë.`;
+      }
+      if (q.includes('ruaj') || q.includes('ngroh') || q.includes('neser')) {
+        return "🥡 <strong>Ruajtja & ngrohja:</strong> Ruaje në enë hermetike në frigorifer deri në <strong>2–3 ditë</strong>. Kur ta ngrohësh në tigan, shto 1–2 lugë ujë ose pak vaj ulliri që të mos thahet.";
+      }
+      if (q.includes('kalori') || q.includes('protein')) {
+        return `💪 <strong>Vlerat ushqyese (${r.kcal} kcal · ${r.p}g proteina):</strong> Për më shumë proteina shto 1 vezë të zier ose 60g djathë/gjizë anash; për ta mbajtur të lehtë zvogëlo vajin në 1 lugë çaji.`;
+      }
+      const tip = ids.has('pasta')
+        ? "Ruaj gjithmonë <strong>½ filxhan nga uji i zierjes së makaronave</strong> — niseshteja e lidh salcën si në restorant italian!"
+        : ids.has('pizza_dough')
+          ? "Ngrohe furrën në maksimum (<strong>230–250°C</strong>) me tepsinë brenda për 10 min para pjekjes: baza e picës bëhet super krokante!"
+          : "Kripe ushqimin në dy faza (pak në fillim, pak në fund) dhe shto vajin e ullirit ekstra virgjër ose limonin <strong>pasi ta heqësh nga zjarri</strong> për aromë maksimale.";
+      return `👨‍🍳 <strong>Këshilla e Shefit për "${esc(r.name)}":</strong> ${tip}`;
+    }
+
+    function downloadMealReminderIcs(r, mealLabel, timeStr) {
+      const [hh, mm] = (timeStr || '18:30').split(':').map(n => Number(n) || 0);
+      const now = new Date();
+      const start = new Date(now.getFullYear(), now.getMonth(), now.getDate(), hh, mm, 0);
+      if (start.getTime() < now.getTime() - 60000) start.setDate(start.getDate() + 1);
+      const end = new Date(start.getTime() + Math.max(20, r.min) * 60000);
+      const pad = n => String(n).padStart(2, '0');
+      const fmtDt = d => `${d.getFullYear()}${pad(d.getMonth() + 1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`;
+      const ingList = r.ing.map(([id]) => INGREDIENTS[id]?.name || id).join(', ');
+      const ics = [
+        'BEGIN:VCALENDAR',
+        'VERSION:2.0',
+        'PRODID:-//Terroir YouCook//SQ',
+        'BEGIN:VEVENT',
+        `UID:terroir-${r.id}-${Date.now()}@terroir.app`,
+        `DTSTAMP:${fmtDt(now)}`,
+        `DTSTART:${fmtDt(start)}`,
+        `DTEND:${fmtDt(end)}`,
+        `SUMMARY:🍳 Koha për gatim: ${r.name} (${r.min} min)`,
+        `DESCRIPTION:${mealLabel} · ${r.kcal} kcal · Përbërësit: ${ingList}`,
+        'BEGIN:VALARM',
+        'TRIGGER:-PT30M',
+        'ACTION:DISPLAY',
+        `DESCRIPTION:Filloni gatimin pas 30 min: ${r.name}`,
+        'END:VALARM',
+        'END:VEVENT',
+        'END:VCALENDAR'
+      ].join('\r\n');
+      const blob = new Blob([ics], { type: 'text/calendar;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `kujtues-${r.id}.ics`;
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      URL.revokeObjectURL(url);
+      flash(`🔔 U shkarkua kujtuesi për ${pad(hh)}:${pad(mm)} (hapet direkt në Kalendar)!`);
+    }
+
     // ==================== 6. GJENDJA & RUAJTJA ====================
     function loadSaved() {
       try { const raw = localStorage.getItem(STORAGE_KEY); return raw ? JSON.parse(raw) : null; } catch { return null; }
@@ -1382,6 +1694,15 @@
       todayDayIdx: Number.isInteger(saved?.todayDayIdx) ? saved.todayDayIdx : 0,
       scheduleView: 'today', // 'today' (Pamja Sot në krye) | 'week' (Gjithë Java)
       cooked: new Set(Array.isArray(saved?.cooked) ? saved.cooked : []),
+      favorites: new Set(Array.isArray(saved?.favorites) ? saved.favorites : []),
+      ratings: saved?.ratings || {},
+      fridge: new Set(Array.isArray(saved?.fridge) ? saved.fridge : []),
+      fridgeQuery: '',
+      fridgeFilter: 'all', // 'all' | 'favorites' | 'quick20'
+      cookMode: null, // { recipeId, dayIndex, type, portionMult, stepIdx, checkedIngs: Set, timers: { [stepIdx]: { total, left, running, done } } }
+      chefHistory: {},
+      reminderTime: saved?.reminderTime || '18:30',
+      voiceListening: false,
       pantry: new Set(Array.isArray(saved?.pantry) ? saved.pantry : []),
       overrides: saved?.overrides || {},
       recipeModal: null,
@@ -1391,6 +1712,29 @@
       plan: null,
       liveSynced: false
     };
+
+    // Timer interval live për YouCook Cook Mode (përditëson vetëm orën pa prishur scroll/focus!)
+    setInterval(() => {
+      if (!state.cookMode) return;
+      let anyRunning = false;
+      let finishedNow = false;
+      for (const [k, tm] of Object.entries(state.cookMode.timers || {})) {
+        if (!tm || !tm.running) continue;
+        anyRunning = true;
+        tm.left = Math.max(0, tm.left - 1);
+        const el = document.querySelector(`[data-timer-clock="${k}"]`);
+        if (el) el.textContent = fmtClock(tm.left);
+        if (tm.left === 0) {
+          tm.running = false;
+          tm.done = true;
+          finishedNow = true;
+        }
+      }
+      if (finishedNow) {
+        playTimerChime();
+        flash('⏰ Koha mbaroi! Kontrollo gatimin!');
+      }
+    }, 1000);
 
     // Backward-compatible migration if older saved cfg had single diet/mode
     if (!Array.isArray(state.cfg.diets)) state.cfg.diets = getActiveDiets(state.cfg);
@@ -1402,6 +1746,10 @@
           theme: state.theme, cfg: state.cfg,
           todayDayIdx: state.todayDayIdx,
           cooked: Array.from(state.cooked),
+          favorites: Array.from(state.favorites),
+          ratings: state.ratings,
+          fridge: Array.from(state.fridge),
+          reminderTime: state.reminderTime,
           pantry: Array.from(state.pantry), overrides: state.overrides
         }));
       } catch {}
@@ -1527,8 +1875,8 @@
               <div class="brand">
                 <div class="brand-icon">T</div>
                 <div style="min-width:0">
-                  <div class="brand-title">Terroir <span style="font-size:0.64rem;font-weight:800;color:var(--primary-ink);vertical-align:middle">3.1</span></div>
-                  <div class="brand-sub">⏱️ ≤45 min · ⚡ &gt;2,000 kcal · 🔄 Çdo datë 1</div>
+                  <div class="brand-title">Terroir <span style="font-size:0.64rem;font-weight:800;color:var(--primary-ink);vertical-align:middle">4.0</span></div>
+                  <div class="brand-sub">🍳 YouCook Mode · ⏱️ ≤45 min · ⚡ &gt;2,000 kcal</div>
                 </div>
               </div>
               <div class="top-actions">
@@ -1929,6 +2277,7 @@
               <button data-tab="receipts" class="d-tab ${state.tab === 'receipts' ? 'active' : ''}">🧾 Faturat (${activeStores.length})</button>
               <button data-tab="groceries" class="d-tab ${state.tab === 'groceries' ? 'active' : ''}">🛒 Pazari (${groceries.length})</button>
               <button data-tab="schedule" class="d-tab ${state.tab === 'schedule' ? 'active' : ''}">📅 Orari (${days.length}d)</button>
+              <button data-tab="fridge" class="d-tab ${state.tab === 'fridge' ? 'active' : ''}">🧊 Frigoriferi${state.fridge.size ? ` (${state.fridge.size})` : ''}</button>
               <button data-tab="insights" class="d-tab ${state.tab === 'insights' ? 'active' : ''}">📊 Analiza</button>
             </div>
             <!-- Rreshti 2 (i ndarë qartë!): Zgjedhja e Javës -->
@@ -1946,19 +2295,23 @@
           ${state.tab === 'receipts' ? renderReceiptsTab(plan, activeStores, weekArg, scopeLbl, cur, effScope) : ''}
           ${state.tab === 'groceries' ? renderGroceries(groceries, effScope, cur, plan, scopeLbl, bestStore) : ''}
           ${state.tab === 'schedule' ? renderSchedule(plan, weekDays, weekCost, cur) : ''}
+          ${state.tab === 'fridge' ? renderFridgeTab(plan, cur) : ''}
           ${state.tab === 'insights' ? renderInsights(plan, fullGroceries, cur, bestStore) : ''}
         </main>
 
-        <!-- SHIRITI FIKS POSHTË NË CELULAR -->
+        <!-- SHIRITI FIKS POSHTË NË CELULAR (5 TABE) -->
         <nav class="mobile-nav no-print" aria-label="Navigimi në celular">
           <button data-tab="receipts" class="m-nav-btn ${state.tab === 'receipts' ? 'active' : ''}">
-            <span class="m-nav-ico">🧾</span><span>Faturat (${activeStores.length})</span>
+            <span class="m-nav-ico">🧾</span><span>Faturat</span>
           </button>
           <button data-tab="groceries" class="m-nav-btn ${state.tab === 'groceries' ? 'active' : ''}">
-            <span class="m-nav-ico">🛒</span><span>Pazari (${groceries.length})</span>
+            <span class="m-nav-ico">🛒</span><span>Pazari</span>
           </button>
           <button data-tab="schedule" class="m-nav-btn ${state.tab === 'schedule' ? 'active' : ''}">
             <span class="m-nav-ico">📅</span><span>Orari</span>
+          </button>
+          <button data-tab="fridge" class="m-nav-btn ${state.tab === 'fridge' ? 'active' : ''}">
+            <span class="m-nav-ico">🧊</span><span>Frigo</span>
           </button>
           <button data-tab="insights" class="m-nav-btn ${state.tab === 'insights' ? 'active' : ''}">
             <span class="m-nav-ico">📊</span><span>Analiza</span>
@@ -2084,6 +2437,7 @@
       const activeSlots = todayDay ? ['breakfast', 'lunch', 'snack', 'dinner'].filter(t => todayDay.meals[t]) : [];
       const cookedCount = activeSlots.filter(t => state.cooked.has(`${todayDay.dayIndex}:${t}`)).length;
       const cookedPct = activeSlots.length ? Math.round((cookedCount / activeSlots.length) * 100) : 0;
+      const tonightSlot = todayDay?.meals?.dinner || todayDay?.meals?.lunch || null;
 
       return `
         <!-- Shiriti i pamjes: "✨ Sot" kundrejt "📅 Gjithë Java" -->
@@ -2093,13 +2447,13 @@
             <button data-sview="week" class="chip ${state.scheduleView === 'week' ? 'active' : ''}" style="padding:6px 12px;font-size:0.78rem">📅 Gjithë Java ${state.weekIdx + 1}</button>
           </div>
           <div style="display:flex;gap:7px">
-            <button data-tab="groceries" class="btn btn-sec btn-sm">🛒 Pazari</button>
+            <button data-tab="fridge" class="btn btn-sec btn-sm">🧊 Frigoriferi</button>
             <button data-act="regenWeek" class="btn btn-sec btn-sm">↻ Përziej</button>
           </div>
         </div>
 
         ${todayDay && state.scheduleView === 'today' ? `
-          <!-- KARTA "SOT": Pamje e shpejtë ditore me "Receta & Hapat" + tick "E gatova"! -->
+          <!-- KARTA "SOT" (YouCook Style): Fillo Gatimin + Timer + Kujtues + E gatova! -->
           <section class="today-card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
               <div>
@@ -2119,6 +2473,17 @@
               <div class="progress-fill" style="width:${cookedPct}%;background:linear-gradient(90deg,#10B981,#38BDF8)"></div>
             </div>
 
+            ${tonightSlot ? `
+              <div class="no-print" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;padding:9px 12px;border-radius:14px;background:var(--surface-solid);border:1px solid var(--border)">
+                <div style="display:flex;align-items:center;gap:7px;font-size:0.77rem">
+                  <span>🔔</span>
+                  <span><strong>Kujtues gatimi</strong> (30 min para):</span>
+                  <input id="inp-rem-time" type="time" value="${esc(state.reminderTime)}" style="background:var(--subtle);border:1px solid var(--border-strong);border-radius:8px;padding:3px 7px;font-family:var(--font-mono);font-size:0.76rem;color:var(--ink)" />
+                </div>
+                <button data-remind-meal="${todayDay.dayIndex}:${tonightSlot.type}" class="chip cyan" style="padding:5px 10px;font-size:0.72rem">📅 Shto në Kalendar (.ics)</button>
+              </div>
+            ` : ''}
+
             <div style="display:grid;grid-template-columns:1fr;gap:10px">
               ${activeSlots.map(t => {
                 const slot = todayDay.meals[t];
@@ -2129,6 +2494,7 @@
                 const regLbl = REG_BADGE[r.reg] || '🌍 Globale';
                 const cKey = `${todayDay.dayIndex}:${t}`;
                 const isCooked = state.cooked.has(cKey);
+                const isFav = state.favorites.has(r.id);
                 return `
                   <div class="today-meal ${isCooked ? 'cooked' : ''}">
                     <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
@@ -2137,11 +2503,13 @@
                     </div>
                     <button data-recipe="${cKey}" class="meal-name" style="font-size:1.02rem">${esc(r.name)}</button>
                     <div style="font-size:0.76rem;color:var(--muted)">
-                      ${kcalShow} kcal · ${Math.round(r.p * mult)}g proteina · ${r.steps.length} hapa gatimi
+                      ${kcalShow} kcal · ${Math.round(r.p * mult)}g proteina · ${r.steps.length} hapa gatimi${state.ratings[r.id] ? ` · ${'⭐'.repeat(state.ratings[r.id])}` : ''}
                     </div>
-                    <div style="display:flex;flex-wrap:wrap;gap:7px;margin-top:2px" class="no-print">
-                      <button data-recipe="${cKey}" class="btn btn-primary btn-sm" style="height:32px;font-size:0.74rem">📖 Receta &amp; Hapat</button>
+                    <div style="display:flex;flex-wrap:wrap;align-items:center;gap:7px;margin-top:2px" class="no-print">
+                      <button data-start-cook="${cKey}" class="btn btn-primary btn-sm" style="height:32px;font-size:0.74rem">🔥 Fillo Gatimin</button>
                       <button data-toggle-cooked="${cKey}" class="cooked-btn ${isCooked ? 'done' : ''}">${isCooked ? '✓ E gatova!' : '○ E gatova'}</button>
+                      <button data-recipe="${cKey}" class="btn btn-sec btn-sm" style="height:32px;font-size:0.73rem">📖 Receta</button>
+                      <button data-toggle-fav="${r.id}" class="heart-btn ${isFav ? 'on' : ''}" aria-label="Ruaj te të preferuarat" title="E preferuar">${isFav ? '❤️' : '🤍'}</button>
                       <button data-swap="${cKey}" class="btn btn-sec btn-sm" style="height:32px;font-size:0.73rem">Ndërro</button>
                     </div>
                   </div>
@@ -2152,7 +2520,7 @@
         ` : `
           <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;font-size:0.8rem;color:var(--muted)">
             <span><strong>Java ${state.weekIdx + 1}</strong> · <strong class="mono nowrap" style="color:var(--ink)">${fmtMoney(weekCost, cur)}</strong> · Të gjitha vaktet <strong>≤45 min</strong></span>
-            <span>Prek gatimin për hapat e recetës</span>
+            <span>Prek gatimin për hapat e recetës ose Cook Mode</span>
           </div>
           <div class="days-grid">
             ${weekDays.map(d => `
@@ -2180,8 +2548,9 @@
                       <div class="meal-top">
                         <span class="meal-tag">${MEAL_NAMES[t]} · ${regLbl}</span>
                         <div style="display:flex;gap:5px" class="no-print">
-                          <button data-toggle-cooked="${cKey}" class="btn btn-sm" style="height:26px;padding:0 8px;font-size:0.7rem;border:1px solid var(--border);background:${isCooked ? 'var(--primary)' : 'var(--subtle)'};color:${isCooked ? '#04150E' : 'var(--muted)'}">${isCooked ? '✓ Gatuar' : '○ E gatova'}</button>
-                          <button data-swap="${cKey}" class="btn btn-sm" style="height:26px;padding:0 8px;font-size:0.7rem;border:1px solid var(--border);background:var(--subtle);color:var(--muted)">Ndërro</button>
+                          <button data-start-cook="${cKey}" class="btn btn-sm" style="height:26px;padding:0 7px;font-size:0.7rem;background:var(--primary-soft);color:var(--primary-ink);border:1px solid color-mix(in srgb,var(--primary) 35%,transparent)">🔥 Gatuaj</button>
+                          <button data-toggle-cooked="${cKey}" class="btn btn-sm" style="height:26px;padding:0 7px;font-size:0.7rem;border:1px solid var(--border);background:${isCooked ? 'var(--primary)' : 'var(--subtle)'};color:${isCooked ? '#04150E' : 'var(--muted)'}">${isCooked ? '✓' : '○'}</button>
+                          <button data-swap="${cKey}" class="btn btn-sm" style="height:26px;padding:0 7px;font-size:0.7rem;border:1px solid var(--border);background:var(--subtle);color:var(--muted)">Ndërro</button>
                         </div>
                       </div>
                       <button data-recipe="${cKey}" class="meal-name" style="${isCooked ? 'text-decoration:line-through' : ''}">${esc(r.name)}</button>
@@ -2194,6 +2563,93 @@
                 }).join('')}
               </article>
             `).join('')}
+          </div>
+        `}
+      `;
+    }
+
+    // ==================== YOUCOOK TAB: "🧊 ÇFARË KE NË FRIGORIFER?" ====================
+    function renderFridgeTab(plan, cur) {
+      const allResults = scoreFridgeRecipes(state.fridge, state.pantry, state.cfg, 'all', state.fridgeQuery);
+      const results = state.fridgeFilter === 'all' ? allResults : scoreFridgeRecipes(state.fridge, state.pantry, state.cfg, state.fridgeFilter, state.fridgeQuery);
+      const favCount = state.favorites.size;
+      const stId = plan.bestStoreId || getPrimaryStore(state.cfg);
+
+      return `
+        <section class="fridge-hero no-print">
+          <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap">
+            <div>
+              <span class="eyebrow" style="color:var(--cyan)">🧊 YouCook · Frigoriferi im</span>
+              <h2 style="margin:4px 0 3px;font-size:1.22rem;font-weight:850">Çfarë mund të gatuaj sot me ç'kam në shtëpi?</h2>
+              <div style="font-size:0.78rem;color:var(--muted)">Zgjidh përbërësit, shkruaji ose thuaji me zë — gjejmë recetën ideale <strong>≤45 min</strong> me hapa &amp; timer live.</div>
+            </div>
+            ${state.fridge.size ? `<button data-act="clearFridge" class="chip danger" style="padding:5px 10px;font-size:0.72rem">Pastro (${state.fridge.size})</button>` : ''}
+          </div>
+
+          <div class="input-row">
+            <input id="inp-fridge-q" type="text" value="${esc(state.fridgeQuery)}" placeholder="Shkruaj p.sh. pulë, makarona, vezë, mozzarella..." class="input-box" style="height:44px;font-size:0.88rem" />
+            <button data-act="voiceFridge" class="mic-btn ${state.voiceListening ? 'listening' : ''}" title="Thuaj përbërësit me zë">${state.voiceListening ? '🔴 Po dëgjoj...' : '🎤 Me zë'}</button>
+          </div>
+
+          <div class="fridge-grid">
+            ${FRIDGE_PICKER_ITEMS.map(([id, lbl]) => {
+              const on = state.fridge.has(id);
+              return `<button data-toggle-fridge="${id}" class="fridge-pill ${on ? 'picked' : ''}">${on ? '✓ ' : ''}${lbl}</button>`;
+            }).join('')}
+          </div>
+
+          <div style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px;padding-top:4px;border-top:1px dashed var(--border)">
+            <div class="chips">
+              <button data-ffilter="all" class="chip ${state.fridgeFilter === 'all' ? 'active' : ''}" style="padding:5px 11px;font-size:0.74rem">Të gjitha (${allResults.length})</button>
+              <button data-ffilter="favorites" class="chip ${state.fridgeFilter === 'favorites' ? 'active' : ''}" style="padding:5px 11px;font-size:0.74rem">❤️ Të preferuarat (${favCount})</button>
+              <button data-ffilter="quick20" class="chip ${state.fridgeFilter === 'quick20' ? 'active' : ''}" style="padding:5px 11px;font-size:0.74rem">⚡ Super të shpejta (≤20m)</button>
+            </div>
+            ${state.fridge.size ? `<span style="font-size:0.74rem;color:var(--primary-ink);font-weight:750">✓ ${state.fridge.size} përbërës në frigorifer</span>` : ''}
+          </div>
+        </section>
+
+        ${!results.length ? `
+          <div class="card" style="text-align:center;padding:26px 18px;color:var(--muted)">
+            ${state.fridgeFilter === 'favorites'
+              ? 'Nuk ke shënuar ende receta të preferuara. Prek ❤️ te çdo recetë që të pëlqen!'
+              : 'Asnjë recetë nuk u gjet për këtë kërkim. Provo të fshish filtrin ose zgjidh përbërës të tjerë.'}
+          </div>
+        ` : `
+          <div class="match-grid">
+            ${results.slice(0, 18).map(({ r, missing, pct, isFav }) => {
+              const cost = recipeCost(r, plan.loc, cur, state.cfg.household, stId, 1);
+              const ready = state.fridge.size > 0 && missing.length === 0;
+              return `
+                <article class="match-card">
+                  <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:8px">
+                    <div>
+                      <div class="meal-tag">${REG_BADGE[r.reg] || '🌍 Globale'} · ⏱️ ${r.min} min · ${r.kcal} kcal</div>
+                      <h3 style="margin:3px 0 0;font-size:1rem;font-weight:800;line-height:1.25">${esc(r.name)}</h3>
+                    </div>
+                    <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+                      ${state.fridge.size > 0 ? `<span class="match-pct ${ready ? 'ready' : 'near'}">${ready ? '🟢 100% Gati!' : `${pct}% përputhje`}</span>` : ''}
+                      <button data-toggle-fav="${r.id}" class="heart-btn ${isFav ? 'on' : ''}" aria-label="Ruaj te të preferuarat">${isFav ? '❤️' : '🤍'}</button>
+                    </div>
+                  </div>
+                  <div style="font-size:0.77rem;color:var(--muted)">${esc(r.note)}</div>
+                  <div style="font-size:0.74rem;color:var(--ink-2)">
+                    ${state.fridge.size > 0
+                      ? (missing.length === 0
+                          ? '<span style="color:var(--primary-ink);font-weight:750">✓ I ke të gjithë përbërësit kryesorë në shtëpi!</span>'
+                          : `<span style="color:var(--amber)">Mungojnë (${missing.length}):</span> ${missing.slice(0, 4).map(id => esc(INGREDIENTS[id]?.name || id)).join(', ')}${missing.length > 4 ? '…' : ''}`)
+                      : `<span>Përbërësit: ${r.ing.slice(0, 5).map(([id]) => esc(INGREDIENTS[id]?.name || id)).join(', ')}</span>`}
+                  </div>
+                  <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:7px;padding-top:6px;border-top:1px dashed var(--border)">
+                    <div style="display:flex;flex-wrap:wrap;gap:6px">
+                      <button data-start-cook-id="${r.id}" class="btn btn-primary btn-sm" style="height:32px;font-size:0.74rem">🔥 Fillo Gatimin</button>
+                      <button data-open-recipe-id="${r.id}" class="btn btn-sec btn-sm" style="height:32px;font-size:0.73rem">📖 Receta &amp; Shefi</button>
+                      <button data-assign-today="${r.id}" class="btn btn-sec btn-sm" style="height:32px;font-size:0.73rem">+ Te Sot</button>
+                    </div>
+                    <strong class="mono nowrap" style="font-size:0.82rem;color:var(--primary-ink)">${fmtMoney(cost, cur)}</strong>
+                  </div>
+                </article>
+              `;
+            }).join('')}
           </div>
         `}
       `;
@@ -2397,24 +2853,91 @@
       `;
     }
 
+    function openCookMode(recipeId, dayIndex, type, portionMult) {
+      const r = RECIPE_MAP[recipeId];
+      if (!r) return;
+      const timers = {};
+      r.steps.forEach((st, idx) => {
+        const secs = extractStepSeconds(st);
+        if (secs > 0) timers[idx] = { total: secs, left: secs, running: false, done: false };
+      });
+      state.recipeModal = null;
+      state.swapModal = null;
+      state.cookMode = {
+        recipeId,
+        dayIndex: dayIndex ?? null,
+        type: type || null,
+        portionMult: portionMult || 1,
+        stepIdx: 0,
+        checkedIngs: new Set(),
+        timers
+      };
+      render();
+    }
+
+    function renderChefBox(r, compact) {
+      const quickQs = getChefQuickQuestions(r);
+      const history = state.chefHistory[r.id] || [];
+      return `
+        <div class="chef-box no-print">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:6px">
+            <strong style="font-size:0.84rem;color:var(--cyan)">🧑‍🍳 Pyet Shefin (Zëvendësime &amp; Këshilla)</strong>
+            ${history.length ? `<button data-clear-chef="${r.id}" style="font-size:0.7rem;color:var(--muted);text-decoration:underline">Pastro</button>` : ''}
+          </div>
+          <div class="chips">
+            ${quickQs.map(q => `<button data-ask-chef="${r.id}" data-chef-q="${esc(q)}" class="chip" style="padding:4px 9px;font-size:0.72rem">${esc(q)}</button>`).join('')}
+          </div>
+          ${!compact ? `
+            <div class="input-row">
+              <input id="inp-chef-q" type="text" placeholder="Pyet p.sh. 's'kam vezë', 'si ta ruaj?', 'pa bulmet'..." class="input-box" style="height:38px;font-size:0.82rem" />
+              <button data-send-chef="${r.id}" class="btn btn-sec btn-sm" style="height:38px">Pyet</button>
+            </div>
+          ` : ''}
+          ${history.slice(-2).map(item => `
+            <div class="chef-bubble">
+              <div style="font-size:0.72rem;color:var(--muted);margin-bottom:3px">Ti: <em>${esc(item.q)}</em></div>
+              <div>${item.a}</div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
     function renderRecipeModal(slot, plan, hh) {
       const r = RECIPE_MAP[slot.recipeId];
       if (!r) return '';
       const mult = slot.portionMult || 1;
       const st = AL_STORES[plan.bestStoreId] || AL_STORES.big_market;
+      const isFav = state.favorites.has(r.id);
+      const rating = state.ratings[r.id] || 0;
+      const hasSlot = slot.dayIndex !== null && slot.dayIndex !== undefined && slot.type;
+      const costShow = slot.cost ?? recipeCost(r, plan.loc, plan.cur, hh, st.id, mult);
+
       return `
         <div data-close-modal="1" class="modal-bg">
           <div class="modal-box">
             <div class="modal-head">
-              <div>
-                <div class="meal-tag">Dita ${slot.dayIndex + 1} · ${MEAL_NAMES[slot.type]} · ${REG_BADGE[r.reg] || '🌍 Globale'}</div>
+              <div style="min-width:0">
+                <div class="meal-tag">${hasSlot ? `Dita ${slot.dayIndex + 1} · ${MEAL_NAMES[slot.type]} · ` : ''}${REG_BADGE[r.reg] || '🌍 Globale'}</div>
                 <h2 style="margin:4px 0 0;font-size:1.2rem;font-weight:800">${esc(r.name)}</h2>
+                <div style="display:flex;align-items:center;gap:10px;margin-top:6px" class="no-print">
+                  <button data-toggle-fav="${r.id}" class="chip ${isFav ? 'danger' : ''}" style="padding:3px 9px;font-size:0.72rem">${isFav ? '❤️ E preferuar' : '🤍 Ruaj'}</button>
+                  <div class="star-row" aria-label="Vlerëso recetën">
+                    ${[1, 2, 3, 4, 5].map(n => `<button data-rate-recipe="${r.id}:${n}" class="star-btn ${n <= rating ? 'on' : ''}" title="${n} yje">⭐</button>`).join('')}
+                  </div>
+                </div>
               </div>
-              <button data-act="closeModals" style="font-size:1.5rem;line-height:1;padding:2px 6px;color:var(--muted)">×</button>
+              <button data-act="closeModals" class="no-print" style="font-size:1.5rem;line-height:1;padding:2px 6px;color:var(--muted)">×</button>
             </div>
             <div class="modal-body">
+              <div class="no-print" style="display:grid;grid-template-columns:1fr auto auto;gap:7px">
+                <button data-start-cook-modal="1" class="btn btn-primary btn-sm" style="height:38px;font-size:0.82rem">🔥 Fillo Gatimin (Hapi pas Hapi)</button>
+                <button data-print-recipe="1" class="btn btn-sec btn-sm" style="height:38px" title="Printo ose ruaj si PDF">🖨️ PDF</button>
+                <button data-remind-recipe="${r.id}" class="btn btn-sec btn-sm" style="height:38px" title="Kujtues në Kalendar">🔔</button>
+              </div>
+
               <div style="padding:10px 12px;border-radius:13px;background:var(--primary-soft);color:var(--primary-ink);font-size:0.8rem"><strong>Shënim:</strong> ${esc(r.note)}</div>
-              <div class="mono" style="font-size:0.8rem;color:var(--muted)">⏱️ ${r.min} min · ${Math.round(r.kcal * mult)} kcal · ${Math.round(r.p * mult)}g P · ${Math.round(r.c * mult)}g K · ${Math.round(r.f * mult)}g Y · <strong style="color:var(--ink)">${fmtMoney(slot.cost, plan.cur)} (${st.short})</strong></div>
+              <div class="mono" style="font-size:0.8rem;color:var(--muted)">⏱️ ${r.min} min · ${Math.round(r.kcal * mult)} kcal · ${Math.round(r.p * mult)}g P · ${Math.round(r.c * mult)}g K · ${Math.round(r.f * mult)}g Y · <strong style="color:var(--ink)">${fmtMoney(costShow, plan.cur)} (${st.short})</strong></div>
               <div>
                 <h3 style="margin:0 0 8px;font-size:0.95rem;font-weight:800">Përbërësit (${hh} ${hh === 1 ? 'person' : 'persona'})</h3>
                 <div style="display:flex;flex-direction:column;gap:6px;font-size:0.84rem">
@@ -2422,7 +2945,7 @@
                     const ing = INGREDIENTS[id];
                     const sc = amt * hh * mult;
                     const c = roundCur(ingCostInCur(id, sc, plan.loc, plan.cur, st.id), plan.cur);
-                    return `<div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--border);padding-bottom:5px"><span>${esc(ing.name)}</span><span class="mono" style="font-size:0.8rem">${fmtExactAmt(sc, ing.unit)} · ${fmtMoney(c, plan.cur)}</span></div>`;
+                    return `<div style="display:flex;justify-content:space-between;border-bottom:1px dashed var(--border);padding-bottom:5px"><span>${esc(ing.name)}</span><span class="mono nowrap" style="font-size:0.8rem">${fmtExactAmt(sc, ing.unit)} · ${fmtMoney(c, plan.cur)}</span></div>`;
                   }).join('')}
                 </div>
               </div>
@@ -2432,15 +2955,104 @@
                   ${r.steps.map(s => `<li>${esc(s)}</li>`).join('')}
                 </ol>
               </div>
+
+              ${renderChefBox(r, false)}
             </div>
-            <div class="modal-foot">
+            <div class="modal-foot no-print">
               <button data-dislike-dish="${esc(r.name)}" style="font-size:0.8rem;font-weight:700;color:var(--danger)">Përjashto gatimin</button>
               <div style="display:flex;gap:8px">
-                <button data-open-swap="${slot.dayIndex}:${slot.type}" class="btn btn-sec btn-sm">Ndërro</button>
+                ${hasSlot ? `<button data-open-swap="${slot.dayIndex}:${slot.type}" class="btn btn-sec btn-sm">Ndërro</button>` : ''}
                 <button data-act="closeModals" class="btn btn-primary btn-sm">Mbyll</button>
               </div>
             </div>
           </div>
+        </div>
+      `;
+    }
+
+    function renderCookMode(cm, plan, hh) {
+      const r = RECIPE_MAP[cm.recipeId];
+      if (!r) return '';
+      const totalSteps = r.steps.length;
+      const idx = Math.min(Math.max(0, cm.stepIdx), totalSteps - 1);
+      const stepText = r.steps[idx];
+      const pct = Math.round(((idx + 1) / Math.max(1, totalSteps)) * 100);
+      const tm = cm.timers[idx];
+      const mult = cm.portionMult || 1;
+      const isLast = idx >= totalSteps - 1;
+
+      return `
+        <div class="cook-overlay" role="dialog" aria-label="YouCook Cook Mode">
+          <header class="cook-top">
+            <div style="max-width:660px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:8px">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:10px">
+                <div style="min-width:0">
+                  <div class="meal-tag">🔥 YOUCOOK MODE · HAPI ${idx + 1} NGA ${totalSteps}</div>
+                  <div style="font-weight:850;font-size:1.02rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${esc(r.name)}</div>
+                </div>
+                <button data-act="exitCookMode" class="btn btn-sec btn-sm">✕ Mbyll</button>
+              </div>
+              <div class="progress-track" style="margin:0">
+                <div class="progress-fill" style="width:${pct}%;background:linear-gradient(90deg,#10B981,#38BDF8)"></div>
+              </div>
+            </div>
+          </header>
+
+          <main class="cook-body">
+            <section class="cook-step-card">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap">
+                <span class="eyebrow nowrap">👣 Hapi ${idx + 1} / ${totalSteps}</span>
+                <span class="mono nowrap" style="font-size:0.75rem;color:var(--muted)">⏱️ ${r.min} min · ${Math.round(r.kcal * mult)} kcal</span>
+              </div>
+              <div class="cook-step-text">${esc(stepText)}</div>
+
+              ${tm ? `
+                <div class="cook-timer-bar ${tm.running ? 'running' : tm.done ? 'done' : ''}">
+                  <div>
+                    <div style="font-size:0.71rem;font-weight:800;text-transform:uppercase;color:var(--muted)">${tm.done ? '🔔 Koha përfundoi!' : tm.running ? '⏱️ Timer aktiv...' : '⏱️ Timer i integruar për këtë hap'}</div>
+                    <div class="cook-clock" data-timer-clock="${idx}">${fmtClock(tm.left)}</div>
+                  </div>
+                  <div style="display:flex;gap:7px">
+                    <button data-timer-toggle="${idx}" class="btn btn-primary btn-sm" style="height:36px">${tm.running ? '⏸ Ndalo' : tm.left < tm.total && tm.left > 0 ? '▶ Vazhdo' : '▶ Fillo Timer'}</button>
+                    <button data-timer-reset="${idx}" class="btn btn-sec btn-sm" style="height:36px">↺</button>
+                  </div>
+                </div>
+              ` : ''}
+            </section>
+
+            <section class="card" style="padding:14px 16px">
+              <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px">
+                <strong style="font-size:0.86rem">🧺 Përbërësit (${hh} ${hh === 1 ? 'person' : 'persona'})</strong>
+                <span style="font-size:0.72rem;color:var(--muted)">Prek për ta shënuar gati</span>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:6px">
+                ${r.ing.map(([id, amt]) => {
+                  const ing = INGREDIENTS[id];
+                  const done = cm.checkedIngs.has(id);
+                  return `
+                    <label style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:6px 8px;border-radius:10px;background:var(--subtle);cursor:pointer;${done ? 'opacity:0.5;text-decoration:line-through' : ''}">
+                      <span style="display:flex;align-items:center;gap:8px;font-size:0.84rem;font-weight:650">
+                        <input type="checkbox" data-cook-ing="${id}" ${done ? 'checked' : ''} style="width:17px;height:17px;accent-color:var(--primary)" />
+                        ${esc(ing.name)}
+                      </span>
+                      <span class="mono nowrap" style="font-size:0.78rem;color:var(--primary-ink)">${fmtExactAmt(amt * hh * mult, ing.unit)}</span>
+                    </label>
+                  `;
+                }).join('')}
+              </div>
+            </section>
+
+            ${renderChefBox(r, true)}
+          </main>
+
+          <footer class="cook-foot">
+            <div class="cook-foot-inner">
+              <button data-cook-step="-1" class="btn btn-sec" style="padding:0 13px;font-size:0.82rem${idx === 0 ? ';opacity:0.4' : ''}" ${idx === 0 ? 'disabled' : ''}>← Prapa</button>
+              ${isLast
+                ? `<button data-act="finishCookMode" class="btn btn-primary" style="flex:1;padding:0 14px;font-size:0.84rem">🎉 Përfundo · E gatova ✓</button>`
+                : `<button data-cook-step="1" class="btn btn-primary" style="flex:1;padding:0 14px;font-size:0.86rem">Hapi tjetër →</button>`}
+            </div>
+          </footer>
         </div>
       `;
     }
@@ -2473,8 +3085,8 @@
                     <div style="font-size:0.75rem;color:var(--muted);margin-top:2px">${REG_BADGE[a.r.reg] || '🌍 Globale'} · ⏱️ ${a.r.min} min · ${Math.round(a.r.kcal * mult)} kcal · ${Math.round(a.r.p * mult)}g prot.</div>
                   </div>
                   <div style="text-align:right;flex-shrink:0">
-                    <div class="mono" style="font-weight:800;font-size:0.84rem">${fmtMoney(a.cost, plan.cur)}</div>
-                    <div class="mono" style="font-size:0.72rem;color:${a.delta <= 0 ? 'var(--primary-ink)' : 'var(--amber)'}">${a.delta <= 0 ? 'Kursen ' : '+'}${fmtMoney(Math.abs(a.delta), plan.cur)}</div>
+                    <div class="mono nowrap" style="font-weight:800;font-size:0.84rem">${fmtMoney(a.cost, plan.cur)}</div>
+                    <div class="mono nowrap" style="font-size:0.72rem;color:${a.delta <= 0 ? 'var(--primary-ink)' : 'var(--amber)'}">${a.delta <= 0 ? 'Kursen ' : '+'}${fmtMoney(Math.abs(a.delta), plan.cur)}</div>
                   </div>
                 </button>
               `).join('')}
@@ -2503,6 +3115,7 @@
 
       if (state.recipeModal && state.plan) html += renderRecipeModal(state.recipeModal, state.plan, state.cfg.household);
       if (state.swapModal && state.plan) html += renderSwapModal(state.swapModal, state.plan, state.cfg);
+      if (state.cookMode && state.plan) html += renderCookMode(state.cookMode, state.plan, state.cfg.household);
       if (state.toast) html += `<div class="toast">${esc(state.toast)}</div>`;
 
       document.getElementById('app').innerHTML = html;
@@ -2768,6 +3381,165 @@
         if (e.target === el) { state.recipeModal = null; state.swapModal = null; render(); }
       }));
 
+      // === YOUCOOK EVENT HANDLERS ===
+      // 1. Cook Mode launchers & step/timer/ingredient controls
+      document.querySelectorAll('[data-start-cook]').forEach(b => b.addEventListener('click', () => {
+        const [di, t] = b.dataset.startCook.split(':');
+        const slot = state.plan?.days?.[Number(di)]?.meals?.[t];
+        if (slot) openCookMode(slot.recipeId, Number(di), t, slot.portionMult || 1);
+      }));
+      document.querySelectorAll('[data-start-cook-id]').forEach(b => b.addEventListener('click', () => {
+        openCookMode(b.dataset.startCookId, null, null, 1);
+      }));
+      document.querySelectorAll('[data-start-cook-modal]').forEach(b => b.addEventListener('click', () => {
+        const sl = state.recipeModal;
+        if (sl) openCookMode(sl.recipeId, sl.dayIndex ?? null, sl.type || null, sl.portionMult || 1);
+      }));
+      document.querySelectorAll('[data-cook-step]').forEach(b => b.addEventListener('click', () => {
+        if (!state.cookMode) return;
+        const r = RECIPE_MAP[state.cookMode.recipeId];
+        const maxIdx = Math.max(0, (r?.steps?.length || 1) - 1);
+        state.cookMode.stepIdx = Math.min(maxIdx, Math.max(0, state.cookMode.stepIdx + Number(b.dataset.cookStep)));
+        render();
+      }));
+      document.querySelectorAll('[data-cook-ing]').forEach(cb => cb.addEventListener('change', () => {
+        if (!state.cookMode) return;
+        const id = cb.dataset.cookIng;
+        if (cb.checked) state.cookMode.checkedIngs.add(id); else state.cookMode.checkedIngs.delete(id);
+        render();
+      }));
+      document.querySelectorAll('[data-timer-toggle]').forEach(b => b.addEventListener('click', () => {
+        const tm = state.cookMode?.timers?.[b.dataset.timerToggle];
+        if (!tm) return;
+        if (tm.left <= 0) { tm.left = tm.total; tm.done = false; }
+        tm.running = !tm.running;
+        render();
+      }));
+      document.querySelectorAll('[data-timer-reset]').forEach(b => b.addEventListener('click', () => {
+        const tm = state.cookMode?.timers?.[b.dataset.timerReset];
+        if (!tm) return;
+        tm.running = false; tm.done = false; tm.left = tm.total;
+        render();
+      }));
+
+      // 2. Fridge Matcher (Frigoriferi im) + Voice + Filters + Assign to Today
+      document.querySelectorAll('[data-toggle-fridge]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.toggleFridge;
+        if (state.fridge.has(id)) state.fridge.delete(id); else state.fridge.add(id);
+        render();
+      }));
+      const inpFridge = $('inp-fridge-q');
+      if (inpFridge) {
+        inpFridge.addEventListener('input', e => {
+          state.fridgeQuery = e.target.value;
+          render();
+          const el = $('inp-fridge-q');
+          if (el) { el.focus(); el.setSelectionRange(el.value.length, el.value.length); }
+        });
+        inpFridge.addEventListener('keydown', e => {
+          if (e.key === 'Enter') {
+            const matched = matchFridgeTextToIds(inpFridge.value);
+            if (matched.length) {
+              matched.forEach(id => state.fridge.add(id));
+              state.fridgeQuery = '';
+              flash(`🧊 U shtuan ${matched.length} përbërës në frigorifer!`);
+            }
+          }
+        });
+      }
+      document.querySelectorAll('[data-ffilter]').forEach(b => b.addEventListener('click', () => {
+        state.fridgeFilter = b.dataset.ffilter;
+        render();
+      }));
+      document.querySelectorAll('[data-open-recipe-id]').forEach(b => b.addEventListener('click', () => {
+        const r = RECIPE_MAP[b.dataset.openRecipeId];
+        if (!r) return;
+        const stId = state.plan?.bestStoreId || getPrimaryStore(state.cfg);
+        state.recipeModal = {
+          recipeId: r.id, dayIndex: null, type: null, portionMult: 1,
+          cost: recipeCost(r, state.plan.loc, state.plan.cur, state.cfg.household, stId, 1)
+        };
+        render();
+      }));
+      document.querySelectorAll('[data-assign-today]').forEach(b => b.addEventListener('click', () => {
+        const r = RECIPE_MAP[b.dataset.assignToday];
+        if (!r || !state.plan?.days?.length) return;
+        const di = Math.min(Math.max(0, state.todayDayIdx), state.plan.days.length - 1);
+        const targetType = r.types.includes('dinner') ? 'dinner' : r.types.includes('lunch') ? 'lunch' : (r.types[0] || 'dinner');
+        const stId = state.plan.bestStoreId || getPrimaryStore(state.cfg);
+        const day = state.plan.days[di];
+        day.meals[targetType] = {
+          dayIndex: di, type: targetType, recipeId: r.id, locked: true, portionMult: 1,
+          cost: recipeCost(r, state.plan.loc, state.plan.cur, state.cfg.household, stId, 1)
+        };
+        state.plan.days[di] = makeDay(di, day.meals, state.plan.cur);
+        state.plan = finalizeMetrics(state.cfg, state.plan.loc, state.plan.cur, state.plan.days, state.plan.eligibleCount, state.pantry, state.overrides);
+        state.tab = 'schedule';
+        state.scheduleView = 'today';
+        flash(`✓ "${r.name}" u vendos te Sot (${MEAL_NAMES[targetType]})!`);
+      }));
+
+      // 3. Favorites, Star Ratings, Print/PDF, Reminders (.ics)
+      document.querySelectorAll('[data-toggle-fav]').forEach(b => b.addEventListener('click', () => {
+        const id = b.dataset.toggleFav;
+        if (state.favorites.has(id)) { state.favorites.delete(id); flash('U hoq nga të preferuarat'); }
+        else { state.favorites.add(id); flash('❤️ U ruajt te të preferuarat!'); }
+      }));
+      document.querySelectorAll('[data-rate-recipe]').forEach(b => b.addEventListener('click', () => {
+        const [id, n] = b.dataset.rateRecipe.split(':');
+        state.ratings[id] = Number(n);
+        flash(`⭐ Vlerësove recetën me ${n}/5 yje!`);
+      }));
+      document.querySelectorAll('[data-print-recipe]').forEach(b => b.addEventListener('click', () => {
+        document.body.classList.add('printing-recipe');
+        setTimeout(() => {
+          window.print();
+          setTimeout(() => document.body.classList.remove('printing-recipe'), 400);
+        }, 50);
+      }));
+      $('inp-rem-time')?.addEventListener('change', e => {
+        state.reminderTime = e.target.value || '18:30';
+        persist();
+      });
+      document.querySelectorAll('[data-remind-meal]').forEach(b => b.addEventListener('click', () => {
+        const [di, t] = b.dataset.remindMeal.split(':');
+        const slot = state.plan?.days?.[Number(di)]?.meals?.[t];
+        const r = slot && RECIPE_MAP[slot.recipeId];
+        if (r) downloadMealReminderIcs(r, MEAL_NAMES[t] || 'Vakti', state.reminderTime);
+      }));
+      document.querySelectorAll('[data-remind-recipe]').forEach(b => b.addEventListener('click', () => {
+        const r = RECIPE_MAP[b.dataset.remindRecipe];
+        if (r) downloadMealReminderIcs(r, 'Koha për gatim', state.reminderTime);
+      }));
+
+      // 4. "Pyet Shefin" (Chef Q&A)
+      function submitChefQ(recipeId, qText) {
+        const r = RECIPE_MAP[recipeId];
+        const cleanQ = (qText || '').trim();
+        if (!r || !cleanQ) return;
+        const a = askChefAnswer(r, cleanQ);
+        if (!state.chefHistory[recipeId]) state.chefHistory[recipeId] = [];
+        state.chefHistory[recipeId].push({ q: cleanQ, a });
+        render();
+      }
+      document.querySelectorAll('[data-ask-chef]').forEach(b => b.addEventListener('click', () => {
+        submitChefQ(b.dataset.askChef, b.dataset.chefQ);
+      }));
+      document.querySelectorAll('[data-send-chef]').forEach(b => b.addEventListener('click', () => {
+        submitChefQ(b.dataset.sendChef, $('inp-chef-q')?.value);
+      }));
+      $('inp-chef-q')?.addEventListener('keydown', e => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          const btn = document.querySelector('[data-send-chef]');
+          if (btn) submitChefQ(btn.dataset.sendChef, e.target.value);
+        }
+      });
+      document.querySelectorAll('[data-clear-chef]').forEach(b => b.addEventListener('click', () => {
+        delete state.chefHistory[b.dataset.clearChef];
+        render();
+      }));
+
       document.querySelectorAll('[data-act]').forEach(b => b.addEventListener('click', () => {
         const act = b.dataset.act;
         if (act === 'toggleTheme') { state.theme = state.theme === 'dark' ? 'light' : 'dark'; applyTheme(); render(); }
@@ -2778,6 +3550,40 @@
         }
         else if (act === 'selectAllCuisines') { state.cfg.cuisines = [...CUISINE_ORDER]; render(); }
         else if (act === 'clearDiets') { state.cfg.diets = []; render(); }
+        else if (act === 'clearFridge') { state.fridge = new Set(); state.fridgeQuery = ''; flash('Frigoriferi u pastrua'); }
+        else if (act === 'voiceFridge') {
+          const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+          if (!SR) { flash('Shfletuesi nuk mbështet mikrofonin — shkruaj përbërësit!'); return; }
+          try {
+            const rec = new SR();
+            rec.lang = 'sq-AL';
+            rec.interimResults = false;
+            state.voiceListening = true;
+            render();
+            rec.onresult = ev => {
+              const transcript = ev.results?.[0]?.[0]?.transcript || '';
+              state.voiceListening = false;
+              const matched = matchFridgeTextToIds(transcript);
+              if (matched.length) {
+                matched.forEach(id => state.fridge.add(id));
+                flash(`🎤 U njohën ${matched.length} përbërës: "${transcript}"`);
+              } else {
+                state.fridgeQuery = transcript;
+                flash(`🎤 Kërkim: "${transcript}"`);
+              }
+            };
+            rec.onerror = () => { state.voiceListening = false; flash('Nuk u kap zëri, provo përsëri'); };
+            rec.onend = () => { if (state.voiceListening) { state.voiceListening = false; render(); } };
+            rec.start();
+          } catch { state.voiceListening = false; flash('Mikrofoni nuk u hap'); }
+        }
+        else if (act === 'exitCookMode') { state.cookMode = null; render(); }
+        else if (act === 'finishCookMode') {
+          const cm = state.cookMode;
+          if (cm && cm.dayIndex !== null && cm.type) state.cooked.add(`${cm.dayIndex}:${cm.type}`);
+          state.cookMode = null;
+          flash('🎉 Të bëftë mirë! Vakti u shënua "E gatova" ✓');
+        }
         else if (act === 'markCorePantry') {
           const prev = state.plan.shopTotal;
           CORE_PANTRY_IDS.forEach(id => state.pantry.add(id));
